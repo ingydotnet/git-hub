@@ -53,7 +53,7 @@ format-entry:issues() {
     local repo="${url#https\:\/\/github\.com\/}"
     repo="${repo%\/pull\/[[:digit:]]*}"
     repo="${repo%\/issues\/[[:digit:]]*}"
-    printf "$repo\t$number\n"
+    printf '%s\t%s\n' "$repo" "$number"
   else
 #    printf "#%-3d (%s) %-6s @%-16s %s\n" \
 #      "$number" "${updated/T*/}" "$state" "$creator" "$title"
@@ -189,10 +189,10 @@ $issue_report"
   msg_ok=0
 
   if [[ -z $comment ]] &&
-    [[ $title == $old_title ]] &&
-    [[ $state == $old_state ]] &&
-    [[ $assignee == $old_assignee ]] &&
-    [[ $milestone == $old_milestone ]]
+    [[ $title == "$old_title" ]] &&
+    [[ $state == "$old_state" ]] &&
+    [[ $assignee == "$old_assignee" ]] &&
+    [[ $milestone == "$old_milestone" ]]
   then
     say "No changes made."
     return
@@ -205,10 +205,10 @@ $issue_report"
     )"
   fi
 
-  if [[ $title != $old_title ]] ||
-    [[ $state != $old_state ]] ||
-    [[ $assignee != $old_assignee ]] ||
-    [[ $milestone != $old_milestone ]]
+  if [[ $title != "$old_title" ]] ||
+    [[ $state != "$old_state" ]] ||
+    [[ $assignee != "$old_assignee" ]] ||
+    [[ $milestone != "$old_milestone" ]]
   then
     [[ -z $title ]] && abort "title can't be empty"
     (
@@ -225,16 +225,16 @@ $issue_report"
       )"
     ) || return 1
 
-    if [[ $title != $old_title ]]; then
+    if [[ $title != "$old_title" ]]; then
       say "Changed title to '$title'"
     fi
-    if [[ $state != $old_state ]]; then
+    if [[ $state != "$old_state" ]]; then
       say "Changed state to '$state'"
     fi
-    if [[ $assignee != $old_assignee ]]; then
+    if [[ $assignee != "$old_assignee" ]]; then
       say "Changed assignee to '$assignee'"
     fi
-    if [[ $milestone != $old_milestone ]]; then
+    if [[ $milestone != "$old_milestone" ]]; then
       say "Changed milestone to '$milestone'"
     fi
   fi

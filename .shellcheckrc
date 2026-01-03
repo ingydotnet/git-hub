@@ -1,4 +1,5 @@
 # SC1091 (info): Not following
+# SC2016 (info): Expressions don't expand in single quotes (intentional - template strings)
 # SC2034 (warning): Variable appears unused (false positives due to indirect refs)
 # SC2154 (warning): Variable referenced but not assigned (false positives - assigned by get-args framework)
-disable=1091,2034,2154
+disable=1091,2016,2034,2154

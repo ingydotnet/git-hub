@@ -19,7 +19,7 @@ format-entry:gists() {
       "%d)"   LABEL "$1" \
       ""      RED "$2" \
       "%-20s" "" "$3")"
-    printf "$out\n"
+    printf '%s\n' "$out"
   fi
 }
 

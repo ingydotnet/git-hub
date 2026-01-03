@@ -77,7 +77,7 @@ command:repo-new() {
   get-args '?org:get-user/repo:get-repo'
   local login
   login=$(get-login)
-  if [[ $org == $login ]]; then
+  if [[ $org == "$login" ]]; then
     api-post "/user/repos" "$(json-dump-object name "$repo")"
   else
     api-post "/orgs/$org/repos" "$(json-dump-object name "$repo")"

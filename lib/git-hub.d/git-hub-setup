@@ -21,7 +21,7 @@ setup:intro() {
   clear
   cat <<...
 
-`center "The 'git hub' Setup Tool"`
+$(center "The 'git hub' Setup Tool")
 
 This dialog will walk you through the steps involved in creating or updating
 the configuration needed by the 'git hub' command. It should only take a
@@ -38,7 +38,7 @@ setup:login() {
   clear
   cat <<...
 
-`center "Step #1 - Login ID"`
+$(center "Step #1 - Login ID")
 
 The 'git hub' command needs to know your GitHub login id.
 
@@ -73,7 +73,7 @@ setup:api-token() {
   clear
   cat <<...
 
-`center "Step #2 - API Token"`
+$(center "Step #2 - API Token")
 
 More advanced commands require an authentication token (with the appropriate
 scopes added).
@@ -151,7 +151,7 @@ setup:json-perl() {
 
   cat <<...
 
-`center "Step #3 - Faster JSON"`
+$(center "Step #3 - Faster JSON")
 
 The 'git-hub' command is written entirely in Bash. The Bash JSON utility it
 uses can be slow.

@@ -66,7 +66,7 @@ x               Debug - Turn on Bash trace (set -x) output
 "
 
 # source bash+ :std
-SELFFILE="$BASH_SOURCE"
+SELFFILE=${BASH_SOURCE[0]}
 while [[ -h $SELFFILE ]]; do
   SELFDIR=$(cd -P "$(dirname "$SELFFILE")" && pwd -P)
   SELFFILE=$(readlink "$SELFFILE")
@@ -183,7 +183,7 @@ run-each() {
     for arg in "${lines[@]}"; do
       options=()
       options+=("${before[@]}")
-      options+=($arg)
+      options+=("$arg")
       options+=("${after[@]}")
       run-command "${options[@]}"
       OK || return
@@ -548,20 +548,20 @@ get-args() {
 }
 
 keyword-assign() {
-  local kargs=(${args[@]})
+  local kargs=("${args[@]}")
   args=()
   for ((i = 0; i < ${#kargs[@]}; i++)); do
-    if [[ ${kargs[$i]} == $spec ]]; then
+    if [[ ${kargs[$i]} == "$spec" ]]; then
       i=$((i + 1))
       local var="${spec#--}"
       local val="${kargs[$i]}"
       [[ $val == @ ]] && val="$login"
-      printf -v "$var" "$val"
+      printf -v "$var" '%s' "$val"
     elif [[ ${kargs[$i]} =~ ^$spec=(.*) ]]; then
       local var="${spec#--}"
       local val="${BASH_REMATCH[1]}"
       [[ $val == @ ]] && val="$login"
-      printf -v "$var" "$val"
+      printf -v "$var" '%s' "$val"
     else
       args+=("${kargs[$i]}")
     fi
@@ -583,7 +583,7 @@ spec-assign() {
         printf -v "$var" ""
         return
       elif [[ $func =~ ^\'(.*)\'$ ]]; then
-        printf -v "$var" "${BASH_REMATCH[1]}"
+        printf -v "$var" '%s' "${BASH_REMATCH[1]}"
         return
       fi
       arg="$($func)"
@@ -591,7 +591,7 @@ spec-assign() {
     done
   fi
   if [[ -n $arg ]]; then
-    printf -v "$var" "$arg"
+    printf -v "$var" '%s' "$arg"
   else
     error "can't find a value for '$var'"
   fi
@@ -999,7 +999,7 @@ report-value() {
       label="$(echo "$label" | tr '_' ' ')"
       label="$(
         for word in $label; do
-          title=`echo "${word:0:1}" | tr a-z A-Z`${word:1}
+          title=$(echo "${word:0:1}" | tr a-z A-Z)${word:1}
           echo -n "$title "
         done
       )"
@@ -1171,7 +1171,7 @@ get-opts() {
   local args=() need_var=
   for arg; do
     if [[ -n $need_var ]]; then
-      printf -v "$need_var" "$arg"
+      printf -v "$need_var" '%s' "$arg"
       need_var=
     elif [[ $arg =~ ^--parent(=.*)?$ ]]; then
       set-var parent_remote_name "${BASH_REMATCH[1]#=}"
@@ -1326,7 +1326,7 @@ set-var() {
     login="$(git config -f "$GIT_HUB_CONFIG" github.login || echo '')"
     value="$login"
   fi
-  printf -v "$name" "$value"
+  printf -v "$name" '%s' "$value"
 }
 
 get-var() {
@@ -1334,10 +1334,10 @@ get-var() {
   [[ -n ${!var} ]] && return
   local env
   env="GIT_HUB_$(echo "$var" | tr 'a-z' 'A-Z')"
-  printf -v "$var" "${!env}"
+  printf -v "$var" '%s' "${!env}"
   [[ -n ${!var} ]] && return
   read-config-value "$1" || true
-  printf -v "$var" "$value"
+  printf -v "$var" '%s' "$value"
   true
 }
 
@@ -1428,24 +1428,24 @@ prompt-to-run-setup() {
 
 init-msg-file() {
   cleanup_msg_file=1
-  local commandline="$command"
-  [[ -n $command_arguments ]] && commandline="$commandline $command_arguments"
+  local commandline=$command
+  [[ ${command_arguments[0]} ]] && commandline="$commandline $command_arguments"
   local body="$1
 #
 # ---
 # command: $commandline"
   if [[ -f $GIT_HUB_MSG_FILE ]]; then
     local last_line
-    last_line=`tail -1 "$GIT_HUB_MSG_FILE"`
+    last_line=$(tail -1 "$GIT_HUB_MSG_FILE")
     if [[ $last_line =~ ^#[[:space:]]command:[[:space:]](.*) ]]; then
       local last_cmd="git hub ${BASH_REMATCH[1]}"
       local date
       if osx; then
         local epoch
-        epoch=`stat -f "%m" "$GIT_HUB_MSG_FILE"`
-        date=`date -r "$epoch"`
+        epoch=$(stat -f "%m" "$GIT_HUB_MSG_FILE")
+        date=$(date -r "$epoch")
       else
-        date=`date -r "$GIT_HUB_MSG_FILE"`
+        date=$(date -r "$GIT_HUB_MSG_FILE")
       fi
       local prompt="(r)euse, (s)how, (d)elete, (a)bort?"
       echo "
@@ -1495,7 +1495,7 @@ Found existing $GIT_HUB_MSG_FILE from:
 
 delete-empty-msg-file() {
   local content
-  content=`grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$'`
+  content=$(grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$')
   if [[ -z "$content" ]]; then
     rm "$GIT_HUB_MSG_FILE"
   fi
@@ -1787,6 +1787,7 @@ color-table-row() {
     local item_color="${args[$i+1]}"
     local content="${args[$i+2]}"
     if [[ -n "$format" ]]; then
+      # shellcheck disable=SC2059
       content="$( printf "$format" "$content" )"
     fi
     if [[ -n "$item_color" ]]; then
@@ -1858,7 +1859,7 @@ fi
 #------------------------------------------------------------------------------
 # Begin at the end!
 #------------------------------------------------------------------------------
-[[ ${BASH_SOURCE[0]} == $0 ]] && main "$@"
+[[ ${BASH_SOURCE[0]} == "$0" ]] && main "$@"
 
 true
 

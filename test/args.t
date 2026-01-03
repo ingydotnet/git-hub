@@ -31,7 +31,7 @@ result() {
     if [[ "$s" =~ ^[%@] ]]; then
       s="${s#%}"
       s="${s#@}"
-      printf -v "$s" "$(IFS=,; eval echo \"\${$s[*]}\")"
+      printf -v "$s" '%s' "$(IFS=,; eval echo \"\${$s[*]}\")"
     fi
     format+="\$$s="
   done

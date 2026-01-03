@@ -60,7 +60,7 @@ format-entry:search-issues() {
   local number=$2 url=$3 title=$4
   url="${url/https:\/\/api.github.com\/repos\//}"
   if "$raw_output"; then
-    printf "$url\t$number\n"
+    printf '%s\t%s\n' "$url" "$number"
   else
     color-table-row \
       "%5s"   LABEL "#$number" \

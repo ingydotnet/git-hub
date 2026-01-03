@@ -112,7 +112,7 @@ format-entry:pr-list() {
     local repo=$url
     repo="${url#https\:\/\/github\.com\/}"
     repo="${repo%\/pull\/[[:digit:]]*}"
-    printf "$repo\t$number\n"
+    printf '%s\t%s\n' "$repo" "$number"
   else
 
     if $draft; then
@@ -230,7 +230,7 @@ _list-pr-queue() {
   repo="${repo%\/pull\/[[:digit:]]*}"
 
   if "$raw_output"; then
-    printf "$repo\t$number\n"
+    printf '%s\t%s\n' "$repo" "$number"
   else
       echo "$(colorize REPO "$repo" )"
       color-table-row \

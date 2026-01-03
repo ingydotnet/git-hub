@@ -6,7 +6,7 @@ command:orgs() {
   get-args user:get-user
   local title="Organizations for User '$user':"
   local url="/users/$user/orgs"
-  if [[ $user == $login ]]; then
+  if [[ $user == "$login" ]]; then
     url="/user/orgs"
   fi
   url+="?per_page=PER_PAGE"
