@@ -1,22 +1,36 @@
-# Make sure we have 'git' and it works OK:
-ifeq ($(NO_GIT_CHECK),)
-ifeq ($(shell which git),)
-    $(error 'git' is not installed on this system)
-endif
-GITVER ?= $(word 3,$(shell git --version))
-endif
+M := .cache/makes
+$([ -d $M ] || git clone -q https://github.com/makeplus/makes $M)
+include $M/init.mk
+include $M/shellcheck.mk
+include $M/clean.mk
+include $M/shell.mk
+
+MAKES-CLEAN := \
+  test/commands/stderr \
+  test/commands/stdout \
 
 NAME = git-hub
 LIB = lib
-LIBS = $(shell find $(LIB) -type f) \
-	$(shell find $(LIB) -type l)
+LIBS = \
+  $(shell find $(LIB) -type f) \
+  $(shell find $(LIB) -type l) \
+
 DOC = doc/$(NAME).swim
 MAN = $(MAN1)/$(NAME).1
 MAN1 = man/man1
 EXT = $(LIB)/$(NAME).d
-EXTS = $(shell find $(EXT) -type f) \
-	$(shell find $(EXT) -type l)
+EXTS = \
+  $(shell find $(EXT) -type f) \
+  $(shell find $(EXT) -type l) \
+
 SHARE = share
+
+SHELL-SCRIPTS := \
+  lib/git-hub \
+  $(wildcard lib/git-hub.d/git-hub-*) \
+  $(shell find test -maxdepth 1 -type f | \
+          xargs grep -l '/usr/bin/env bash' | \
+          sort) \
 
 # XXX Using sed for now. Would like to use bash or make syntax.
 # If GIT_EXEC_PATH is set, `git --exec-path` will contain that appended to the
@@ -26,24 +40,29 @@ INSTALL_CMD ?= $(INSTALL_LIB)/$(NAME)
 INSTALL_EXT ?= $(INSTALL_LIB)/$(NAME).d
 INSTALL_MAN1 ?= $(shell git --man-path | sed 's/.*://')/man1
 
-##
-# User targets:
-default: help
+SHELLCHECK-CMD := shellcheck --rcfile=$(ROOT)/.shellcheckrc
 
-help:
-	@echo 'Makefile rules:'
-	@echo ''
-	@echo 'test       Run all tests'
-	@echo 'install    Install $(NAME)'
-	@echo 'uninstall  Uninstall $(NAME)'
+
+default::
+	@#printf '%s\n' $(SHELL-SCRIPTS)
 
 .PHONY: test
-test:
+test: test-unit test-shellcheck
+
+test-unit:
 ifeq ($(shell which prove),)
 	@echo '`make test` requires the `prove` utility'
 	@exit 1
 endif
 	prove $(PROVEOPT:%=% )test/
+
+test-shellcheck: $(SHELLCHECK)
+	@if $(SHELLCHECK-CMD) $(SHELL-SCRIPTS); then \
+	  echo "shellcheck PASSED"; \
+	else \
+	  echo "shellcheck FAILED: $$($(SHELLCHECK-CMD) $(SHELL-SCRIPTS) | \
+	    grep ^In | wc -l) times"; \
+	fi
 
 install: install-lib install-doc
 
@@ -67,9 +86,6 @@ uninstall-doc:
 
 $(DESTDIR)$(INSTALL_EXT):
 	mkdir -p $@
-
-clean purge:
-	git clean -fxd
 
 ##
 # Build rules:

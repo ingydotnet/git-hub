@@ -1,0 +1,4 @@
+.cache/
+/test/commands/stderr
+/test/commands/stdout
+/CLAUDE.md
