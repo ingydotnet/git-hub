@@ -124,7 +124,7 @@ command:gist-new() {
       public="true"
   fi
   args=("${args[@]:2}")
-  local files= escaped_filename= escaped_body= escaped_description=
+  local files='' escaped_filename='' escaped_body='' escaped_description=''
 
   while [[ ${#args[@]} -gt 0 ]]; do
     local body

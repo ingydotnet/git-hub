@@ -3,7 +3,7 @@
 set -e
 
 command:config() {
-  local config_key= config_value=
+  local config_key='' config_value=''
   get-args config_key:empty config_value:empty
   if [[ -z $config_key ]]; then
     dump-config || OK=1

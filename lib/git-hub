@@ -89,7 +89,7 @@ main() {
   local count_option do_all=false use_auth no_cache
   local quiet_output verbose_output
   local raw_output=false json_output=false interactive=
-  local stdout_terminal= stderr_terminal=
+  local stdout_terminal='' stderr_terminal=''
   local show_output=false show_headers=false show_json=false
   local dry_run=false show_token repeat_command=false
   local terminal_lines terminal_cols
@@ -600,7 +600,7 @@ spec-assign() {
 slash-assign() {
   local spec1="${spec/\/*/}"
   local spec2="${spec#$spec1/}"
-  local arg1= arg2=
+  local arg1='' arg2=''
   if [[ $arg =~ / ]]; then
     local arg1="${arg/\/*/}"
     local arg2="${arg#$arg1/}"
@@ -1557,7 +1557,7 @@ editor-comment() {
 editor-comment-state() {
   init-msg-file "$1"
 
-  comment= title= state= assignee= milestone=
+  comment='' title='' state='' assignee='' milestone=''
 
   $GIT_HUB_EDITOR "$GIT_HUB_MSG_FILE"
   local line started=false
@@ -1781,7 +1781,7 @@ format-markdown() {
 
 color-table-row() {
   local args=("$@")
-  local line= i
+  local line='' i
   for ((i = 0; i < ${#args[@]}; i=i+3)); do
     local format="${args[$i]}"
     local item_color="${args[$i+1]}"

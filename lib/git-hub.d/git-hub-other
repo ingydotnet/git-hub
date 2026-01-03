@@ -14,7 +14,7 @@ Run 'git hub info' for more detailed information.
 }
 
 command:info() {
-  local sha1= user= owner= repo= remote= branch=
+  local sha1='' user='' owner='' repo='' remote='' branch=''
   get-default-remote-name
   if [[ $0 =~ ^(.+)/lib/git-hub$ ]]; then
     sha1="$(cd "${BASH_REMATCH[1]}"; git rev-parse --short HEAD)"

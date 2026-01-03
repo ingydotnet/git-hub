@@ -110,7 +110,7 @@ The password will not be stored after the commands finish running.
   echo
   echo 'Generating a new authentication token...'
 
-  local rc=0 token= desc
+  local rc=0 token='' desc
   desc="API Token for git-hub ($(date "+%s"))"
 
   token="$(git hub token-new -qr "$desc" | tail -1)" || rc=$?

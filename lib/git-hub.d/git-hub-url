@@ -12,7 +12,7 @@ command:url() {
   local pwd
   pwd=`git rev-parse --show-prefix`
   pwd=${pwd%/}
-  local path= line=
+  local path='' line=''
   if inside-git-repo && [[ $# -gt 0 && -e $1 ]]; then
     path="$1"
     path="${path%/}"
