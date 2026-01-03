@@ -115,7 +115,7 @@ The password will not be stored after the commands finish running.
   [[ -n $token ]] || die "Command failed"
   echo "Token successfully generated."
   echo "Adding the new token to your config file..."
-  write-config-value api-token $token ||
+  write-config-value api-token "$token" ||
     die "Can't write-config-value api-token $token"
   echo "Token successfully added to config file."
   echo

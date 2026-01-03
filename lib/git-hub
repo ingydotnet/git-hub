@@ -133,7 +133,7 @@ run-command() {
     fi
     # successful, delete the tmp file
     if [[ -n "$cleanup_msg_file" ]]; then
-      rm -f $GIT_HUB_MSG_FILE
+      rm -f "$GIT_HUB_MSG_FILE"
     fi
   else
     local status_msg="msg_$status_code"
@@ -401,7 +401,7 @@ cache-response-files() {
 check-api-call-status() {
   OK=$1
   if [[ ! -f $command_header_file ]]; then
-    ERROR="$(head -n1 $command_error_file)"
+    ERROR="$(head -n1 "$command_error_file")"
     if [[ $OK == 6 ]]; then
       ERROR+=$'\n'$'\n'"Check your internet connection."
       verbose_output=true
@@ -409,7 +409,7 @@ check-api-call-status() {
     return
   fi
   status_code="$(
-    grep -E '^HTTP/(1\.1|2) [2-9]' $command_header_file |
+    grep -E '^HTTP/(1\.1|2) [2-9]' "$command_header_file" |
     head -n1 | cut -d ' ' -f2
   )"
   [[ $status_code =~ ^[0-9]{3}$ ]] ||
@@ -435,7 +435,7 @@ check-api-call-status() {
   esac
 }
 
-OK() { return $OK; }
+OK() { return "$OK"; }
 
 #------------------------------------------------------------------------------
 # Config management:
@@ -455,7 +455,7 @@ dump-config() {
 }
 
 list-config-values() {
-  git config -f $GIT_HUB_CONFIG --list
+  git config -f "$GIT_HUB_CONFIG" --list
 }
 
 list-possible-config-keys() {
@@ -479,16 +479,16 @@ EOM
 
 read-config-value() {
   value=
-  value="$(git config -f $GIT_HUB_CONFIG "git-hub.$1")" || return 1
+  value="$(git config -f "$GIT_HUB_CONFIG" "git-hub.$1")" || return 1
 }
 
 write-config-value() {
-  git config -f $GIT_HUB_CONFIG "git-hub.$1" "$2" || return 1
+  git config -f "$GIT_HUB_CONFIG" "git-hub.$1" "$2" || return 1
 }
 
 delete-config-value() {
-  git config -f $GIT_HUB_CONFIG --unset "git-hub.$1" || {
-    git config -f $GIT_HUB_CONFIG --unset "github.$1" || return 1
+  git config -f "$GIT_HUB_CONFIG" --unset "git-hub.$1" || {
+    git config -f "$GIT_HUB_CONFIG" --unset "github.$1" || return 1
   }
 }
 
@@ -620,13 +620,13 @@ hash-assign() {
     error "odd number of items for key/value pairs"
   fi
   local spec="${spec#%}"
-  eval $spec=\(\"\${args[@]}\"\)
+  eval "$spec"=\(\"\${args[@]}\"\)
   args=()
 }
 
 array-assign() {
   local spec="${spec#@}"
-  eval $spec=\(\"\${args[@]}\"\)
+  eval "$spec"=\(\"\${args[@]}\"\)
   args=()
 }
 
@@ -713,7 +713,7 @@ get-parent-remote-name() {
 get-parent-base() {
   [[ -n $parent_base ]] && return
   get-parent-owner-repo
-  parent_base="$(git hub repo-get $parent_owner_repo default_branch)"
+  parent_base="$(git hub repo-get "$parent_owner_repo" default_branch)"
 }
 
 get-repo-config() {
@@ -850,17 +850,17 @@ report-list-process() {
         values+=("${!var}")
         # unset as soon as we don't need it anymore; otherwise it might be
         # leftover when calling api-call and json-var-list more than once
-        unset -v $var
+        unset -v "$var"
       done
       local output_line=
       if can "format-entry:$command"; then
-        "format-entry:$command" $list_counter "${values[@]}"
+        "format-entry:$command" "$list_counter" "${values[@]}"
       else
-        default-format-entry $list_counter "${values[@]}"
+        default-format-entry "$list_counter" "${values[@]}"
       fi
       if [[ -n $output_line ]]; then
         if interactive; then
-          out "$output_line" | cut -c 1-$line_max
+          out "$output_line" | cut -c 1-"$line_max"
         else
           out "$output_line"
         fi
@@ -1046,7 +1046,7 @@ init-env() {
   if [[ -z $GIT_HUB_PLUGIN_LIBS ]]; then
     GIT_HUB_PLUGIN_LIBS="$(
       $shopt_opt
-      set -- $GIT_HUB_PLUGIN_PATH/*/lib
+      set -- "$GIT_HUB_PLUGIN_PATH"/*/lib
       IFS=':'; echo "$*"
     )"
   fi
@@ -1118,8 +1118,8 @@ assert-env() {
 check-system-commands() {
   local missing=false
   local cmd
-  for cmd in $@; do
-    if ! $(type $cmd &> /dev/null); then
+  for cmd in "$@"; do
+    if ! $(type "$cmd" &> /dev/null); then
       echo "Required shell command not found: '$cmd'"
       missing=true
     fi
@@ -1420,15 +1420,15 @@ init-msg-file() {
 # ---
 # command: $commandline"
   if [[ -f $GIT_HUB_MSG_FILE ]]; then
-    local last_line=`tail -1 $GIT_HUB_MSG_FILE`
+    local last_line=`tail -1 "$GIT_HUB_MSG_FILE"`
     if [[ $last_line =~ ^#[[:space:]]command:[[:space:]](.*) ]]; then
       local last_cmd="git hub ${BASH_REMATCH[1]}"
       local date
       if osx; then
-        local epoch=`stat -f "%m" $GIT_HUB_MSG_FILE`
-        date=`date -r $epoch`
+        local epoch=`stat -f "%m" "$GIT_HUB_MSG_FILE"`
+        date=`date -r "$epoch"`
       else
-        date=`date -r $GIT_HUB_MSG_FILE`
+        date=`date -r "$GIT_HUB_MSG_FILE"`
       fi
       local prompt="(r)euse, (s)how, (d)elete, (a)bort?"
       echo "
@@ -1447,7 +1447,7 @@ Found existing $GIT_HUB_MSG_FILE from:
 
           r)
             # remove all comment lines
-            sed -i -n '/^#/q;p' $GIT_HUB_MSG_FILE
+            sed -i -n '/^#/q;p' "$GIT_HUB_MSG_FILE"
             echo "$body" | sed -e '/^$/d' >> "$GIT_HUB_MSG_FILE"
             break
           ;;
@@ -1457,7 +1457,7 @@ Found existing $GIT_HUB_MSG_FILE from:
             break
           ;;
           s)
-              head $GIT_HUB_MSG_FILE | grep -v '^#'
+              head "$GIT_HUB_MSG_FILE" | grep -v '^#'
               echo
           ;;
           *)
@@ -1477,9 +1477,9 @@ Found existing $GIT_HUB_MSG_FILE from:
 }
 
 delete-empty-msg-file() {
-  local content=`grep -v '^#' $GIT_HUB_MSG_FILE | grep -v '^$'`
+  local content=`grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$'`
   if [[ -z "$content" ]]; then
-    rm $GIT_HUB_MSG_FILE
+    rm "$GIT_HUB_MSG_FILE"
   fi
 }
 

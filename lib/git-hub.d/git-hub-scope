@@ -64,7 +64,7 @@ command:scope-add() {
   fi
   check-token-id "$token_id"
   basic-auth
-  local array="$(json-dump-array ${scopes[*]})"
+  local array="$(json-dump-array "${scopes[@]}")"
   local json="$(json-dump-object add_scopes "$array")"
   api-patch "/authorizations/$token_id" "$json"
   msg_ok="Scopes added: ${scopes[*]}"
@@ -78,7 +78,7 @@ command:scope-remove() {
     get-args token_id @scopes
   fi
   basic-auth
-  local array="$(json-dump-array ${scopes[*]})"
+  local array="$(json-dump-array "${scopes[@]}")"
   local json="$(json-dump-object remove_scopes "$array")"
   api-patch "/authorizations/$token_id" "$json"
   msg_ok="Scopes removed: ${scopes[*]}"

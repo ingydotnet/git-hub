@@ -27,7 +27,7 @@ command:token-new() {
   else
     json="{$scopes}"
   fi
-  echo $json
+  echo "$json"
   basic-auth
   api-post '/authorizations' "$json"
 }

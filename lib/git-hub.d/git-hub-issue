@@ -150,7 +150,7 @@ command:issue-close() {
 
 command:issue-resolve() {
   get-args '?owner:get-user/repo:get-repo' number
-  git hub comment $owner/$repo $number && git hub issue-close $owner/$repo $number
+  git hub comment "$owner"/"$repo" "$number" && git hub issue-close "$owner"/"$repo" "$number"
   msg_ok=0
 }
 

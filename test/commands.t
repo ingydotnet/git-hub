@@ -26,7 +26,7 @@ main() {
 
 
     export GIT_HUB_CACHE="$test_dir"
-    bash $test_dir/run.bash \
+    bash "$test_dir"/run.bash \
       > "$TEST_DIR/stdout" \
       2> "$TEST_DIR/stderr" || true
     file-test stdout

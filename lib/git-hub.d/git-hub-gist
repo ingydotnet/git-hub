@@ -92,7 +92,7 @@ command:gist-delete() {
 command:gist-clone() {
   get-args 'gist:get-gist' '?dir'
   msg_ok=0
-  url=$(git hub gist-get $gist git_pull_url)
+  url=$(git hub gist-get "$gist" git_pull_url)
 
   local cmd="git clone $url $dir"
   execute-clone-cmd "$cmd"
@@ -169,7 +169,7 @@ command:gist-init() {
 
   local gistid="$(JSON.get -a "/id" -)"
 
-  git hub gist-clone $gistid $gistid
+  git hub gist-clone "$gistid" "$gistid"
 }
 
 ok:gist-init() {

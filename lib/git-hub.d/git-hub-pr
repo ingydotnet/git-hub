@@ -20,14 +20,14 @@ command:pr-new() {
   git fetch "$remote_name" "$branch_name" &> /dev/null ||
     abort "Can't fetch remote='$remote_name' branch='$branch_name' (did you push it?)"
 
-  if [[ $(git rev-parse $branch_name) != $(git rev-parse $remote_name/$branch_name) ]]; then
+  if [[ $(git rev-parse "$branch_name") != $(git rev-parse "$remote_name"/"$branch_name") ]]; then
     abort "Branch $branch_name is not in sync with branch $remote_name/$branch_name";
   fi
 
   git fetch "$parent_remote_name" "$parent_base" &> /dev/null ||
     abort "Can't fetch parent remote='$parent_remote_name' branch='$parent_base'"
 
-  local diff="$(git diff $parent_remote_name/$parent_base..$branch_name)"
+  local diff="$(git diff "$parent_remote_name"/"$parent_base".."$branch_name")"
   if [[ -z $diff ]]; then
     abort "No changes between $parent_remote_name/$parent_base and $branch_name."
   fi
@@ -74,7 +74,7 @@ $diff
 
 #------------------------------------------------------------------------------
 $ git log $parent_remote_name/$parent_base..$branch_name
-$(git log $parent_remote_name/$parent_base..$branch_name)
+$(git log "$parent_remote_name"/"$parent_base".."$branch_name")
 "
 
     api-post "$url" "$(
@@ -177,7 +177,7 @@ command:pr-merge() {
     json_list=("${json_list[@]}" "commit_message" "$commit_message")
   fi
 
-  IFS='' json="$( json-dump-object ${json_list[*]} )"
+  IFS='' json="$( json-dump-object "${json_list[@]}" )"
   api-put "/repos/$owner/$repo/pulls/$number/merge" "$json"
 }
 

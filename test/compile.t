@@ -12,7 +12,7 @@ use Test::More
 for f in lib/git-hub lib/git-hub.d/*; do
   [[ -f $f ]] || continue
   if [[ $f =~ \.pl$ ]]; then
-    perl -c $f &>/dev/null
+    perl -c "$f" &>/dev/null
   else
     source "$f"
   fi

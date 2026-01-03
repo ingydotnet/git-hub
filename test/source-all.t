@@ -15,10 +15,10 @@ for file in ${files[@]}; do
   library=${file##*/}
   if [[ "$library" =~ ^git-hub ]] || [[ "$library" =~ \.bash$ ]]; then
     (source "$file" &> /dev/null) && OK=$? || OK=$?
-    ok $OK "'source $file' works"
+    ok "$OK" "'source $file' works"
   elif [[ "$library" =~ \.pl$ ]]; then
     (perl -c "$file" &> /dev/null) && OK=$? || OK=$?
-    ok $OK "'perl -c $file' works"
+    ok "$OK" "'perl -c $file' works"
   fi
 done
 
