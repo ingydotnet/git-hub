@@ -1,2 +1,3 @@
 # SC1091 (info): Not following
-disable=1091
+# SC2034 (warning): Variable appears unused (false positives due to indirect refs)
+disable=1091,2034
