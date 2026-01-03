@@ -102,14 +102,16 @@ be prompted for a 2FA code.
 
 The password will not be stored after the commands finish running.
 ...
-  export GIT_HUB_PASSWORD="$(
+  GIT_HUB_PASSWORD="$(
     prompt "Enter your GitHub password (for '$login'): "
   )"
+  export GIT_HUB_PASSWORD
   echo
   echo
   echo 'Generating a new authentication token...'
 
-  local rc=0 token= desc="API Token for git-hub ($(date "+%s"))"
+  local rc=0 token= desc
+  desc="API Token for git-hub ($(date "+%s"))"
 
   token="$(git hub token-new -qr "$desc" | tail -1)" || rc=$?
   [[ -n $token ]] || die "Command failed"
@@ -134,10 +136,14 @@ setup:use-auth() {
 setup:json-perl() {
   clear
 
-  local perl="$(perl -e 'print "OK"' 2> /dev/null)"
-  local perl_json_pp="$(perl -MJSON::PP -e 'print "OK"' 2> /dev/null)"
-  local perl_json="$(perl -MJSON -e 'print "OK"' 2> /dev/null)"
-  local perl_json_maybexs="$(
+  local perl
+  perl="$(perl -e 'print "OK"' 2> /dev/null)"
+  local perl_json_pp
+  perl_json_pp="$(perl -MJSON::PP -e 'print "OK"' 2> /dev/null)"
+  local perl_json
+  perl_json="$(perl -MJSON -e 'print "OK"' 2> /dev/null)"
+  local perl_json_maybexs
+  perl_json_maybexs="$(
     perl -MJSON::MaybeXS -e 'print "OK"' 2> /dev/null
   )"
   read-config-value json-lib && set="$value" || set=

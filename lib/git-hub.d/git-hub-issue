@@ -113,7 +113,8 @@ write-issue() {
   # description="$(printf "$description")"
   # description="$(format-markdown "$description")"
   # echo "$description"
-  local comments="$(JSON.get -n /comments -)"
+  local comments
+  comments="$(JSON.get -n /comments -)"
   if [[ $comments -gt 0 ]]; then
     echo $( colorize LABEL Comments: )
     command=comments
@@ -163,7 +164,8 @@ command:issue-edit() {
   old_assignee="$(JSON.get -a /assignee/login -)"
   old_milestone="$(JSON.get -a /milestone/number -)"
 
-  local issue_report="$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')"
+  local issue_report
+  issue_report="$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')"
 
   editor-comment-state "
 ---

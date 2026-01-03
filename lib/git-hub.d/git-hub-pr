@@ -4,8 +4,10 @@ command:pr-new() {
   require-auth
   get-args "?number:'none'"
 
-  local owner="$(get-owner)"
-  local repo="$(get-repo)"
+  local owner
+  owner="$(get-owner)"
+  local repo
+  repo="$(get-repo)"
 
   assert-inside-git-repo
   assert-repo-top-level
@@ -27,7 +29,8 @@ command:pr-new() {
   git fetch "$parent_remote_name" "$parent_base" &> /dev/null ||
     abort "Can't fetch parent remote='$parent_remote_name' branch='$parent_base'"
 
-  local diff="$(git diff "$parent_remote_name"/"$parent_base".."$branch_name")"
+  local diff
+  diff="$(git diff "$parent_remote_name"/"$parent_base".."$branch_name")"
   if [[ -z $diff ]]; then
     abort "No changes between $parent_remote_name/$parent_base and $branch_name."
   fi
@@ -38,7 +41,8 @@ command:pr-new() {
 
   if [[ $number =~ ^[0-9]+$ ]]; then
     local prompt_msg="Attach PR $owner/$repo:$branch_name -> $parent_owner_repo:$parent_base to issue #$number? [yN]"
-    local doit=$(prompt "$prompt_msg")
+    local doit
+    doit=$(prompt "$prompt_msg")
     if [[ $doit =~ ^[yY] ]]; then
       api-post "$url" "$(
         json-dump-object head "$head" base "$base" issue "$number"

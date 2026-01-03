@@ -27,7 +27,8 @@ command:repo-init() {
   if "$need_repo"; then
     (
       cd "$dir"
-      local name="$(basename "$PWD")"
+      local name
+      name="$(basename "$PWD")"
       set -x
       git hub repo-new "$name"
     )
@@ -36,7 +37,8 @@ command:repo-init() {
     get-var login
     (
       cd "$dir"
-      local name="$(basename "$PWD")"
+      local name
+      name="$(basename "$PWD")"
       set -x
       git remote add origin "git@github.com:$login/$name.git"
     )

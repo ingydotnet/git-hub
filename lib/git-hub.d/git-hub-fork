@@ -32,7 +32,8 @@ command:fork() {
     repo_name="$organization/$repo"
   else
     api-post "/repos/$owner/$repo/forks" '{}'
-    local login="$(get-login)"
+    local login
+    login="$(get-login)"
     msg_ok="Repository '$owner/$repo' forked to '$login'"
     repo_name="$login/$repo"
   fi

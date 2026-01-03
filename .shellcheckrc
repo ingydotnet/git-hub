@@ -1,3 +1,4 @@
 # SC1091 (info): Not following
 # SC2034 (warning): Variable appears unused (false positives due to indirect refs)
-disable=1091,2034
+# SC2154 (warning): Variable referenced but not assigned (false positives - assigned by get-args framework)
+disable=1091,2034,2154

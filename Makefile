@@ -54,7 +54,7 @@ ifeq ($(shell which prove),)
 	@echo '`make test` requires the `prove` utility'
 	@exit 1
 endif
-	prove $(PROVEOPT:%=% )test/
+	prove$(if $v, -v) test/
 
 test-shellcheck: $(SHELLCHECK)
 	@if $(SHELLCHECK-CMD) $(SHELL-SCRIPTS); then \

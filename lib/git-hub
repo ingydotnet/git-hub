@@ -283,8 +283,10 @@ api-call() {
     local fetched="$GIT_HUB_CACHE/$command_sha1/fetched"
     if [[ "$force_cache" && -f "$fetched" ]]; then
       local force_cache_expire="${GIT_HUB_FORCE_CACHE_EXPIRE:-30}"
-      local mtime="$(date -r "$fetched" +%s)"
-      local now="$(date +%s)"
+      local mtime
+      mtime="$(date -r "$fetched" +%s)"
+      local now
+      now="$(date +%s)"
       if [[ $(($mtime + $force_cache_expire)) -gt "$now" ]]; then
         expired=0
       fi
@@ -347,7 +349,8 @@ format-curl-command() {
   )
   [[ -n $data ]] || [[ $action = PUT ]] && curl_command+=(-d "$data")
   if [[ -n "$basic_auth" ]]; then
-    local login="$(get-login)"
+    local login
+    login="$(get-login)"
     if [[ -n $GIT_HUB_PASSWORD ]]; then
       curl_command+=(-u "$login:$GIT_HUB_PASSWORD")
     else
@@ -642,7 +645,8 @@ get-login() {
 }
 
 get-owner() {
-  local owner="$(git config github.owner)"
+  local owner
+  owner="$(git config github.owner)"
   if [[ -n $owner ]]; then
     echo "$owner"
     return 0
@@ -667,8 +671,10 @@ get-remote-name() {
 
 get-default-remote-name() {
   [[ -n $remote_name ]] && return
-  local owner="$(get-repo-config-owner)"
-  local repo="$(get-repo-config repo)"
+  local owner
+  owner="$(get-repo-config-owner)"
+  local repo
+  repo="$(get-repo-config repo)"
   remote_name="$(
     git remote -v |
     grep "$owner/$repo" |
@@ -687,20 +693,25 @@ get-parent-owner-repo() {
   [[ -n $parent_owner_repo ]] && return
   get-parent-remote-name
   local remote_name="$parent_remote_name"
-  local parent_owner="$(get-repo-config owner)"
-  local parent_repo="$(get-repo-config repo)"
+  local parent_owner
+  parent_owner="$(get-repo-config owner)"
+  local parent_repo
+  parent_repo="$(get-repo-config repo)"
   parent_owner_repo="$parent_owner/$parent_repo"
 }
 
 get-parent-remote-name() {
   [[ -n $parent_remote_name ]] && return
-  local owner="$(get-owner)"
-  local repo="$(get-repo)"
+  local owner
+  owner="$(get-owner)"
+  local repo
+  repo="$(get-repo)"
   api-get "/repos/$owner/$repo"
   OK || {
     abort "Repo '$owner/$repo' not found"
   }
-  local value="$(JSON.get -a "/parent/full_name" -)"
+  local value
+  value="$(JSON.get -a "/parent/full_name" -)"
   if [[ -z $value ]]; then
     # parent for PR is self
     get-default-remote-name
@@ -717,7 +728,8 @@ get-parent-base() {
 }
 
 get-repo-config() {
-  local login="$(get-login)"
+  local login
+  login="$(get-login)"
   local remote="$remote_name"
   [[ -n $remote ]] && remote="^$remote"$'\t'
   urls=($(
@@ -836,10 +848,11 @@ report-list-process() {
     fi
     OK || return 0
     json-var-list "${fields[@]}"
+    local page_size
     if [[ -n $key_prefix ]]; then
-      local page_size="$(JSON.cache | grep "^$key_prefix" | tail -n1 | cut -d '/' -f3)"
+      page_size="$(JSON.cache | grep "^$key_prefix" | tail -n1 | cut -d '/' -f3)"
     else
-      local page_size="$(JSON.cache | tail -n1 | cut -d '/' -f2)"
+      page_size="$(JSON.cache | tail -n1 | cut -d '/' -f2)"
     fi
     [[ -z $page_size ]] && say '--None--' && break
     local counter=0
@@ -966,7 +979,8 @@ report-data-process() {
 
 report-value() {
   local key="${1//__/\/}"
-  local value="$(JSON.get -a "/$key" -)"
+  local value
+  value="$(JSON.get -a "/$key" -)"
   local label="$key"
   if [[ $key == created_at ]]; then
     value="${value%T*}"
@@ -1318,7 +1332,8 @@ set-var() {
 get-var() {
   local var="${1//-/_}"
   [[ -n ${!var} ]] && return
-  local env="GIT_HUB_$(echo "$var" | tr 'a-z' 'A-Z')"
+  local env
+  env="GIT_HUB_$(echo "$var" | tr 'a-z' 'A-Z')"
   printf -v "$var" "${!env}"
   [[ -n ${!var} ]] && return
   read-config-value "$1" || true
@@ -1420,12 +1435,14 @@ init-msg-file() {
 # ---
 # command: $commandline"
   if [[ -f $GIT_HUB_MSG_FILE ]]; then
-    local last_line=`tail -1 "$GIT_HUB_MSG_FILE"`
+    local last_line
+    last_line=`tail -1 "$GIT_HUB_MSG_FILE"`
     if [[ $last_line =~ ^#[[:space:]]command:[[:space:]](.*) ]]; then
       local last_cmd="git hub ${BASH_REMATCH[1]}"
       local date
       if osx; then
-        local epoch=`stat -f "%m" "$GIT_HUB_MSG_FILE"`
+        local epoch
+        epoch=`stat -f "%m" "$GIT_HUB_MSG_FILE"`
         date=`date -r "$epoch"`
       else
         date=`date -r "$GIT_HUB_MSG_FILE"`
@@ -1477,7 +1494,8 @@ Found existing $GIT_HUB_MSG_FILE from:
 }
 
 delete-empty-msg-file() {
-  local content=`grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$'`
+  local content
+  content=`grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$'`
   if [[ -z "$content" ]]; then
     rm "$GIT_HUB_MSG_FILE"
   fi
