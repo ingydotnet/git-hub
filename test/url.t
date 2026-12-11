@@ -33,7 +33,7 @@ url="$(
   git hub url
 )"
 # Make sure output URL has 'bar' in it:
-like "$url" bar "'git hub url' repects branches"
+like "$url" bar "'git hub url' respects branches"
 
 # Clean up test repo:
 rm -fr tmp

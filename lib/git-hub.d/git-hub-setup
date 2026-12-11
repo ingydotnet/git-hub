@@ -87,7 +87,7 @@ It seems that you already have a token. To see your token, run these commands:
     git hub config api-token
     git hub token-list
 
-Verify that this is the correct token, If not, we will generate a new token
+Verify that this is the correct token. If not, we will generate a new token
 for you and put it in the config file.
 
 ...

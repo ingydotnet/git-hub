@@ -42,7 +42,7 @@ Available scopes are:
   public_repo   Read/write access to public repos and organizations.
   repo          Read/write access to public and private repos and orgs.
   repo:status   Read/write access to public and private repo commit statuses.
-  delete_repo   Delete access to adminable repositories.
+  delete_repo   Access to delete repositories you administer.
   notifications Read access to a user’s notifications.
   gist          Write access to gists.
 

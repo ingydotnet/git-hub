@@ -59,7 +59,7 @@ d,dryrun        Check arguments but don't actually run the API command
 T               Show (don't hide) API token in the verbose output
  
 O               Debug - Show response output
-H               Debug - Show reponse headers
+H               Debug - Show response headers
 J               Debug - Show parsed JSON response
 R               Debug - Repeat last command without contacting server
 x               Debug - Turn on Bash trace (set -x) output

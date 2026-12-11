@@ -4,7 +4,7 @@
  * find bug
  * `git checkout -b fix-bug`
  * fix bug
- * `gut hub fork --with-remote frioux`
+ * `git hub fork --with-remote frioux`
  * `git push frioux fix-bug`
  * `git hub pull-request --to foo` (*maybe* default --to if it's a fork?)
 

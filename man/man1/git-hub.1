@@ -226,7 +226,7 @@ There are a number of debug options that will give you lots of extra information
 .ie n .IP """\-O""" 4
 .el .IP "\f(CW\-O\fR" 4
 .IX Item "-O"
-Show the \s-1API\s0 reponse output. Always in \s-1JSON\s0 format. \s-1JSON\s0 is pretty-printed.
+Show the \s-1API\s0 response output. Always in \s-1JSON\s0 format. \s-1JSON\s0 is pretty-printed.
 .ie n .IP """\-H""" 4
 .el .IP "\f(CW\-H\fR" 4
 .IX Item "-H"
@@ -277,7 +277,7 @@ A GitHub repository name. If this argument is optional, it defaults to the GitHu
 .ie n .IP """<owner>/<repo>""" 4
 .el .IP "\f(CW<owner>/<repo>\fR" 4
 .IX Item "<owner>/<repo>"
-Many commands need both an owner and repo separated by a slash. If the owner is you (your GitHub login) you can omit it (but you still need the leading slash). Like \f(CW\*(C`/myrepo\*(C'\fR, instead of \f(CW\*(C`me/myrepo\*(C'\fR. If this argument is optional, it defaults the the owner and repo of the GitHub repo you are in.
+Many commands need both an owner and repo separated by a slash. If the owner is you (your GitHub login) you can omit it (but you still need the leading slash). Like \f(CW\*(C`/myrepo\*(C'\fR, instead of \f(CW\*(C`me/myrepo\*(C'\fR. If this argument is optional, it defaults to the owner and repo of the GitHub repo you are in.
 .ie n .IP """<key\-value\-pair>""" 4
 .el .IP "\f(CW<key\-value\-pair>\fR" 4
 .IX Item "<key-value-pair>"
@@ -424,7 +424,7 @@ Stop following one or more users.
 .ie n .IP """clone ([<owner>/]<repo> [<directory>])...""" 4
 .el .IP "\f(CWclone ([<owner>/]<repo> [<directory>])...\fR" 4
 .IX Item "clone ([<owner>/]<repo> [<directory>])..."
-Clone a GitHub repo. Always uses \f(CW\*(C`\-\-recursive\*(C'\fR so you get submodules too. You can specifiy a list of repos. If you specify a directory for a repo, it should be an absolute path name or else begin with '.\fI' or '..\fR' so that it can be distinguished from another repo name.
+Clone a GitHub repo. Always uses \f(CW\*(C`\-\-recursive\*(C'\fR so you get submodules too. You can specify a list of repos. If you specify a directory for a repo, it should be an absolute path name or else begin with '.\fI' or '..\fR' so that it can be distinguished from another repo name.
 .ie n .IP """repos [<user>]""" 4
 .el .IP "\f(CWrepos [<user>]\fR" 4
 .IX Item "repos [<user>]"
@@ -698,7 +698,7 @@ These commands are for editing your \f(CW\*(C`git\-hub\*(C'\fR config file and m
 .ie n .IP """config [<config\-key> [<config\-value>]]""" 4
 .el .IP "\f(CWconfig [<config\-key> [<config\-value>]]\fR" 4
 .IX Item "config [<config-key> [<config-value>]]"
-With no args, this command will print the contents of \f(CW\*(C`~/.git\-hub/config\*(C'\fR. With With one argument (a key), print the current value of the config key. With two arguments (key value), set the value of the config key. 4 keys are currently supported: \f(CW\*(C`login\*(C'\fR, \f(CW\*(C`api\-token\*(C'\fR, \f(CW\*(C`use\-auth\*(C'\fR, and \f(CW\*(C`json\-lib\*(C'\fR.
+With no args, this command will print the contents of \f(CW\*(C`~/.git\-hub/config\*(C'\fR. With one argument (a key), print the current value of the config key. With two arguments (key value), set the value of the config key. 4 keys are currently supported: \f(CW\*(C`login\*(C'\fR, \f(CW\*(C`api\-token\*(C'\fR, \f(CW\*(C`use\-auth\*(C'\fR, and \f(CW\*(C`json\-lib\*(C'\fR.
 .ie n .IP """config\-unset <config\-key>""" 4
 .el .IP "\f(CWconfig\-unset <config\-key>\fR" 4
 .IX Item "config-unset <config-key>"

@@ -186,7 +186,7 @@ information (albeit in a less pretty format).
 
 =item C<-O>
 
-Show the API reponse output. Always in JSON format. JSON is pretty-printed.
+Show the API response output. Always in JSON format. JSON is pretty-printed.
 
 =item C<-H>
 
@@ -264,7 +264,7 @@ C<GIT_HUB_REPO_NAME> environment variable.
 Many commands need both an owner and repo separated by a slash. If the owner
 is you (your GitHub login) you can omit it (but you still need the leading
 slash). Like C</myrepo>, instead of C<me/myrepo>. If this argument is
-optional, it defaults the the owner and repo of the GitHub repo you are in.
+optional, it defaults to the owner and repo of the GitHub repo you are in.
 
 =item C<< <key-value-pair> >>
 
@@ -440,7 +440,7 @@ Stop following one or more users.
 =item C<< clone ([<owner>/]<repo> [<directory>])... >>
 
 Clone a GitHub repo. Always uses C<--recursive> so you get submodules too. You
-can specifiy a list of repos. If you specify a directory for a repo, it should
+can specify a list of repos. If you specify a directory for a repo, it should
 be an absolute path name or else begin with '.I<' or '..>' so that it can be
 distinguished from another repo name.
 
@@ -762,7 +762,7 @@ GitHub authentication tokens.
 =item C<< config [<config-key> [<config-value>]] >>
 
 With no args, this command will print the contents of C<~/.git-hub/config>.
-With With one argument (a key), print the current value of the config key.
+With one argument (a key), print the current value of the config key.
 With two arguments (key value), set the value of the config key. 4 keys are
 currently supported: C<login>, C<api-token>, C<use-auth>, and C<json-lib>.
 

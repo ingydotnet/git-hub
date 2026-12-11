@@ -34,4 +34,4 @@ git-hub is always aware of its repo context.
 
 The test data is stored under `test/commands/<command>`, and contains the
 stdout and stderr from the command. It also contains all the API call
-responses, which are stored under sha1 disrectories.
+responses, which are stored under sha1 directories.

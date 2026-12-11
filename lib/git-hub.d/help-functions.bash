@@ -125,7 +125,7 @@ help:clone() {
   Usage: git hub clone ([<owner>/]<repo> [<directory>])...
 
   Clone a GitHub repo. Always uses `--recursive` so you get submodules too.
-  You can specifiy a list of repos. If you specify a directory for a repo, it
+  You can specify a list of repos. If you specify a directory for a repo, it
   should be an absolute path name or else begin with './' or '../' so that it
   can be distinguished from another repo name.
 ...
@@ -156,7 +156,7 @@ help:config() {
   Usage: git hub config [<config-key> [<config-value>]]
 
   With no args, this command will print the contents of `~/.git-hub/config`.
-  With With one argument (a key), print the current value of the config key.
+  With one argument (a key), print the current value of the config key.
   With two arguments (key value), set the value of the config key. 4 keys are
   currently supported: `login`, `api-token`, `use-auth`, and `json-lib`.
 ...
