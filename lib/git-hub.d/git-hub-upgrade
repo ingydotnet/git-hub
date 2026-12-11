@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 command:upgrade() {
-  local path="$0"
+  local path=$0
   local branch
   branch=$(git rev-parse --abbrev-ref HEAD)
   if [[ $branch != main ]]; then

@@ -23,7 +23,7 @@ command:token-new() {
   local scopes='"scopes":["user","repo","gist"]'
   if [[ $note ]]; then
     json-escape "$note" escaped_note
-    json="{$scopes,"'"note":"'"$escaped_note"'"}'
+    json="{$scopes,"'"note":"'$escaped_note'"}'
   else
     json="{$scopes}"
   fi
@@ -81,7 +81,7 @@ command:token-get() {
   local value
   value=$(JSON.get -a "/$key" -)
   if [[ $value ]]; then
-    msg_ok="$value"
+    msg_ok=$value
   else
     msg_fail="Couldn't get value for '$key'"
     OK=1

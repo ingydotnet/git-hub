@@ -25,5 +25,5 @@ read-config-value() {
       value=
     fi
   fi
-  value=$(git config -f $GIT_HUB_CONFIG "git-hub.$1") || value="$2"
+  value=$(git config -f $GIT_HUB_CONFIG "git-hub.$1") || value=$2
 }

@@ -5,9 +5,9 @@ source git-hub-subclass
 api-call() {
   format-curl-command "$@"
 
-  command_header_file="$GIT_HUB_CACHE/$command_sha1/head"
-  command_output_file="$GIT_HUB_CACHE/$command_sha1/out"
-  command_error_file="$GIT_HUB_CACHE/$command_sha1/err"
+  command_header_file=$GIT_HUB_CACHE/$command_sha1/head
+  command_output_file=$GIT_HUB_CACHE/$command_sha1/out
+  command_error_file=$GIT_HUB_CACHE/$command_sha1/err
 
   if [[ -s $command_output_file ]]; then
     JSON__cache=$(cat $command_output_file | JSON.load)

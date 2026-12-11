@@ -6,7 +6,7 @@ command:issue-new() {
   require-auth
   get-args '?owner:get-user/repo:get-repo'
 
-  local url="/repos/$owner/$repo/issues"
+  local url=/repos/$owner/$repo/issues
 
   editor-title-body "
 # Creating a new issue for '$owner/$repo':
@@ -57,7 +57,7 @@ format-entry:issues() {
   else
 #    printf "#%-3d (%s) %-6s @%-16s %s\n" \
 #      "$number" "${updated/T*/}" "$state" "$creator" "$title"
-    local updated="${updated/T*/}"
+    local updated=${updated/T*/}
     color-table-row \
       "#%-3d" BOLD "$number" \
       ""      DATE "($updated)" \
@@ -125,9 +125,9 @@ write-issue() {
 }
 
 format-entry:comments() {
-  local number="$1"
-  local creator="$2"
-  local created="${3/T*/}"
+  local number=$1
+  local creator=$2
+  local created=${3/T*/}
 
     color-table-row \
       "%d)"   LABEL "$number" \

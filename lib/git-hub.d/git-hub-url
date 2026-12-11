@@ -14,30 +14,30 @@ command:url() {
   pwd=${pwd%/}
   local path='' line=''
   if inside-git-repo && [[ $# -gt 0 && -e $1 ]]; then
-    path="$1"
-    path="${path%/}"
-    [[ $2 ]] && line="$2"
+    path=$1
+    path=${path%/}
+    [[ $2 ]] && line=$2
     command_arguments=()
   fi
 
   get-args '?owner:get-user/repo:get-repo'
   branch=$(git rev-parse --abbrev-ref HEAD)
-  url="https://github.com/$owner/$repo/tree/$branch"
+  url=https://github.com/$owner/$repo/tree/$branch
 
   if [[ $path == . ]]; then
     path=""
   fi
 
   if [[ $pwd && $path ]]; then
-    path="$pwd/$path"
+    path=$pwd/$path
   elif [[ $pwd ]]; then
     path=$pwd
   fi
 
   if [[ $path ]]; then
-    url+="/$path"
+    url+=/$path
     if [[ $line ]]; then
-      url+="#L$line"
+      url+=#L$line
     fi
   fi
 

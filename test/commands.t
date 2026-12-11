@@ -25,7 +25,7 @@ main() {
     [[ $test_dir =~ _repos ]] && continue
 
 
-    export GIT_HUB_CACHE="$test_dir"
+    export GIT_HUB_CACHE=$test_dir
     bash "$test_dir"/run.bash \
       > "$TEST_DIR/stdout" \
       2> "$TEST_DIR/stderr" || true
@@ -38,7 +38,7 @@ main() {
 }
 
 file-test() {
-  local file="$1"
+  local file=$1
   local label=$test_dir
   label="${label#"$TEST_DIR"/}"
   label+=" ($file)"

@@ -24,8 +24,8 @@ command:info() {
   user=$(get-user || true);   [[ $user ]] || user=n/a
   owner=$(get-owner || true); [[ $owner ]] || owner=n/a
   repo=$(get-repo || true);   [[ $repo ]] || repo=n/a
-  get-remote-name && remote="$value" || remote=n/a
-  get-branch-name; [[ $branch_name ]] && branch="$branch_name" || branch=n/a
+  get-remote-name && remote=$value || remote=n/a
+  get-branch-name; [[ $branch_name ]] && branch=$branch_name || branch=n/a
 
   cat <<...
 Version:  $GIT_HUB_VERSION
@@ -72,7 +72,7 @@ local env=(
   VERSION
 )
 for e in "${env[@]}"; do
-  var="GIT_HUB_$e"
+  var=GIT_HUB_$e
   if [[ ${!var} ]]; then
     printf "%-25s %s\n" "$var" "${!var}"
   fi
@@ -125,9 +125,9 @@ command:clone() {
   get-args '?owner:get-user/repo:get-repo' '?dir'
   msg_ok=0
 
-  owner_repo="$owner/$repo"
+  owner_repo=$owner/$repo
 
-  url="git@github.com:$owner_repo"
+  url=git@github.com:$owner_repo
   local cmd="git clone --recursive $url $dir"
   execute-clone-cmd "$cmd"
 }

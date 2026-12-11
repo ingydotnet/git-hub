@@ -338,7 +338,7 @@ $function_list
         local repocommand=\$(__git_find_on_cmdline "\$repocommands")
         if [ -n "\$repocommand" ]; then
 
-            local repo_to_complete="\$cur"
+            local repo_to_complete=\$cur
             if [[ -z \$repo_to_complete || \$repo_to_complete == \@ ]]; then
                 local login=`git hub config login`
                 COMPREPLY=("\$login/")
@@ -346,12 +346,12 @@ $function_list
             elif [[ \$repo_to_complete =~ ^\@/ || \$repo_to_complete =~ ^/ ]]; then
                 local login=`git hub config login`
                 repo_to_complete="\${repo_to_complete/\\\@}"
-                repo_to_complete="\$login""\$repo_to_complete"
+                repo_to_complete=\$login\$repo_to_complete
             elif [[ \$repo_to_complete =~ ^\@.+/ ]]; then
                 repo_to_complete="\${repo_to_complete/\\\@}"
             elif [[ \$repo_to_complete =~ ^([a-zA-Z0-9_-]+)\$ ]]; then
                 local login=`git hub config login`
-                repo_to_complete="\$login/\$repo_to_complete"
+                repo_to_complete=\$login/\$repo_to_complete
             fi
 
             # note: username completion works only for lowercase at the
@@ -359,7 +359,7 @@ $function_list
             if [[ \$repo_to_complete =~ ^@([a-z0-9_][a-z0-9_-]+) ]];
             then
                 # git hub repo \@foo<TAB>
-                local username="\${BASH_REMATCH[1]}"
+                local username=\${BASH_REMATCH[1]}
                 # first, check the cache
                 local cached
                 git-hub-try-cache "user" "\$username"
@@ -373,7 +373,7 @@ $function_list
                 COMPREPLY=( \$( compgen -W "\$comp" -- "\@\$username" ) )
                 local count=\${#COMPREPLY[\@]}
                 if [[ \$count -eq 1 ]]; then
-                    local user="\${COMPREPLY[0]}"
+                    local user=\${COMPREPLY[0]}
                     user="\${user/\\\@/}"
                     COMPREPLY=("\$user/")
                 fi
@@ -386,12 +386,12 @@ $function_list
                 if [[ \$repo_to_complete =~ ^([a-zA-Z0-9_-]+)/(.*) ]];
                 then
                     # git hub repo foobar/<TAB>
-                    username="\${BASH_REMATCH[1]}"
-                    reponame="\${BASH_REMATCH[2]}"
+                    username=\${BASH_REMATCH[1]}
+                    reponame=\${BASH_REMATCH[2]}
                 else
                     # git hub repo foobar<TAB>
                     username=`git hub config login`
-                    reponame="\$repo_to_complete"
+                    reponame=\$repo_to_complete
                 fi
 
                 # first, check the cache
@@ -415,24 +415,24 @@ $function_list
 }
 
 git-hub-save-repo-cache() {
-    __git_hub_last_repo="\$1"
+    __git_hub_last_repo=\$1
     __git_hub_last_repo_result=("\${reponames[@]}")
 }
 
 git-hub-save-user-cache() {
-    __git_hub_last_user="\$1"
+    __git_hub_last_user=\$1
     __git_hub_last_user_result=("\${users[@]}")
 }
 
 git-hub-try-cache() {
-    local cachetype="\$1"
-    local name="\$2"
-    local last="__git_hub_last_\$cachetype"
-    local last_result="__git_hub_last_\${cachetype}_result"
+    local cachetype=\$1
+    local name=\$2
+    local last=__git_hub_last_\$cachetype
+    local last_result=__git_hub_last_\${cachetype}_result
     # if we got 100 results that means that there were probably more, so the
     # result is incomplete. We only return this cached result if the
     # key equals the cache key from last time.
-    local key="\${!last}"
+    local key=\${!last}
     local result
     if [[ \$cachetype == user ]]; then
         result=("\${__git_hub_last_user_result[@]}")

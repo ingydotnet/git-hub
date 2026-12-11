@@ -70,7 +70,7 @@ SELFFILE=${BASH_SOURCE[0]}
 while [[ -h $SELFFILE ]]; do
   SELFDIR=$(cd -P "$(dirname "$SELFFILE")" && pwd -P)
   SELFFILE=$(readlink "$SELFFILE")
-  [[ ${SELFFILE:0:1} == / ]] || SELFFILE="$SELFDIR/$SELFFILE"
+  [[ ${SELFFILE:0:1} == / ]] || SELFFILE=$SELFDIR/$SELFFILE
 done
 SELFDIR=$(cd -P "$(dirname "$SELFFILE")" && pwd -P)
 source "$SELFDIR/git-hub.d/bash+.bash"
@@ -136,7 +136,7 @@ run-command() {
       rm -f "$GIT_HUB_MSG_FILE"
     fi
   else
-    local status_msg="msg_$status_code"
+    local status_msg=msg_$status_code
     if [[ ${!status_msg} ]]; then
       nay "${!status_msg}"
     elif [[ $status_code ]] && can "status-$status_code:$command"; then
@@ -198,7 +198,7 @@ run-each() {
 #------------------------------------------------------------------------------
 command:help() {
   source-ext help-functions.bash
-  local cmd="${command_arguments[0]}"
+  local cmd=${command_arguments[0]}
   if [[ $cmd ]]; then
     if can "help:$cmd"; then
       "help:$cmd"
@@ -263,7 +263,7 @@ api-call() {
       [[ $api_token ]] &&
         cc="${cc/token $api_token/token ********}"
       [[ $GIT_HUB_PASSWORD ]] &&
-        cc="${cc/$login:$GIT_HUB_PASSWORD/$login:********}"
+        cc=${cc/$login:$GIT_HUB_PASSWORD/$login:********}
     fi
     echo "$cc"$'\n' >&2
   fi
@@ -284,9 +284,9 @@ api-call() {
   else
 
     local expired=1
-    local fetched="$GIT_HUB_CACHE/$command_sha1/fetched"
+    local fetched=$GIT_HUB_CACHE/$command_sha1/fetched
     if [[ $force_cache && -f $fetched ]]; then
-      local force_cache_expire="${GIT_HUB_FORCE_CACHE_EXPIRE:-30}"
+      local force_cache_expire=${GIT_HUB_FORCE_CACHE_EXPIRE:-30}
       local mtime
       mtime=$(date -r "$fetched" +%s)
       local now
@@ -296,7 +296,7 @@ api-call() {
       fi
     fi
     if [[ $expired -ne 0 ]]; then
-      local cache_dir="$GIT_HUB_CACHE/$command_sha1"
+      local cache_dir=$GIT_HUB_CACHE/$command_sha1
       mkdir -p "$cache_dir"
       # Actually run the curl command!
       (
@@ -331,20 +331,20 @@ api-call() {
 # Build curl command in a global array. This is the only way to preserve
 # quoted whitespace.
 format-curl-command() {
-  local action="$1"
-  local url="$2"
-  local data="$3"
+  local action=$1
+  local url=$2
+  local data=$3
 
   [[ $url =~ [a-zA-Z0-9]/(/|$) ]] &&
     error "API url '$url' looks suspiciously wrong"
 
   "$use_auth" && require-auth 1
 
-  local user_agent="git-hub-$GIT_HUB_VERSION"
+  local user_agent=git-hub-$GIT_HUB_VERSION
   # Cheap trick to make github pretty-print the JSON output.
-  "$show_output" && user_agent="curl-$user_agent"
+  "$show_output" && user_agent=curl-$user_agent
 
-  [[ $url =~ ^https?: ]] || url="$GIT_HUB_API_URI$url"
+  [[ $url =~ ^https?: ]] || url=$GIT_HUB_API_URI$url
 
   curl_command=(
     curl
@@ -371,13 +371,13 @@ format-curl-command() {
   printf -v sha1seed '%s ' "${curl_command[@]}"
   sha1seed=${sha1seed% }
   [[ $api_token ]] && [[ $GIT_HUB_TEST_MAKE ]] &&
-    sha1seed="${sha1seed/$api_token/0123456789abcdef0123456789abcdef01234567}"
+    sha1seed=${sha1seed/$api_token/0123456789abcdef0123456789abcdef01234567}
   # echo "$sha1seed" >> sha1seed
   "$show_output" && sha1seed+=' -O'
   command_sha1=$(echo "$sha1seed" | $sha1sum | cut -d ' ' -f1)
-  command_header_file="$GIT_HUB_CACHE/$command_sha1/head"
-  command_output_file="$GIT_HUB_CACHE/$command_sha1/out"
-  command_error_file="$GIT_HUB_CACHE/$command_sha1/err"
+  command_header_file=$GIT_HUB_CACHE/$command_sha1/head
+  command_output_file=$GIT_HUB_CACHE/$command_sha1/out
+  command_error_file=$GIT_HUB_CACHE/$command_sha1/err
 
   if ! "$no_cache" &&
     [[ ! $url =~ hooks$ ]] &&
@@ -451,7 +451,7 @@ OK() { return "$OK"; }
 #------------------------------------------------------------------------------
 check-config() {
   [[ -e $GIT_HUB_CONFIG ]] || config-not-setup
-  read-config-value login && login="$value" || login=
+  read-config-value login && login=$value || login=
   if [[ -z $login ]]; then
     config-not-setup
   fi
@@ -510,12 +510,12 @@ get-args() {
 
   while [[ ${#specs[@]} -gt 0 ]]; do
     local optional=false
-    local spec="${specs[0]}"
-    local arg="${args[0]}"
+    local spec=${specs[0]}
+    local arg=${args[0]}
     local re='^\?'
     if [[ $spec =~ $re ]]; then
       optional=true
-      spec="${spec#\?}"
+      spec=${spec#\?}
       if [[ $spec =~ / ]] &&
         [[ ! $spec =~ : ]] &&
         [[ ! $arg =~ / ]]
@@ -559,14 +559,14 @@ keyword-assign() {
   for ((i = 0; i < ${#kargs[@]}; i++)); do
     if [[ ${kargs[$i]} == "$spec" ]]; then
       i=$((i + 1))
-      local var="${spec#--}"
-      local val="${kargs[$i]}"
-      [[ $val == @ ]] && val="$login"
+      local var=${spec#--}
+      local val=${kargs[$i]}
+      [[ $val == @ ]] && val=$login
       printf -v "$var" '%s' "$val"
     elif [[ ${kargs[$i]} =~ ^$spec=(.*) ]]; then
-      local var="${spec#--}"
-      local val="${BASH_REMATCH[1]}"
-      [[ $val == @ ]] && val="$login"
+      local var=${spec#--}
+      local val=${BASH_REMATCH[1]}
+      [[ $val == @ ]] && val=$login
       printf -v "$var" '%s' "$val"
     else
       args+=("${kargs[$i]}")
@@ -578,11 +578,11 @@ spec-assign() {
   [[ $spec =~ / ]] && slash-assign && return
   [[ $spec =~ ^% ]] && hash-assign && return
   [[ $spec =~ ^@ ]] && array-assign && return
-  local spec="$spec"
-  local arg="$arg"
-  [[ $arg == @ ]] && arg="$login"
-  local var="${spec/:*/}"
-  [[ $spec =~ : ]] && spec="${spec#"$var":}" || spec=
+  local spec=$spec
+  local arg=$arg
+  [[ $arg == @ ]] && arg=$login
+  local var=${spec/:*/}
+  [[ $spec =~ : ]] && spec=${spec#"$var":} || spec=
   if [[ -z $arg ]]; then
     for func in ${spec/:/ }; do
       if [[ $func == empty ]]; then
@@ -604,23 +604,23 @@ spec-assign() {
 }
 
 slash-assign() {
-  local spec1="${spec/\/*/}"
-  local spec2="${spec#"$spec1"/}"
+  local spec1=${spec/\/*/}
+  local spec2=${spec#"$spec1"/}
   local arg1='' arg2=''
   if [[ $arg =~ / ]]; then
-    local arg1="${arg/\/*/}"
-    local arg2="${arg#"$arg1"/}"
+    local arg1=${arg/\/*/}
+    local arg2=${arg#"$arg1"/}
   elif "$optional"; then
     local arg1=''
-    local arg2="$arg"
+    local arg2=$arg
   else
     error "invalid value '$arg' for '$spec'"
   fi
-  local spec="$spec1"
-  local arg="$arg1"
+  local spec=$spec1
+  local arg=$arg1
   spec-assign
-  local spec="$spec2"
-  local arg="$arg2"
+  local spec=$spec2
+  local arg=$arg2
   spec-assign
 }
 
@@ -628,13 +628,13 @@ hash-assign() {
   if [[ $(( ${#args[@]} % 2)) -eq 1 ]]; then
     error "odd number of items for key/value pairs"
   fi
-  local spec="${spec#%}"
+  local spec=${spec#%}
   eval "$spec"'=("${args[@]}")'
   args=()
 }
 
 array-assign() {
-  local spec="${spec#@}"
+  local spec=${spec#@}
   eval "$spec"'=("${args[@]}")'
   args=()
 }
@@ -670,7 +670,7 @@ get-gist() {
 
 get-remote-name() {
   value=
-  [[ $remote_name ]] && value="$remote_name" && return
+  [[ $remote_name ]] && value=$remote_name && return
   value=$(get-default-remote-name)
   [[ $value ]] && return 0 || return 1
 }
@@ -698,12 +698,12 @@ get-branch-name() {
 get-parent-owner-repo() {
   [[ $parent_owner_repo ]] && return
   get-parent-remote-name
-  local remote_name="$parent_remote_name"
+  local remote_name=$parent_remote_name
   local parent_owner
   parent_owner=$(get-repo-config owner)
   local parent_repo
   parent_repo=$(get-repo-config repo)
-  parent_owner_repo="$parent_owner/$parent_repo"
+  parent_owner_repo=$parent_owner/$parent_repo
 }
 
 get-parent-remote-name() {
@@ -721,7 +721,7 @@ get-parent-remote-name() {
   if [[ -z $value ]]; then
     # parent for PR is self
     get-default-remote-name
-    parent_remote_name="$remote_name"
+    parent_remote_name=$remote_name
   else
     parent_remote_name=$(git remote -v | grep "$value" | grep "(fetch)" | cut -f 1)
   fi
@@ -736,8 +736,8 @@ get-parent-base() {
 get-repo-config() {
   local login
   login=$(get-login)
-  local remote="$remote_name"
-  [[ $remote ]] && remote="^$remote"$'\t'
+  local remote=$remote_name
+  [[ $remote ]] && remote=^$remote$'\t'
   # Split the remote listing into tokens for the URL matcher below.
   # shellcheck disable=SC2207
   urls=($(
@@ -748,10 +748,10 @@ get-repo-config() {
   ))
   for x in "$login" '.*'; do
     for url in "${urls[@]}"; do
-      url="${url% (fetch)}"
-      url="${url% (push)}"
+      url=${url% (fetch)}
+      url=${url% (push)}
       [[ $url =~ .*://(.*) ]] &&
-        url="${BASH_REMATCH[1]}"
+        url=${BASH_REMATCH[1]}
       if [[ $1 == owner ]] || [[ $1 == repo ]]; then
         local re1="^[^:/]*[:/]($x)/(.*)\.git$"
         local re2="^[^:/]*[:/]($x)/(.*)$"
@@ -787,10 +787,10 @@ get-repo-config-owner() {
     cut -d' ' -f2
   ))
   for url in "${urls[@]}"; do
-    url="${url% (fetch)}"
-    url="${url% (push)}"
+    url=${url% (fetch)}
+    url=${url% (push)}
     [[ $url =~ .*://(.*) ]] &&
-      url="${BASH_REMATCH[1]}"
+      url=${BASH_REMATCH[1]}
     local re1="^[^:/]*[:/](.*)/(.*)\.git$"
     local re2="^[^:/]*[:/](.*)/(.*)$"
     if [[ $url =~ $re1 ]] || [[ $url =~ $re2 ]]; then
@@ -818,7 +818,7 @@ basic-auth() {
 }
 
 check-token-id() {
-  local id="$1"
+  local id=$1
   [[ ${#id} -eq 40 ]] &&
     error "'$command' requires a *token-id*, not a *token-value*."
   local regex='^[0-9]+$'
@@ -842,13 +842,13 @@ report-list() {
 
 report-list-process() {
   msg_ok=0
-  local url="$1" fields ii
+  local url=$1 fields ii
   read -ra fields <<< "$2"
   local list_max=${list_size:-1000}
   local line_max=$terminal_cols
   local per_page=100
   [[ $per_page -gt $list_max ]] && per_page=$list_max
-  url="${url/PER_PAGE/$per_page}"
+  url=${url/PER_PAGE/$per_page}
   [[ $title ]] && say "$title"
   local list_counter=1
   while true; do
@@ -870,7 +870,7 @@ report-list-process() {
     for ((ii = 0; ii <= page_size && counter < list_max; ii++)); do
       local -a values=()
       for field in "${fields[@]}"; do
-        var="${field//\//__}"_"$ii"
+        var=${field//\//__}_$ii
         values+=("${!var}")
         # unset as soon as we don't need it anymore; otherwise it might be
         # leftover when calling api-call and json-var-list more than once
@@ -923,8 +923,8 @@ default-format-entry() {
 }
 
 normalize-multiline-text-output() {
-  text="$1"
-  local indent="$2"
+  text=$1
+  local indent=$2
   text="${text//\\r/}"
   text="${text//\\n/$'\n'}"
   text=$(
@@ -937,7 +937,7 @@ normalize-multiline-text-output() {
             output+=$'\n'
           fi
           if [[ $line =~ ^\  ]]; then
-            output+="$indent$line"$'\n'
+            output+=$indent$line$'\n'
             code=true para=false
           else
             local width=81
@@ -980,7 +980,7 @@ report-data-process() {
   else
     json-prune-hash "${fields[@]}"
     for field in "${fields[@]}"; do
-      local skip="skip_field_$field"
+      local skip=skip_field_$field
       [[ ${!skip} ]] && continue
       report-value "$field"
     done
@@ -992,21 +992,21 @@ report-value() {
   local key="${1//__/\/}"
   local value
   value=$(JSON.get -a "/$key" -)
-  local label="$key"
+  local label=$key
   if [[ $key == created_at ]]; then
-    value="${value%T*}"
+    value=${value%T*}
   elif [[ $key == updated_at ]]; then
-    value="${value%T*}"
+    value=${value%T*}
   elif [[ $key == pushed_at ]]; then
     value="${value/T/ }"
-    value="${value/Z/}"
+    value=${value/Z/}
   fi
   if ! "$raw_output"; then
-    local var="label_$1"
-    label="${!var}"
+    local var=label_$1
+    label=${!var}
     if [[ -z $label ]]; then
-      label="$1"
-      label="${label/__*/}"
+      label=$1
+      label=${label/__*/}
       label=$(echo "$label" | tr '_' ' ')
       label=$(
         for word in $label; do
@@ -1039,7 +1039,7 @@ report-value() {
 }
 
 label_blog='Web Site'
-label_stargazers_count='Stars'
+label_stargazers_count=Stars
 label_homepage='Web Site'
 label_html_url='GitHub Page'
 label_ssh_url='Remote URL'
@@ -1072,7 +1072,7 @@ init-env() {
     GIT_HUB_PLUGIN_LIBS=$(
       $shopt_opt
       set -- "$GIT_HUB_PLUGIN_PATH"/*/lib
-      IFS=':'; echo "$*"
+      IFS=:; echo "$*"
     )
   fi
 
@@ -1098,8 +1098,8 @@ init-env() {
 }
 
 init-vars() {
-  terminal_cols="${GIT_HUB_TEST_COLS:-$(tput cols)}"
-  terminal_lines="${GIT_HUB_TEST_LINES:-$(tput lines)}"
+  terminal_cols=${GIT_HUB_TEST_COLS:-$(tput cols)}
+  terminal_lines=${GIT_HUB_TEST_LINES:-$(tput lines)}
   get-var list-size
   get-var-bool use-auth
   get-var-bool no-cache
@@ -1114,11 +1114,11 @@ init-colors() {
   get-var color
   [[ -z $color ]] && return
   if [[ $color == false || $color == off || $color == no ]]; then
-    color="never"
+    color=never
     return
   fi
   if [[ $color == true || $color == on || $color == yes ]]; then
-    color="auto"
+    color=auto
     shopt -s xpg_echo
     return
   fi
@@ -1156,14 +1156,14 @@ check-system-commands() {
 source-ext() {
   # The command or plugin selects the file at runtime.
   # shellcheck source=/dev/null
-  PATH="$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH" source "$1"
+  PATH=$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH source "$1"
 }
 
 source-ext-maybe() {
   set +e
   # The command or plugin selects the file at runtime.
   # shellcheck source=/dev/null
-  PATH="$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH" source "$1" 2> /dev/null
+  PATH=$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH source "$1" 2> /dev/null
   local rc=$?
   set -e
   return $rc
@@ -1172,7 +1172,7 @@ source-ext-maybe() {
 assert-env-var() {
   local var
   for var in "$@"; do
-    var="GIT_HUB_$var"
+    var=GIT_HUB_$var
     [[ ${!var} ]] ||
       abort "'$var' is not set"
   done
@@ -1214,15 +1214,15 @@ get-opts() {
   fi
 
   while [[ $# -gt 0 ]]; do
-    local option="$1"; shift
+    local option=$1; shift
     case "$option" in
       -c)
-        list_size="$1"
-        count_option="$1"
+        list_size=$1
+        count_option=$1
         shift
         ;;
       -a)
-        list_size="$Infinity"
+        list_size=$Infinity
         do_all=true
         ;;
       --org)
@@ -1265,7 +1265,7 @@ get-opts() {
       -A) use_auth=true ;;
       -C) no_cache=true ;;
       --token)
-        api_token="$1"
+        api_token=$1
         shift
         ;;
       -d) dry_run=true ;;
@@ -1288,9 +1288,9 @@ get-opts() {
     esac
   done
 
-  [[ -z $list_size ]] && ! interactive && list_size="$Infinity"
+  [[ -z $list_size ]] && ! interactive && list_size=$Infinity
 
-  command="$1"; shift
+  command=$1; shift
   command_arguments=("$@")
 
   [[ $command == setup ]] ||
@@ -1335,20 +1335,20 @@ pipeline() {
 }
 
 set-var() {
-  local name="$1"
-  local value="$2"
+  local name=$1
+  local value=$2
   if [[ $value == @ ]]; then
     login=$(git config -f "$GIT_HUB_CONFIG" github.login || echo '')
-    value="$login"
+    value=$login
   fi
   printf -v "$name" '%s' "$value"
 }
 
 get-var() {
-  local var="${1//-/_}"
+  local var=${1//-/_}
   [[ ${!var} ]] && return
   local env
-  env="GIT_HUB_$(echo "$var" | LC_ALL=C tr '[:lower:]' '[:upper:]')"
+  env=GIT_HUB_$(echo "$var" | LC_ALL=C tr '[:lower:]' '[:upper:]')
   printf -v "$var" '%s' "${!env}"
   [[ ${!var} ]] && return
   read-config-value "$1" || true
@@ -1358,7 +1358,7 @@ get-var() {
 
 get-var-bool() {
   get-var "$1"
-  local var="${1//-/_}"
+  local var=${1//-/_}
   [[ -z ${!var} ]] && printf -v "$var" false
   [[ ${!var} != false ]] && printf -v "$var" true
   true
@@ -1545,14 +1545,14 @@ editor-title-body() {
     error "malformed message in '$GIT_HUB_MSG_FILE'"
   fi
   local count=0
-  local ifs="$IFS"
+  local ifs=$IFS
   IFS=''
   while read -r line; do
     [[ $((count++)) -lt 2 ]] && continue
     [[ $line =~ ^\# ]] && break
-    body+="$line"$'\n'
+    body+=$line$'\n'
   done < "$GIT_HUB_MSG_FILE"
-  IFS="$ifs"
+  IFS=$ifs
 }
 
 editor-comment() {
@@ -1561,14 +1561,14 @@ editor-comment() {
   $GIT_HUB_EDITOR "$GIT_HUB_MSG_FILE"
   local line
   body=''
-  local ifs="$IFS"
+  local ifs=$IFS
   IFS=''
   while read -r line; do
     [[ $line =~ ^\# ]] && break
-    body+="$line"$'\n'
+    body+=$line$'\n'
   done < "$GIT_HUB_MSG_FILE"
   delete-empty-msg-file
-  IFS="$ifs"
+  IFS=$ifs
 }
 
 editor-comment-state() {
@@ -1579,29 +1579,29 @@ editor-comment-state() {
   $GIT_HUB_EDITOR "$GIT_HUB_MSG_FILE"
   local line started=false
 
-  local ifs="$IFS"
+  local ifs=$IFS
   IFS=''
   while read -r line; do
     [[ $line =~ ^\# ]] && break
     if $started; then
       if [[ $line =~ ^title:\ +(.*) ]]; then
-        title="${BASH_REMATCH[1]}"
+        title=${BASH_REMATCH[1]}
       elif [[ $line =~ ^state:\ +(.*) ]]; then
-        state="${BASH_REMATCH[1]}"
+        state=${BASH_REMATCH[1]}
       elif [[ $line =~ ^assignee:\ +(.*) ]]; then
-        assignee="${BASH_REMATCH[1]}"
+        assignee=${BASH_REMATCH[1]}
       elif [[ $line =~ ^milestone:\ +(.*) ]]; then
-        milestone="${BASH_REMATCH[1]}"
+        milestone=${BASH_REMATCH[1]}
       fi
     else
       if [[ $line == --- ]]; then
         started=true
       elif [[ $comment || $line =~ [^[:space:]] ]]; then
-        comment+="$line"$'\n'
+        comment+=$line$'\n'
       fi
     fi
   done < "$GIT_HUB_MSG_FILE"
-  IFS="$ifs"
+  IFS=$ifs
 
   if [[ ! $title =~ [^[:space:]] ]]; then
     delete-empty-msg-file
@@ -1672,24 +1672,24 @@ out-() { echo -en "$@" >&1; }
 err() { echo -e "$@" >&2; }
 err-() { echo -en "$@" >&2; }
 
-declare GIT_HUB_COLOR_BOLD='\x1b[1m'
-declare GIT_HUB_COLOR_RED='\x1b[31m'
-declare GIT_HUB_COLOR_REPO="$GIT_HUB_COLOR_RED"
-declare GIT_HUB_COLOR_ERROR="$GIT_HUB_COLOR_RED$GIT_HUB_COLOR_BOLD"
-declare GIT_HUB_COLOR_GREEN='\x1b[32m'
-declare GIT_HUB_COLOR_LABEL="$GIT_HUB_COLOR_GREEN"
-declare GIT_HUB_COLOR_CYAN='\x1b[36m'
-declare GIT_HUB_COLOR_DATE="$GIT_HUB_COLOR_CYAN"
-declare GIT_HUB_COLOR_PURPLE='\x1b[35m'
-declare GIT_HUB_COLOR_LOGIN="$GIT_HUB_COLOR_PURPLE"
-declare GIT_HUB_COLOR_YELLOW='\x1b[33m'
-declare GIT_HUB_COLOR_DARKGRAY='\x1b[90m'
-declare GIT_HUB_COLOR_YELLOWBOLD="$GIT_HUB_COLOR_YELLOW$GIT_HUB_COLOR_BOLD"
-declare GIT_HUB_COLOR_GREENBOLD="$GIT_HUB_COLOR_GREEN$GIT_HUB_COLOR_BOLD"
-declare NO_COLOR='\x1b[0m'
+GIT_HUB_COLOR_BOLD='\x1b[1m'
+GIT_HUB_COLOR_RED='\x1b[31m'
+GIT_HUB_COLOR_REPO=$GIT_HUB_COLOR_RED
+GIT_HUB_COLOR_ERROR=$GIT_HUB_COLOR_RED$GIT_HUB_COLOR_BOLD
+GIT_HUB_COLOR_GREEN='\x1b[32m'
+GIT_HUB_COLOR_LABEL=$GIT_HUB_COLOR_GREEN
+GIT_HUB_COLOR_CYAN='\x1b[36m'
+GIT_HUB_COLOR_DATE=$GIT_HUB_COLOR_CYAN
+GIT_HUB_COLOR_PURPLE='\x1b[35m'
+GIT_HUB_COLOR_LOGIN=$GIT_HUB_COLOR_PURPLE
+GIT_HUB_COLOR_YELLOW='\x1b[33m'
+GIT_HUB_COLOR_DARKGRAY='\x1b[90m'
+GIT_HUB_COLOR_YELLOWBOLD=$GIT_HUB_COLOR_YELLOW$GIT_HUB_COLOR_BOLD
+GIT_HUB_COLOR_GREENBOLD=$GIT_HUB_COLOR_GREEN$GIT_HUB_COLOR_BOLD
+NO_COLOR='\x1b[0m'
 
 colorize() {
-  local colorize="GIT_HUB_COLOR_$1"
+  local colorize=GIT_HUB_COLOR_$1
   local msg=$2
   if [[ $stdout_terminal && $color == auto || $color == always ]]; then
     echo -e "${!colorize}$msg${NO_COLOR}"
@@ -1699,7 +1699,7 @@ colorize() {
 }
 
 colorize-error() {
-  local colorize="GIT_HUB_COLOR_$1"
+  local colorize=GIT_HUB_COLOR_$1
   local msg=$2
   if [[ $stderr_terminal && $color == auto || $color == always ]]; then
     echo -e "${!colorize}$msg${NO_COLOR}"
@@ -1722,7 +1722,7 @@ error() {
   source-ext help-functions.bash
   msg=$(colorize-error ERROR "$msg" )
   if can "help:$command"; then
-    msg=$'\n'"$msg"$'\n'$("help:$command")$'\n'
+    msg=$'\n'$msg$'\n'$("help:$command")$'\n'
   fi
   echo "$msg" >&2
   exit 1
@@ -1737,7 +1737,7 @@ prompt() {
   case $# in
     0) msg="${prompt_msg:-Press <ENTER> to continue, or <CTL>-C to exit.}" ;;
     1)
-      msg="$1"
+      msg=$1
       if [[ $msg =~ \[yN\] ]]; then
         default=n
         yn=true
@@ -1747,14 +1747,14 @@ prompt() {
       fi
       ;;
     2)
-      msg="$1"
-      default="$2"
+      msg=$1
+      default=$2
       ;;
     *) die "Invalid usage of prompt" ;;
   esac
   if [[ $msg =~ [Pp]assword ]]; then
     password=true
-    msg=$'\n'"$msg"
+    msg=$'\n'$msg
   fi
   while true; do
     if "$password"; then
@@ -1802,9 +1802,9 @@ color-table-row() {
   local args=("$@")
   local line='' i
   for ((i = 0; i < ${#args[@]}; i=i+3)); do
-    local format="${args[$i]}"
-    local item_color="${args[$i+1]}"
-    local content="${args[$i+2]}"
+    local format=${args[$i]}
+    local item_color=${args[$i+1]}
+    local content=${args[$i+2]}
     if [[ $format ]]; then
       # shellcheck disable=SC2059
       content=$( printf "$format" "$content" )
@@ -1815,7 +1815,7 @@ color-table-row() {
     if [[ $line ]]; then
       line="$line $content"
     else
-      line="$content"
+      line=$content
     fi
   done
   echo "$line"

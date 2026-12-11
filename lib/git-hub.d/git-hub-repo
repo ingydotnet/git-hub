@@ -11,8 +11,8 @@ command:repos() {
 }
 
 format-entry:repos() {
-  local number="$1" pushed_at="$2" name="$3" desc="$4"
-  pushed_at="${pushed_at/T*}"
+  local number=$1 pushed_at=$2 name=$3 desc=$4
+  pushed_at=${pushed_at/T*}
   if "$raw_output"; then
     out "$3"
   else
@@ -50,7 +50,7 @@ command:repo-get() {
   local value
   value=$(JSON.get -a "/$key" -)
   if [[ $value ]]; then
-    msg_ok="$value"
+    msg_ok=$value
   else
     msg_fail="Couldn't get value for '$key'"
     OK=1

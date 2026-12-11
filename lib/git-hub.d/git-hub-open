@@ -23,12 +23,12 @@ command:open() {
 
 get-browser() {
   if read-config-value browser; then
-    browser="$value"
+    browser=$value
     return
   fi
 
   if [[ $(uname) == Darwin ]]; then
-    browser="open"
+    browser=open
     return
   fi
 

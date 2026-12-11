@@ -10,10 +10,10 @@ command:config() {
     msg_ok=0
   elif [[ -z $config_value ]]; then
     read-config-value "$config_key" || OK=1
-    msg_ok="$value"
+    msg_ok=$value
   else
     write-config-value "$config_key" "$config_value" || OK=1
-    msg_ok="git-hub.$config_key=$config_value"
+    msg_ok=git-hub.$config_key=$config_value
   fi
 }
 

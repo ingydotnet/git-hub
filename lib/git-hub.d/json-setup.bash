@@ -23,7 +23,7 @@ json-dump-object() {
     fi
     shift; shift || true
     if [[ $# -gt 0 ]]; then
-      json="$json,"
+      json=$json,
     fi
   done
   json="$json}"
@@ -45,7 +45,7 @@ json-dump-array() {
     json="$json\"$1\""
     shift
     if [[ $# -gt 0 ]]; then
-      json="$json,"
+      json=$json,
     fi
   done
   json="$json]"
@@ -57,7 +57,7 @@ json-dump-object-pairs() {
   local regex='(^\[|^null$|^[0-9]+$)'
   local json='{'
   for ((i = 0; i < ${#pairs[@]}; i = i+2)); do
-    local value="${pairs[$((i+1))]}"
+    local value=${pairs[$((i+1))]}
     value="${value//\"/\\\"}"
     if [[ $value =~ $regex ]]; then
       json="$json\"${pairs[$i]}\":$value"
@@ -65,7 +65,7 @@ json-dump-object-pairs() {
       json="$json\"${pairs[$i]}\":\"$value\""
     fi
     if [[ $((${#pairs[@]} - $i)) -gt 2 ]]; then
-      json="$json,"
+      json=$json,
     fi
   done
   json="$json}"
@@ -79,7 +79,7 @@ pretty-json-list() {
   else
     num=$(JSON.cache | tail -n1 | cut -d '/' -f2)
   fi
-  declare -a keys=("$@")
+  local -a keys=("$@")
   if [[ -z $num ]]; then
       num=-1
   fi
@@ -89,7 +89,7 @@ pretty-json-list() {
     local first_line=1
     echo -n '  {'
     for (( j = 0; j < ${#keys[@]}; j++)); do
-      local key="${keys[$j]}"
+      local key=${keys[$j]}
       local key="${key//__/\/}"
       local value=$(JSON.get "$key_prefix/$i/$key" - || true)
       if [[ $value ]]; then
@@ -113,12 +113,12 @@ pretty-json-list() {
 }
 
 pretty-json-object() {
-  declare -a keys=("$@")
+  local -a keys=("$@")
 
   local first_line=1
   echo -n '{'
   for (( i = 0; i < ${#keys[@]}; i++)); do
-    local key="${keys[$i]}"
+    local key=${keys[$i]}
     local key="${key//__/\/}"
     local value=$(JSON.get "/$key" - || true)
     if [[ $value ]]; then
@@ -139,7 +139,7 @@ json-var-list() {
   while IFS='\n' read -r line; do
     [[ -z $line ]] && break
     if [[ $line =~ ^$key_prefix/([0-9]+)/([^\	]+)\	(.*) ]]; then
-      local value="${BASH_REMATCH[3]}"
+      local value=${BASH_REMATCH[3]}
       # XXX This should use `JSON.get -a`
       [[ $value == null ]] && value=''
       value="${value#\"}"
@@ -148,7 +148,7 @@ json-var-list() {
       value="${value//\\t/$'\t'}"
       value="${value//\\\"/\"}"
       value="${value//\\\\/\\}"
-      key="${BASH_REMATCH[2]}_${BASH_REMATCH[1]}"
+      key=${BASH_REMATCH[2]}_${BASH_REMATCH[1]}
       key="${key//\//__}"
       printf -v "$key" "%s" "$value"
     else

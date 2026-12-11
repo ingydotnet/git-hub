@@ -26,7 +26,7 @@ command:user-get() {
   local value
   value=$(JSON.get -a "/$key" -)
   if [[ $value ]]; then
-    msg_ok="$value"
+    msg_ok=$value
   else
     msg_fail="Couldn't get value for '$key'"
     OK=1

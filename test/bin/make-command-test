@@ -16,10 +16,10 @@ main() {
 
 assert-env() {
   # TEST_DIR="$PWD/foo"
-  TEST_DIR="$PWD/test/commands"
+  TEST_DIR=$PWD/test/commands
 
-  TEST_BIN="$PWD/test/bin"
-  TEST_LIB="$PWD/test/lib"
+  TEST_BIN=$PWD/test/bin
+  TEST_LIB=$PWD/test/lib
 
   export PATH=$TEST_BIN:$TEST_LIB:$PATH
 
@@ -33,7 +33,7 @@ assert-env() {
     die 'Invalid value for $GIT_DIR'
   [[ -d $GIT_DIR ]] ||
     die 'Invalid value for $GIT_DIR'
-  GIT_DIR_DIR="${GIT_DIR%/}"
+  GIT_DIR_DIR=${GIT_DIR%/}
   GIT_DIR_DIR="${GIT_DIR_DIR/*\//}"
 }
 
@@ -45,7 +45,7 @@ make-command() {
 make-test-case-dir() {
   test_dir="$TEST_DIR/${test_dir// /_}"
   TEST_CASE_DIR="${GIT_DIR_DIR}:${TEST_CASE_CMD// /_}"
-  TEST_CASE_PATH="$TEST_DIR/$TEST_CASE_DIR"
+  TEST_CASE_PATH=$TEST_DIR/$TEST_CASE_DIR
   mkdir -p "$TEST_CASE_PATH"
 }
 
@@ -57,7 +57,7 @@ $TEST_CASE_CMD
 }
 
 run-command() {
-  export GIT_HUB_CACHE="$TEST_CASE_PATH"
+  export GIT_HUB_CACHE=$TEST_CASE_PATH
   $TEST_CASE_CMD > "$TEST_CASE_PATH/stdout" 2> "$TEST_CASE_PATH/stderr"
 }
 

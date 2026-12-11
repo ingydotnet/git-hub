@@ -48,7 +48,7 @@ command:gist-get() {
   local value
   value=$(JSON.get -a "/$key" -)
   if [[ $value ]]; then
-    msg_ok="$value"
+    msg_ok=$value
   else
     msg_fail="Couldn't get value for '$key'"
     OK=1
@@ -118,10 +118,10 @@ ok:gist-fork() {
 command:gist-new() {
   require-auth
   local args=("${command_arguments[@]}")
-  local description="${args[1]}"
-  local public="false"
+  local description=${args[1]}
+  local public=false
   if [[ ${args[0]} == public ]]; then
-      public="true"
+      public=true
   fi
   args=("${args[@]:2}")
   local files='' escaped_filename='' escaped_body='' escaped_description=''
@@ -137,12 +137,12 @@ command:gist-new() {
     files+='"'$escaped_filename'":{"content":"'$escaped_body'"}'
     args=("${args[@]:1}")
     if [[ ${#args[@]} -gt 0 ]]; then
-      files="$files,"
+      files=$files,
     fi
   done
 
   json-escape "$description" escaped_description
-  local json='{"description":"'$escaped_description'","public":'"$public"',"files":{'"$files"'}}'
+  local json='{"description":"'$escaped_description'","public":'$public',"files":{'$files'}}'
   api-post "/gists" "$json"
 }
 
@@ -157,17 +157,17 @@ ok:gist-new() {
 command:gist-init() {
   require-auth
   local args=("${command_arguments[@]}")
-  local description="${args[1]}"
-  local public="false"
+  local description=${args[1]}
+  local public=false
   if [[ ${args[0]} == public ]]; then
-      public="true"
+      public=true
   fi
 
   local files='".gitignore":{"content":"#"}'
 
   local escaped_description=
   json-escape "$description" escaped_description
-  local json='{"description":"'$escaped_description'","public":'"$public"',"files":{'"$files"'}}'
+  local json='{"description":"'$escaped_description'","public":'$public',"files":{'$files'}}'
 
   api-post "/gists" "$json"
 

@@ -45,7 +45,7 @@ $(center "Step #1 - Login ID")
 The 'git hub' command needs to know your GitHub login id.
 
 ...
-  read-config-value login && login="$value" || login=
+  read-config-value login && login=$value || login=
   if [[ $login ]]; then
     echo "Your login is currently set to '$login'".
     echo
@@ -80,7 +80,7 @@ $(center "Step #2 - API Token")
 More advanced commands require an authentication token (with the appropriate
 scopes added).
 ...
-  read-config-value api-token && token="$value" || token=
+  read-config-value api-token && token=$value || token=
   if [[ $token ]]; then
     cat <<...
 
@@ -130,7 +130,7 @@ The password will not be stored after the commands finish running.
 
 setup:use-auth() {
   local auth
-  read-config-value use-auth && auth="$value" || auth=true
+  read-config-value use-auth && auth=$value || auth=true
   write-config-value use-auth "$auth" ||
     die "Can't write-config-value use-auth $auth"
 }
@@ -148,7 +148,7 @@ setup:json-perl() {
   perl_json_maybexs=$(
     perl -MJSON::MaybeXS -e 'print "OK"' 2> /dev/null
   )
-  read-config-value json-lib && set="$value" || set=
+  read-config-value json-lib && set=$value || set=
   local a=
 
   cat <<...

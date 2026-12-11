@@ -10,8 +10,8 @@ source git-hub
 
 run-test() {
   unset user repo key aaa bbb ccc
-  local spec="$1"
-  local expect="$2"
+  local spec=$1
+  local expect=$2
   local a=("$@")
   local opts=('<cmd>' "${a[@]:2}")
   local label="git hub ${opts[*]}"
@@ -24,15 +24,15 @@ run-test() {
 }
 result() {
   local spec=$1
-  spec="${spec/\// }"
+  spec=${spec/\// }
   IFS=' ' read -ra specs <<< "$spec"
   local format='='
   for s in "${specs[@]}"; do
     s=${s/:*/}
-    s="${s#\?}"
+    s=${s#\?}
     if [[ $s =~ ^[%@] ]]; then
-      s="${s#%}"
-      s="${s#@}"
+      s=${s#%}
+      s=${s#@}
       local joined
       joined=$(IFS=,; eval 'printf "%s" "${'"$s"'[*]}"')
       printf -v "$s" '%s' "$joined"
@@ -43,7 +43,7 @@ result() {
 }
 run-test-error() {
   local a=("$@")
-  local expect="$1"
+  local expect=$1
   set -- "$2" "XXX" "${a[@]:2}"
   local opts=('<cmd>' "${a[@]:2}")
   local label="ERROR: git hub ${opts[*]}"

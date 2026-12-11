@@ -7,7 +7,7 @@ command:search-repo() {
   if [[ ! $query =~ (^| )in: ]]; then
     query+=" in:name"
   fi
-  query="${query// /%20}"
+  query=${query// /%20}
   local key_prefix=/items
   report-list \
     "/search/repositories?q=$query;per_page=PER_PAGE" \
@@ -31,7 +31,7 @@ command:search-user() {
   if [[ ! $query =~ (^| )in: ]]; then
     query+=" in:login"
   fi
-  query="${query// /%20}"
+  query=${query// /%20}
   local key_prefix=/items
   report-list \
     "/search/users?q=$query;per_page=PER_PAGE" \
@@ -49,7 +49,7 @@ format-entry:search-user() {
 
 command:search-issues() {
   get-args query
-  query="${query// /%20}"
+  query=${query// /%20}
   local key_prefix=/items
   report-list \
     "/search/issues?q=$query;per_page=PER_PAGE" \

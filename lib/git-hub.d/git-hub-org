@@ -5,11 +5,11 @@ set -e
 command:orgs() {
   get-args user:get-user
   local title="Organizations for User '$user':"
-  local url="/users/$user/orgs"
+  local url=/users/$user/orgs
   if [[ $user == "$login" ]]; then
-    url="/user/orgs"
+    url=/user/orgs
   fi
-  url+="?per_page=PER_PAGE"
+  url+='?per_page=PER_PAGE'
   msg_fail="Can't find Organizations for User '$user'"
   report-list "$url" login
 }
@@ -37,7 +37,7 @@ command:org-get() {
   local value
   value=$(JSON.get -a "/$key" -)
   if [[ $value ]]; then
-    msg_ok="$value"
+    msg_ok=$value
   else
     msg_fail="Couldn't get value for '$key'"
     OK=1
