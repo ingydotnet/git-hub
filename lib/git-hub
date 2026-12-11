@@ -644,11 +644,11 @@ get-user() {
   return 0
 }
 
-get-login() {
+get-login() (
   if read-config-value login; then
     echo "$value"
   fi
-}
+)
 
 get-owner() {
   local owner
@@ -733,10 +733,9 @@ get-parent-base() {
   parent_base=$(git hub repo-get "$parent_owner_repo" default_branch)
 }
 
-get-repo-config() {
-  local login
+get-repo-config() (
   login=$(get-login)
-  local remote=$remote_name
+  remote=$remote_name
   [[ $remote ]] && remote=^$remote$'\t'
   # Split the remote listing into tokens for the URL matcher below.
   # shellcheck disable=SC2207
@@ -753,8 +752,8 @@ get-repo-config() {
       [[ $url =~ .*://(.*) ]] &&
         url=${BASH_REMATCH[1]}
       if [[ $1 == owner ]] || [[ $1 == repo ]]; then
-        local re1="^[^:/]*[:/]($x)/(.*)\.git$"
-        local re2="^[^:/]*[:/]($x)/(.*)$"
+        re1="^[^:/]*[:/]($x)/(.*)\.git$"
+        re2="^[^:/]*[:/]($x)/(.*)$"
         if [[ $url =~ $re1 ]] || [[ $url =~ $re2 ]]; then
           if [[ $1 == owner ]]; then
             echo "${BASH_REMATCH[1]}"
@@ -765,8 +764,8 @@ get-repo-config() {
         fi
       else
         # gist
-        local re1="^[^:/]*[:/]([0-9a-f]*)\.git$"
-        local re2="^[^:/]*[:/]([0-9a-f]*)$"
+        re1="^[^:/]*[:/]([0-9a-f]*)\.git$"
+        re2="^[^:/]*[:/]([0-9a-f]*)$"
         if [[ $url =~ $re1 ]] || [[ $url =~ $re2 ]]; then
           echo "${BASH_REMATCH[1]}"
           return 0
@@ -775,9 +774,9 @@ get-repo-config() {
     done
   done
   return 1
-}
+)
 
-get-repo-config-owner() {
+get-repo-config-owner() (
   # Split the remote listing into tokens for the URL matcher below.
   # shellcheck disable=SC2207
   urls=($(
@@ -791,15 +790,15 @@ get-repo-config-owner() {
     url=${url% (push)}
     [[ $url =~ .*://(.*) ]] &&
       url=${BASH_REMATCH[1]}
-    local re1="^[^:/]*[:/](.*)/(.*)\.git$"
-    local re2="^[^:/]*[:/](.*)/(.*)$"
+    re1="^[^:/]*[:/](.*)/(.*)\.git$"
+    re2="^[^:/]*[:/](.*)/(.*)$"
     if [[ $url =~ $re1 ]] || [[ $url =~ $re2 ]]; then
       echo "${BASH_REMATCH[1]}"
       return 0
     fi
   done
   return 1
-}
+)
 
 require-auth() {
   [[ -z $api_token ]] && get-var api-token
@@ -906,13 +905,13 @@ report-list-process() {
   done
 }
 
-get-next-page-url() {
-  local regexp='Link: .*<(https:[^>]+)>; rel="next"'
+get-next-page-url() (
+  regexp='Link: .*<(https:[^>]+)>; rel="next"'
   [[ -e $command_header_file ]] &&
     [[ $(< "$command_header_file") =~ $regexp ]] &&
     echo "${BASH_REMATCH[1]}"
   true
-}
+)
 
 default-format-entry() {
   if "$raw_output"; then
@@ -988,11 +987,10 @@ report-data-process() {
   fi
 }
 
-report-value() {
-  local key="${1//__/\/}"
-  local value
+report-value() (
+  key="${1//__/\/}"
   value=$(JSON.get -a "/$key" -)
-  local label=$key
+  label=$key
   if [[ $key == created_at ]]; then
     value=${value%T*}
   elif [[ $key == updated_at ]]; then
@@ -1002,7 +1000,7 @@ report-value() {
     value=${value/Z/}
   fi
   if ! "$raw_output"; then
-    local var=label_$1
+    var=label_$1
     label=${!var}
     if [[ -z $label ]]; then
       label=$1
@@ -1036,7 +1034,7 @@ report-value() {
       fi
     fi
   fi
-}
+)
 
 label_blog='Web Site'
 label_stargazers_count=Stars
@@ -1304,34 +1302,18 @@ get-opts() {
 
 interactive() {
   if [[ $interactive ]]; then
-    if $interactive; then
-      return 0
-    else
-      return 1
-    fi
-  fi
-  if [[ -t 0 && -t 1 ]]; then
-    return 0
+    "$interactive"
   else
-    return 1
+    [[ -t 0 && -t 1 ]]
   fi
 }
 
 osx() {
-  if [[ $(uname) == Darwin ]]; then
-    return 0
-  else
-    return 1
-  fi
-
+  [[ $(uname) == Darwin ]]
 }
 
 pipeline() {
-  if [[ -t 0 && -t 1 ]]; then
-    return 1
-  else
-    return 0
-  fi
+  ! [[ -t 0 && -t 1 ]]
 }
 
 set-var() {
@@ -1688,25 +1670,25 @@ GIT_HUB_COLOR_YELLOWBOLD=$GIT_HUB_COLOR_YELLOW$GIT_HUB_COLOR_BOLD
 GIT_HUB_COLOR_GREENBOLD=$GIT_HUB_COLOR_GREEN$GIT_HUB_COLOR_BOLD
 NO_COLOR='\x1b[0m'
 
-colorize() {
-  local colorize=GIT_HUB_COLOR_$1
-  local msg=$2
+colorize() (
+  colorize=GIT_HUB_COLOR_$1
+  msg=$2
   if [[ $stdout_terminal && $color == auto || $color == always ]]; then
     echo -e "${!colorize}$msg${NO_COLOR}"
   else
     echo "$msg"
   fi
-}
+)
 
-colorize-error() {
-  local colorize=GIT_HUB_COLOR_$1
-  local msg=$2
+colorize-error() (
+  colorize=GIT_HUB_COLOR_$1
+  msg=$2
   if [[ $stderr_terminal && $color == auto || $color == always ]]; then
     echo -e "${!colorize}$msg${NO_COLOR}"
   else
     echo "$msg"
   fi
-}
+)
 
 init-terminal() {
   if [[ -t 1 ]]; then
@@ -1778,9 +1760,8 @@ prompt() {
   fi
 }
 
-format-markdown() {
-  local line
-  local state=0
+format-markdown() (
+  state=0
   while IFS=$'\r\n' read -r line; do
     if [[ $line =~ ^\ *\`\`\` ]]; then
 
@@ -1796,15 +1777,15 @@ format-markdown() {
     fi
     echo "$line"
   done <<< "$1"
-}
+)
 
-color-table-row() {
-  local args=("$@")
-  local line='' i
+color-table-row() (
+  args=("$@")
+  line=''
   for ((i = 0; i < ${#args[@]}; i=i+3)); do
-    local format=${args[$i]}
-    local item_color=${args[$i+1]}
-    local content=${args[$i+2]}
+    format=${args[$i]}
+    item_color=${args[$i+1]}
+    content=${args[$i+2]}
     if [[ $format ]]; then
       # shellcheck disable=SC2059
       content=$( printf "$format" "$content" )
@@ -1819,7 +1800,7 @@ color-table-row() {
     fi
   done
   echo "$line"
-}
+)
 
 
 callable-or-source() {

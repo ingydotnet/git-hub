@@ -12,10 +12,10 @@ command:setup() {
   exit 0
 }
 
-center() {
-  local line=$1
+center() (
+  line=$1
   printf "%*s\n" $(( (${#line} + 80) / 2)) "$line"
-}
+)
 
 setup:intro() {
   clear

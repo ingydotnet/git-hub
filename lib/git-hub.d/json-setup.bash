@@ -53,11 +53,11 @@ json-dump-array() {
 }
 
 # Format a JSON object from an array.
-json-dump-object-pairs() {
-  local regex='(^\[|^null$|^[0-9]+$)'
-  local json='{'
+json-dump-object-pairs() (
+  regex='(^\[|^null$|^[0-9]+$)'
+  json='{'
   for ((i = 0; i < ${#pairs[@]}; i = i+2)); do
-    local value=${pairs[$((i+1))]}
+    value=${pairs[$((i+1))]}
     value="${value//\"/\\\"}"
     if [[ $value =~ $regex ]]; then
       json="$json\"${pairs[$i]}\":$value"
@@ -70,7 +70,7 @@ json-dump-object-pairs() {
   done
   json="$json}"
   echo "$json"
-}
+)
 
 pretty-json-list() {
   local num
