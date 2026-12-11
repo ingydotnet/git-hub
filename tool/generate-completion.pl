@@ -300,9 +300,9 @@ _git_hub() {
     local repocommands="@$repo_cmds"
     local subcommand=\$(__git_find_on_cmdline "\$subcommands")
 
-    if [ -z "\$subcommand" ]; then
+    if [[ -z \$subcommand ]]; then
         # no subcommand yet
-        case "\$cur" in
+        case \$cur in
         -*)
             __gitcomp "\$_opts"
         ;;
@@ -317,7 +317,7 @@ _git_hub() {
 
 $function_list
 
-        case "\$cur" in
+        case \$cur in
 
         -*)
             __gitcomp "\$_opts"
@@ -336,7 +336,7 @@ $function_list
         fi
 
         local repocommand=\$(__git_find_on_cmdline "\$repocommands")
-        if [ -n "\$repocommand" ]; then
+        if [[ \$repocommand ]]; then
 
             local repo_to_complete=\$cur
             if [[ -z \$repo_to_complete || \$repo_to_complete == \@ ]]; then
@@ -345,10 +345,10 @@ $function_list
                 return
             elif [[ \$repo_to_complete =~ ^\@/ || \$repo_to_complete =~ ^/ ]]; then
                 local login=`git hub config login`
-                repo_to_complete="\${repo_to_complete/\\\@}"
+                repo_to_complete=\${repo_to_complete/\\\@}
                 repo_to_complete=\$login\$repo_to_complete
             elif [[ \$repo_to_complete =~ ^\@.+/ ]]; then
-                repo_to_complete="\${repo_to_complete/\\\@}"
+                repo_to_complete=\${repo_to_complete/\\\@}
             elif [[ \$repo_to_complete =~ ^([a-zA-Z0-9_-]+)\$ ]]; then
                 local login=`git hub config login`
                 repo_to_complete=\$login/\$repo_to_complete
@@ -362,19 +362,19 @@ $function_list
                 local username=\${BASH_REMATCH[1]}
                 # first, check the cache
                 local cached
-                git-hub-try-cache "user" "\$username"
+                git-hub-try-cache user "\$username"
                 local users=("\${cached[\@]}")
                 if [[ -z \$cached ]]; then
                     # nothing in cache
                     # echo \$'\\n'"Completing usernames..."
                     users=( \$(git hub search-user "\$username in:login" --raw --count 100 | tr '[:upper:]' '[:lower:]' | sed -e 's/^/\@/' ) )
                 fi
-                local comp="\${users[\@]}"
+                local comp=\${users[\@]}
                 COMPREPLY=( \$( compgen -W "\$comp" -- "\@\$username" ) )
                 local count=\${#COMPREPLY[\@]}
                 if [[ \$count -eq 1 ]]; then
                     local user=\${COMPREPLY[0]}
-                    user="\${user/\\\@/}"
+                    user=\${user/\\\@/}
                     COMPREPLY=("\$user/")
                 fi
                 if [[ -z \$cached ]]; then
@@ -396,7 +396,7 @@ $function_list
 
                 # first, check the cache
                 local cached
-                git-hub-try-cache "repo" "\$username/\$reponame"
+                git-hub-try-cache repo "\$username/\$reponame"
                 local reponames=("\${cached[\@]}")
                 if [[ -z \$cached ]]; then
                     # nothing in cache
@@ -404,7 +404,7 @@ $function_list
                     reponames=( \$( git hub search-repo "\$reponame user:\$username in:name fork:true" --raw --count 100 ) )
                     git-hub-save-repo-cache "\$username/\$reponame"
                 fi
-                local comp="\${reponames[\@]}"
+                local comp=\${reponames[\@]}
                 COMPREPLY=( \$( compgen -W "\$comp" -- "\$username/\$reponame" ) )
 
             fi

@@ -110,8 +110,8 @@ format-entry:pr-list() (
   head=$8 base=$9 url=${10} draft=${11} statecolor=YELLOW
   if "$raw_output"; then
     repo=$url
-    repo="${url#https\:\/\/github\.com\/}"
-    repo="${repo%\/pull\/[[:digit:]]*}"
+    repo=${url#https\:\/\/github\.com\/}
+    repo=${repo%\/pull\/[[:digit:]]*}
     printf '%s\t%s\n' "$repo" "$number"
   else
 
@@ -121,14 +121,14 @@ format-entry:pr-list() (
     fi
     color-table-row \
       "#%-3d" LABEL "$number" \
-      "%-8s"  $statecolor "($state)" \
+      %-8s  $statecolor "($state)" \
       ""      "" "$title"
     color-table-row \
       "     @%-12s" LOGIN "$creator" \
       ""            "" "Created: " \
       ""            DATE "${created/T*}" \
-      ""            "" "Updated:" \
-      "%s"          DATE "${updated/T*}"
+      ""            "" Updated: \
+      %s          DATE "${updated/T*}"
     color-table-row \
       "     %s" "" "$head → $base"
   fi
@@ -169,16 +169,16 @@ command:pr-merge() {
   get-args '?owner:get-owner/repo:get-repo' number '?message'
   local json_list=()
   if [[ $commit_sha ]]; then
-    json_list=("${json_list[@]}" "sha" "$commit_sha")
+    json_list=("${json_list[@]}" sha "$commit_sha")
   fi
   if [[ $merge_method ]]; then
-    json_list=("${json_list[@]}" "merge_method" "$merge_method")
+    json_list=("${json_list[@]}" merge_method "$merge_method")
   fi
   if [[ $commit_title ]]; then
-    json_list=("${json_list[@]}" "commit_title" "$commit_title")
+    json_list=("${json_list[@]}" commit_title "$commit_title")
   fi
   if [[ $commit_message ]]; then
-    json_list=("${json_list[@]}" "commit_message" "$commit_message")
+    json_list=("${json_list[@]}" commit_message "$commit_message")
   fi
 
   IFS='' json=$( json-dump-object "${json_list[@]}" )
@@ -206,8 +206,8 @@ pr-search-query() {
   "$do_all" && state=""
   local key_prefix=/items
   local search_fields="number state title user/login created_at updated_at html_url"
-  search_uri="${search_uri/\$user/$user}"
-  search_uri="${search_uri/\$state/$state}"
+  search_uri=${search_uri/\$user/$user}
+  search_uri=${search_uri/\$state/$state}
   report-list "$search_uri" "$search_fields"
 }
 
@@ -226,8 +226,8 @@ format-entry:pr-involves() {
 list-pr-queue() (
   number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7 url=$8
   repo=$url
-  repo="${url#https\:\/\/github\.com\/}"
-  repo="${repo%\/pull\/[[:digit:]]*}"
+  repo=${url#https\:\/\/github\.com\/}
+  repo=${repo%\/pull\/[[:digit:]]*}
 
   if "$raw_output"; then
     printf '%s\t%s\n' "$repo" "$number"
@@ -235,11 +235,11 @@ list-pr-queue() (
       colorize REPO "$repo"
       color-table-row \
         "#%-3d" LABEL "$number" \
-        "%-8s" YELLOW "($state)" \
+        %-8s YELLOW "($state)" \
         "" "" "$title"
       color-table-row \
         "     @%-12s" LOGIN "$creator" \
-        "" "" "Created:" \
+        "" "" Created: \
         "" DATE "${created/T*/}" \
         "" "" " Updated:" \
         "" DATE "${updated/T*/}"

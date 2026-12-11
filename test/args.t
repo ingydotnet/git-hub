@@ -44,7 +44,7 @@ result() {
 run-test-error() {
   local a=("$@")
   local expect=$1
-  set -- "$2" "XXX" "${a[@]:2}"
+  set -- "$2" XXX "${a[@]:2}"
   local opts=('<cmd>' "${a[@]:2}")
   local label="ERROR: git hub ${opts[*]}"
   local error
@@ -58,18 +58,18 @@ GIT_HUB_CONFIG=$PWD/test/githubconfig
 
 run-test \
   "?user:get-user" \
-  "=billy=" \
+  =billy= \
   billy
 
 run-test \
   "?user:get-user" \
-  "=aocole=" \
+  =aocole= \
   # none
 
 GIT_DIR=$PWD/test/repo/ricardo-foo \
 run-test \
   "?user:get-user" \
-  "=ricardo=" \
+  =ricardo= \
   # none
 
 run-test-error \
@@ -83,29 +83,29 @@ run-test-error \
   fred xxx yyy
 
 run-test \
-  "user:get-login" \
-  "=billy=" \
+  user:get-login \
+  =billy= \
   billy
 
 run-test-error \
   "can't find a value for 'user'" \
-  "user" \
+  user \
   # none
 
 run-test-error \
   "can't find a value for 'user'" \
-  "user:get-owner" \
+  user:get-owner \
   # none
 
 run-test \
   "?user:get-user/repo:get-repo key" \
-  "=jimmy=juju=type=" \
+  =jimmy=juju=type= \
   jimmy/juju type
 
 GIT_DIR=$PWD/test/repo/ricardo-foo \
 run-test \
   "?user:get-user/repo:get-repo key" \
-  "=ricardo=foo=type=" \
+  =ricardo=foo=type= \
   type
 
 run-test-error \
@@ -115,7 +115,7 @@ run-test-error \
 
 run-test \
   "foo ?bar" \
-  "=xyz==" \
+  =xyz== \
   xyz
 
 run-test \
@@ -130,19 +130,19 @@ run-test-error \
 
 run-test \
   "key:empty value:empty" \
-  "===" \
+  === \
   # none
 
 GIT_DIR=$PWD/test/repo/ricardo-foo \
 run-test \
   "?user:get-user/repo:get-repo" \
-  "=ricardo=foozle=" \
+  =ricardo=foozle= \
   foozle
 
 GIT_DIR=$PWD/test/repo/git-scheme \
 run-test \
   "?user:get-user/repo:get-repo" \
-  "=ricky=bar=" \
+  =ricky=bar= \
   # none
 
 

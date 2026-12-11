@@ -18,7 +18,7 @@ format-entry:gists() (
     out=$(color-table-row \
       "%d)"   LABEL "$1" \
       ""      RED "$2" \
-      "%-20s" "" "$3")
+      %-20s "" "$3")
     printf '%s\n' "$out"
   fi
 )
@@ -143,7 +143,7 @@ command:gist-new() {
 
   json-escape "$description" escaped_description
   local json='{"description":"'$escaped_description'","public":'$public',"files":{'$files'}}'
-  api-post "/gists" "$json"
+  api-post /gists "$json"
 }
 
 ok:gist-new() {
@@ -169,10 +169,10 @@ command:gist-init() {
   json-escape "$description" escaped_description
   local json='{"description":"'$escaped_description'","public":'$public',"files":{'$files'}}'
 
-  api-post "/gists" "$json"
+  api-post /gists "$json"
 
   local gistid
-  gistid=$(JSON.get -a "/id" -)
+  gistid=$(JSON.get -a /id -)
 
   git hub gist-clone "$gistid" "$gistid"
 }

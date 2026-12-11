@@ -6,7 +6,7 @@ BASHLIB=$(
   find "$PWD" -type d |
   grep -E '/(bin|lib)$' |
   grep -v '/pkg/cpan' |
-  xargs -n1 printf "%s:"
+  xargs -n1 printf %s:
 )
 export PATH=$BASHLIB:$PATH
 

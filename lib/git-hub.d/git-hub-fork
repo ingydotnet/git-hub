@@ -16,7 +16,7 @@ format-entry:forks() (
     color-table-row \
       "%d)"   LABEL "$1" \
       "(%s)"  DATE "${2/T*/}" \
-      "%-30s" "" "$3"
+      %-30s "" "$3"
   fi
 )
 

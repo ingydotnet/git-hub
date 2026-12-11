@@ -32,11 +32,11 @@ json-dump-object() (
 
 json-escape() {
   local escaped= back='\'
-  escaped="${1//\\/$back$back}"
-  escaped="${escaped//\"/$back\"}"
-  escaped="${escaped//$'\t'/${back}t}"
-  escaped="${escaped//$'\n'/${back}n}"
-  printf -v "$2" "%s" "$escaped"
+  escaped=${1//\\/$back$back}
+  escaped=${escaped//\"/$back\"}
+  escaped=${escaped//$'\t'/${back}t}
+  escaped=${escaped//$'\n'/${back}n}
+  printf -v "$2" %s "$escaped"
 }
 
 json-dump-array() (
@@ -58,7 +58,7 @@ json-dump-object-pairs() (
   json='{'
   for ((i = 0; i < ${#pairs[@]}; i = i+2)); do
     value=${pairs[$((i+1))]}
-    value="${value//\"/\\\"}"
+    value=${value//\"/\\\"}
     if [[ $value =~ $regex ]]; then
       json="$json\"${pairs[$i]}\":$value"
     else
@@ -89,13 +89,13 @@ pretty-json-list() (
     echo -n '  {'
     for (( j = 0; j < ${#keys[@]}; j++)); do
       key=${keys[$j]}
-      key="${key//__/\/}"
+      key=${key//__/\/}
       value=$(JSON.get "$key_prefix/$i/$key" - || true)
       if [[ $value ]]; then
         if (( $first_line )); then
           echo ""
         else
-          echo ","
+          echo ,
         fi
         printf "    \"%s\": %s" "$key" "$value"
         first_line=0
@@ -118,13 +118,13 @@ pretty-json-object() (
   echo -n '{'
   for (( i = 0; i < ${#keys[@]}; i++)); do
     key=${keys[$i]}
-    key="${key//__/\/}"
+    key=${key//__/\/}
     value=$(JSON.get "/$key" - || true)
     if [[ $value ]]; then
       if (( $first_line )); then
         echo ""
       else
-        echo ","
+        echo ,
       fi
       printf "    \"%s\": %s" "$key" "$value"
       first_line=0
@@ -134,22 +134,22 @@ pretty-json-object() (
 )
 
 json-var-list() {
-  local fields="$@"
+  local fields=$@
   while IFS='\n' read -r line; do
     [[ -z $line ]] && break
     if [[ $line =~ ^$key_prefix/([0-9]+)/([^\	]+)\	(.*) ]]; then
       local value=${BASH_REMATCH[3]}
       # XXX This should use `JSON.get -a`
       [[ $value == null ]] && value=''
-      value="${value#\"}"
-      value="${value%\"}"
+      value=${value#\"}
+      value=${value%\"}
       value="${value//\\n/$'\n'}"
       value="${value//\\t/$'\t'}"
-      value="${value//\\\"/\"}"
-      value="${value//\\\\/\\}"
+      value=${value//\\\"/\"}
+      value=${value//\\\\/\\}
       key=${BASH_REMATCH[2]}_${BASH_REMATCH[1]}
-      key="${key//\//__}"
-      printf -v "$key" "%s" "$value"
+      key=${key//\//__}
+      printf -v "$key" %s "$value"
     else
       die "Unexpected line '$line'"
     fi
@@ -164,8 +164,8 @@ json-prune-cache() {
 }
 
 json-prune-hash() {
-  local fields="$@"
-  fields="${fields//__/\/}"
+  local fields=$@
+  fields=${fields//__/\/}
   json-prune-cache "^/(${fields// /|})\b"
 }
 

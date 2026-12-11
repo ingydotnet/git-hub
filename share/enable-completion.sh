@@ -3,7 +3,7 @@
 # Enable git-hub completion facilities
 if [[ ${BASH_VERSION-} ]]; then
   # Bash
-  if [ "$(type -t __gitcomp 2> /dev/null)" != function ]; then
+  if [[ $(type -t __gitcomp 2> /dev/null) != function ]]; then
     # The standard Git completion script for Bash does not seem to be
     # loaded, because its shell function `__gitcomp`, which our Bash
     # completion script uses, does not appear to exist.

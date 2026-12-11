@@ -19,7 +19,7 @@ format-entry:repos() (
     color-table-row \
       "%d)"  LABEL "$number" \
       "(%s) " DATE "$pushed_at" \
-      "%-30s" REPO "$name" \
+      %-30s REPO "$name" \
       "" ""   "$desc"
   fi
 )
@@ -78,7 +78,7 @@ command:repo-new() {
   local login
   login=$(get-login)
   if [[ $org == "$login" ]]; then
-    api-post "/user/repos" "$(json-dump-object name "$repo")"
+    api-post /user/repos "$(json-dump-object name "$repo")"
   else
     api-post "/orgs/$org/repos" "$(json-dump-object name "$repo")"
   fi

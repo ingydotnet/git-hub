@@ -50,9 +50,9 @@ command:issues() {
 format-entry:issues() (
   number=$2 updated=$3 state=$4 creator=$5 title=$6 url=$7
   if "$raw_output"; then
-    repo="${url#https\:\/\/github\.com\/}"
-    repo="${repo%\/pull\/[[:digit:]]*}"
-    repo="${repo%\/issues\/[[:digit:]]*}"
+    repo=${url#https\:\/\/github\.com\/}
+    repo=${repo%\/pull\/[[:digit:]]*}
+    repo=${repo%\/issues\/[[:digit:]]*}
     printf '%s\t%s\n' "$repo" "$number"
   else
 #    printf "#%-3d (%s) %-6s @%-16s %s\n" \
@@ -61,8 +61,8 @@ format-entry:issues() (
     color-table-row \
       "#%-3d" BOLD "$number" \
       ""      DATE "($updated)" \
-      "%-6s"  "" "$state" \
-      "%-17s" LOGIN "$creator" \
+      %-6s  "" "$state" \
+      %-17s LOGIN "$creator" \
       ""      "" "$title"
   fi
 )
@@ -131,7 +131,7 @@ format-entry:comments() (
 
     color-table-row \
       "%d)"   LABEL "$number" \
-      "%-14s" LOGIN "$creator" \
+      %-14s LOGIN "$creator" \
       ""      DATE "($created)"
 
   normalize-multiline-text-output "$4" " "

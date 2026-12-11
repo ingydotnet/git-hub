@@ -40,7 +40,7 @@ main() {
 file-test() {
   local file=$1
   local label=$test_dir
-  label="${label#"$TEST_DIR"/}"
+  label=${label#"$TEST_DIR"/}
   label+=" ($file)"
   is "$(< "$TEST_DIR/$file")" "$(< "$test_dir/$file")" "$label"
 }

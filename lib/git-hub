@@ -261,7 +261,7 @@ api-call() {
     cc=${cc% }
     if ! "$show_token"; then
       [[ $api_token ]] &&
-        cc="${cc/token $api_token/token ********}"
+        cc=${cc/token $api_token/token ********}
       [[ $GIT_HUB_PASSWORD ]] &&
         cc=${cc/$login:$GIT_HUB_PASSWORD/$login:********}
     fi
@@ -423,7 +423,7 @@ check-api-call-status() {
   )
   [[ $status_code =~ ^[0-9]{3}$ ]] ||
     die "Can't get the status code from $command_header_file"
-  case "$status_code" in
+  case $status_code in
     200|201|202|204)
       OK=0
       ;;
@@ -716,7 +716,7 @@ get-parent-remote-name() {
     abort "Repo '$owner/$repo' not found"
   }
   local value
-  value=$(JSON.get -a "/parent/full_name" -)
+  value=$(JSON.get -a /parent/full_name -)
   if [[ -z $value ]]; then
     # parent for PR is self
     get-default-remote-name
@@ -923,7 +923,7 @@ default-format-entry() (
 normalize-multiline-text-output() {
   text=$1
   local indent=$2
-  text="${text//\\r/}"
+  text=${text//\\r/}
   text="${text//\\n/$'\n'}"
   text=$(
     echo "$text" | (
@@ -987,7 +987,7 @@ report-data-process() {
 }
 
 report-value() (
-  key="${1//__/\/}"
+  key=${1//__/\/}
   value=$(JSON.get -a "/$key" -)
   label=$key
   if [[ $key == created_at ]]; then
@@ -995,7 +995,7 @@ report-value() (
   elif [[ $key == updated_at ]]; then
     value=${value%T*}
   elif [[ $key == pushed_at ]]; then
-    value="${value/T/ }"
+    value=${value/T/ }
     value=${value/Z/}
   fi
   if ! "$raw_output"; then
@@ -1011,14 +1011,14 @@ report-value() (
           echo -n "$title "
         done
       )
-      label="${label% }"
+      label=${label% }
     fi
   fi
   if [[ $label && $value ]]; then
     if "$raw_output"; then
       printf "%s\t%s\n" "$label" "$value"
     else
-      value="${value%%\\n}"
+      value=${value%%\\n}
       if [[ ${#value} -ge 80 ]] ||
          [[ $value =~ \\n ]] ||
          [[ $label == Description ]]
@@ -1027,7 +1027,7 @@ report-value() (
         normalize-multiline-text-output "$value" " "
         echo "$text"
       else
-        label=$(printf "%-15s" "$label")
+        label=$(printf %-15s "$label")
         label=$(colorize LABEL "$label" )
         echo "$label $value"
       fi
@@ -1212,7 +1212,7 @@ get-opts() {
 
   while [[ $# -gt 0 ]]; do
     local option=$1; shift
-    case "$option" in
+    case $option in
       -c)
         list_size=$1
         count_option=$1
@@ -1440,7 +1440,7 @@ init-msg-file() {
       local date
       if osx; then
         local epoch
-        epoch=$(stat -f "%m" "$GIT_HUB_MSG_FILE")
+        epoch=$(stat -f %m "$GIT_HUB_MSG_FILE")
         date=$(date -r "$epoch")
       else
         date=$(date -r "$GIT_HUB_MSG_FILE")
@@ -1718,7 +1718,7 @@ abort() { echo "Abort: $1" >&2; exit 1; }
 prompt() {
   local msg answer default yn=false password=false
   case $# in
-    0) msg="${prompt_msg:-Press <ENTER> to continue, or <CTL>-C to exit.}" ;;
+    0) msg=${prompt_msg:-Press <ENTER> to continue, or <CTL>-C to exit.} ;;
     1)
       msg=$1
       if [[ $msg =~ \[yN\] ]]; then

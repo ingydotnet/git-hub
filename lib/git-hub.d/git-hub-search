@@ -21,7 +21,7 @@ format-entry:search-repo() (
   else
     color-table-row \
       "%d)"        LABEL "$number" \
-      "%-40s"      "" "$repo" \
+      %-40s      "" "$repo" \
       "(%d stars)" YELLOW "$stars"
   fi
 )
@@ -58,13 +58,13 @@ command:search-issues() {
 
 format-entry:search-issues() (
   number=$2 url=$3 title=$4
-  url="${url/https:\/\/api.github.com\/repos\//}"
+  url=${url/https:\/\/api.github.com\/repos\//}
   if "$raw_output"; then
     printf '%s\t%s\n' "$url" "$number"
   else
     color-table-row \
-      "%5s"   LABEL "#$number" \
-      "%-40s" REPO "$url" \
+      %5s   LABEL "#$number" \
+      %-40s REPO "$url" \
       ""      "" "$title"
   fi
 )

@@ -20,15 +20,15 @@ format-entry:notify-list() (
   if "$raw_output"; then
     out "$2"
   else
-    url="${7/api\./}"
-    url="${url/repos\//}"
+    url=${7/api\./}
+    url=${url/repos\//}
     color-table-row \
       "%2d)" LABEL "$1" \
       "" "" "$2" \
       " (%s)" YELLOW "$3"
     color-table-row \
       "      %s)" DATE "${4%T*}" \
-      "unread=%s" YELLOW "$5" \
+      unread=%s YELLOW "$5" \
       "(%s)" LABEL "$6" \
       "" "" "$url"
   fi

@@ -8,7 +8,7 @@ source test/setup
 use Test::More
 
 ME=$(git hub config login)
-[ -n "$ME" ] || die "'git hub config login' has no value"
+[[ $ME ]] || die "'git hub config login' has no value"
 
 O1=git-commands
 R1=git-hub-api-test

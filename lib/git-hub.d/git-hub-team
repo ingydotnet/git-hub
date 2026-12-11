@@ -28,7 +28,7 @@ format-entry:teams() (
   else
     color-table-row \
       "%2d)"    LABEL "$1" \
-      "%-12s"   "" "$2" \
+      %-12s   "" "$2" \
       "(ID %s)" YELLOW "$3"
   fi
 )
@@ -46,7 +46,7 @@ command:team-repo-add() {
   get-args team_id repo
   api-get "/teams/$team_id"
   local org
-  org=$(JSON.get -a "/organization/login" -)
+  org=$(JSON.get -a /organization/login -)
   if [[ $org ]]; then
     api-put "/teams/$team_id/repos/$org/$repo"
     msg_ok="'$org/$repo' is added to team (id) '$team_id'"

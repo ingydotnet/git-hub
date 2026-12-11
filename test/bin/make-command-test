@@ -34,17 +34,17 @@ assert-env() {
   [[ -d $GIT_DIR ]] ||
     die 'Invalid value for $GIT_DIR'
   GIT_DIR_DIR=${GIT_DIR%/}
-  GIT_DIR_DIR="${GIT_DIR_DIR/*\//}"
+  GIT_DIR_DIR=${GIT_DIR_DIR/*\//}
 }
 
 make-command() {
   [[ $# -ne 1 ]] && die "usage: GIT_DIR=... make-command-test 'git hub command'"
-  TEST_CASE_CMD="$@"
+  TEST_CASE_CMD=$1
 }
 
 make-test-case-dir() {
-  test_dir="$TEST_DIR/${test_dir// /_}"
-  TEST_CASE_DIR="${GIT_DIR_DIR}:${TEST_CASE_CMD// /_}"
+  test_dir=$TEST_DIR/${test_dir// /_}
+  TEST_CASE_DIR=${GIT_DIR_DIR}:${TEST_CASE_CMD// /_}
   TEST_CASE_PATH=$TEST_DIR/$TEST_CASE_DIR
   mkdir -p "$TEST_CASE_PATH"
 }
