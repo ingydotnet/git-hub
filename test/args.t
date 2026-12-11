@@ -28,7 +28,7 @@ result() {
   for s in "${specs[@]}"; do
     s=${s/:*/}
     s="${s#\?}"
-    if [[ "$s" =~ ^[%@] ]]; then
+    if [[ $s =~ ^[%@] ]]; then
       s="${s#%}"
       s="${s#@}"
       printf -v "$s" '%s' "$(IFS=,; eval echo \"\${$s[*]}\")"

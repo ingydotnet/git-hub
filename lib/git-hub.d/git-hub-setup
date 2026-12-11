@@ -44,7 +44,7 @@ The 'git hub' command needs to know your GitHub login id.
 
 ...
   read-config-value login && login="$value" || login=
-  if [[ -n $login ]]; then
+  if [[ $login ]]; then
     echo "Your login is currently set to '$login'".
     echo
     a=$(prompt "Do you want to keep this value? [Yn] ")
@@ -79,7 +79,7 @@ More advanced commands require an authentication token (with the appropriate
 scopes added).
 ...
   read-config-value api-token && token="$value" || token=
-  if [[ -n $token ]]; then
+  if [[ $token ]]; then
     cat <<...
 
 It seems that you already have a token. To see your token, run these commands:
@@ -114,7 +114,7 @@ The password will not be stored after the commands finish running.
   desc="API Token for git-hub ($(date "+%s"))"
 
   token=$(git hub token-new -qr "$desc" | tail -1) || rc=$?
-  [[ -n $token ]] || die "Command failed"
+  [[ $token ]] || die "Command failed"
   echo "Token successfully generated."
   echo "Adding the new token to your config file..."
   write-config-value api-token "$token" ||
@@ -160,7 +160,7 @@ There is a setting to use Perl to handle the JSON which is much faster. It
 requires Perl and the JSON::MaybeXS modules for Perl.
 
 ...
-  if [[ -n $set ]]; then
+  if [[ $set ]]; then
     cat <<...
 You already have this option set to '$set'.
 

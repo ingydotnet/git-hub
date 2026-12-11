@@ -23,7 +23,7 @@ _git_hub() {
         # dynamic completions
         local last=${COMP_WORDS[ $COMP_CWORD-1 ]}
 
-        if [[ $last == "--remote" || $cur =~ ^--remote= ]]; then
+        if [[ $last == --remote || $cur =~ ^--remote= ]]; then
             local dynamic_comp=`git remote`
             __gitcomp "$dynamic_comp" "" "${cur##--remote=}"
             return
@@ -40,7 +40,7 @@ _git_hub() {
         if [[ $subcommand == help ]]; then
             __gitcomp "$subcommands"
             return
-        elif [[ $subcommand == "config" || $subcommand == "config-unset" ]]; then
+        elif [[ $subcommand == config || $subcommand == config-unset ]]; then
             local config_keys
             config_keys=`git hub config-keys`
             __gitcomp "$config_keys"
@@ -51,24 +51,24 @@ _git_hub() {
         if [ -n "$repocommand" ]; then
 
             local repo_to_complete="$cur"
-            if [[ "$repo_to_complete" == "" || "$repo_to_complete" == "@" ]]; then
+            if [[ -z $repo_to_complete || $repo_to_complete == @ ]]; then
                 local login=`git hub config login`
                 COMPREPLY=("$login/")
                 return
-            elif [[ "$repo_to_complete" =~ ^@/ || "$repo_to_complete" =~ ^/ ]]; then
+            elif [[ $repo_to_complete =~ ^@/ || $repo_to_complete =~ ^/ ]]; then
                 local login=`git hub config login`
                 repo_to_complete="${repo_to_complete/\@}"
                 repo_to_complete="$login""$repo_to_complete"
-            elif [[ "$repo_to_complete" =~ ^@.+/ ]]; then
+            elif [[ $repo_to_complete =~ ^@.+/ ]]; then
                 repo_to_complete="${repo_to_complete/\@}"
-            elif [[ "$repo_to_complete" =~ ^([a-zA-Z0-9_-]+)$ ]]; then
+            elif [[ $repo_to_complete =~ ^([a-zA-Z0-9_-]+)$ ]]; then
                 local login=`git hub config login`
                 repo_to_complete="$login/$repo_to_complete"
             fi
 
             # note: username completion works only for lowercase at the
             # moment. usernames with uppercase letters will be lowercased
-            if [[ "$repo_to_complete" =~ ^@([a-z0-9_][a-z0-9_-]+) ]];
+            if [[ $repo_to_complete =~ ^@([a-z0-9_][a-z0-9_-]+) ]];
             then
                 # git hub repo @foo<TAB>
                 local username="${BASH_REMATCH[1]}"
@@ -76,7 +76,7 @@ _git_hub() {
                 local cached
                 __git_hub_try_cache "user" "$username"
                 local users=("${cached[@]}")
-                if [[ -z "$cached" ]]; then
+                if [[ -z $cached ]]; then
                     # nothing in cache
                     # echo $'\n'"Completing usernames..."
                     users=( $(git hub search-user "$username in:login" --raw --count 100 | tr '[:upper:]' '[:lower:]' | sed -e 's/^/@/' ) )
@@ -89,13 +89,13 @@ _git_hub() {
                     user="${user/\@/}"
                     COMPREPLY=("$user/")
                 fi
-                if [[ -z "$cached" ]]; then
+                if [[ -z $cached ]]; then
                     __git_hub_save_user_cache "$username"
                 fi
 
             else
                 local username reponame
-                if [[ "$repo_to_complete" =~ ^([a-zA-Z0-9_-]+)/(.*) ]];
+                if [[ $repo_to_complete =~ ^([a-zA-Z0-9_-]+)/(.*) ]];
                 then
                     # git hub repo foobar/<TAB>
                     username="${BASH_REMATCH[1]}"
@@ -110,7 +110,7 @@ _git_hub() {
                 local cached
                 __git_hub_try_cache "repo" "$username/$reponame"
                 local reponames=("${cached[@]}")
-                if [[ -z "$cached" ]]; then
+                if [[ -z $cached ]]; then
                     # nothing in cache
                     # echo $'\n'"Completing reponames..."
                     reponames=( $( git hub search-repo "$reponame user:$username in:name fork:true" --raw --count 100 ) )
@@ -151,8 +151,8 @@ __git_hub_try_cache() {
     elif [[ $cachetype == repo ]]; then
         result=("${__git_hub_last_repo_result[@]}")
     fi
-    if [[ "$key" == "$name" \
-        || ( "${name:0:${#key}}" == "$key" \
+    if [[ $key == "$name" \
+        || ( ${name:0:${#key}} == "$key" \
         && ${#result[@]} -lt 100 \
         ) ]]; then
         cached=("${result[@]}")

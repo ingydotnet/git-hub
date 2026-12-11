@@ -198,7 +198,7 @@ $issue_report"
     return
   fi
 
-  if [[ -n $comment ]]; then
+  if [[ $comment ]]; then
     say "Comment added"
     api-post "/repos/$owner/$repo/issues/$number/comments" "$(
       json-dump-object body "$comment"

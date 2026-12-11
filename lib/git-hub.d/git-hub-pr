@@ -156,7 +156,7 @@ ok:pr-diff() {
 command:pr-fetch() {
   get-args '?owner:get-owner/repo:get-repo' number
   assert-inside-git-repo
-  if [[ -n $(git branch | grep -E "^PR/$number$") ]]; then
+  if [[ $(git branch | grep -E "^PR/$number$") ]]; then
     echo "Branch PR/$number already exists"
   else
     git fetch -f "git@github.com:$owner/$repo" "refs/pull/$number/head:PR/$number" ||
@@ -168,16 +168,16 @@ command:pr-fetch() {
 command:pr-merge() {
   get-args '?owner:get-owner/repo:get-repo' number '?message'
   local json_list=()
-  if [[ -n "$commit_sha" ]]; then
+  if [[ $commit_sha ]]; then
     json_list=("${json_list[@]}" "sha" "$commit_sha")
   fi
-  if [[ -n "$merge_method" ]]; then
+  if [[ $merge_method ]]; then
     json_list=("${json_list[@]}" "merge_method" "$merge_method")
   fi
-  if [[ -n "$commit_title" ]]; then
+  if [[ $commit_title ]]; then
     json_list=("${json_list[@]}" "commit_title" "$commit_title")
   fi
-  if [[ -n "$commit_message" ]]; then
+  if [[ $commit_message ]]; then
     json_list=("${json_list[@]}" "commit_message" "$commit_message")
   fi
 

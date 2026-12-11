@@ -47,7 +47,7 @@ command:gist-get() {
   }
   local value
   value=$(JSON.get -a "/$key" -)
-  if [[ -n $value ]]; then
+  if [[ $value ]]; then
     msg_ok="$value"
   else
     msg_fail="Couldn't get value for '$key'"

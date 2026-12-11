@@ -130,7 +130,7 @@ _git-hub() {
 
     local update_policy
     zstyle -s ":completion:$curcontext:" cache-policy update_policy
-    if [[ -z "$update_policy" ]]; then
+    if [[ -z $update_policy ]]; then
         zstyle ":completion:$curcontext:" cache-policy _git_hub_caching_policy
     fi
 
@@ -155,27 +155,27 @@ _git-hub() {
     print join '|', @$repo_cmds;
     print <<"...";
 )
-            [[ "\$line[2]" =~ ^- ]] && return;
+            [[ \$line[2] =~ ^- ]] && return;
             local repo_to_complete="\$line[2]"
-            if [[ "\$repo_to_complete" =~ "^\@/?\$" || \\
-                "\$repo_to_complete" =~ "^\@/(.*)" || \\
-                "\$repo_to_complete" =~ "^/?([a-z0-9_-]*)\$" ]];
+            if [[ \$repo_to_complete =~ "^\@/?\$" || \\
+                \$repo_to_complete =~ "^\@/(.*)" || \\
+                \$repo_to_complete =~ "^/?([a-z0-9_-]*)\$" ]];
             then
                 local login=`git hub config login`
                 compadd -U -S '' "\$login/\$match[1]"
                 return
-            elif [[ "\$repo_to_complete" =~ "^\@.+/" ]]; then
+            elif [[ \$repo_to_complete =~ "^\@.+/" ]]; then
                 repo_to_complete="\${repo_to_complete/\\\@}"
                 compadd -U -S '' "\$repo_to_complete"
                 return
             fi
 
-            if [[ "\$repo_to_complete" =~ "^\@([a-z0-9_][a-z0-9_-]*)\$" ]];
+            if [[ \$repo_to_complete =~ "^\@([a-z0-9_][a-z0-9_-]*)\$" ]];
             then
                 local users
                 local username="\$match[1]"
 
-                if [[ "\$#username" -lt 2 ]]; then
+                if [[ \$#username -lt 2 ]]; then
                     compadd -x "Users (type at least two characters)"
                     return
                 fi
@@ -200,7 +200,7 @@ _git-hub() {
 
             else
                 local username reponame
-                if [[ "\$repo_to_complete" =~ "^([a-z0-9_][a-z0-9_-]+)/([a-zA-Z0-9_.-]*)" ]];
+                if [[ \$repo_to_complete =~ "^([a-z0-9_][a-z0-9_-]+)/([a-zA-Z0-9_.-]*)" ]];
                 then
                     local username="\$match[1]"
                     local reponame="\$match[2]"
@@ -276,7 +276,7 @@ sub generate_bash {
         my $name = $function->{name};
         my $cmd = $function->{command};
         my $body = <<"...";
-[[ \$last == "--$key" || \$cur =~ ^--$key= ]]; then
+[[ \$last == --$key || \$cur =~ ^--$key= ]]; then
             local dynamic_comp=`$cmd`
             __gitcomp "\$dynamic_comp" "" "\${cur##--$key=}"
             return
@@ -327,7 +327,7 @@ $function_list
         if [[ \$subcommand == help ]]; then
             __gitcomp "\$subcommands"
             return
-        elif [[ \$subcommand == "config" || \$subcommand == "config-unset" ]]; then
+        elif [[ \$subcommand == config || \$subcommand == config-unset ]]; then
             local config_keys
             config_keys=`git hub config-keys`
             __gitcomp "\$config_keys"
@@ -338,24 +338,24 @@ $function_list
         if [ -n "\$repocommand" ]; then
 
             local repo_to_complete="\$cur"
-            if [[ "\$repo_to_complete" == "" || "\$repo_to_complete" == "\@" ]]; then
+            if [[ -z \$repo_to_complete || \$repo_to_complete == \@ ]]; then
                 local login=`git hub config login`
                 COMPREPLY=("\$login/")
                 return
-            elif [[ "\$repo_to_complete" =~ ^\@/ || "\$repo_to_complete" =~ ^/ ]]; then
+            elif [[ \$repo_to_complete =~ ^\@/ || \$repo_to_complete =~ ^/ ]]; then
                 local login=`git hub config login`
                 repo_to_complete="\${repo_to_complete/\\\@}"
                 repo_to_complete="\$login""\$repo_to_complete"
-            elif [[ "\$repo_to_complete" =~ ^\@.+/ ]]; then
+            elif [[ \$repo_to_complete =~ ^\@.+/ ]]; then
                 repo_to_complete="\${repo_to_complete/\\\@}"
-            elif [[ "\$repo_to_complete" =~ ^([a-zA-Z0-9_-]+)\$ ]]; then
+            elif [[ \$repo_to_complete =~ ^([a-zA-Z0-9_-]+)\$ ]]; then
                 local login=`git hub config login`
                 repo_to_complete="\$login/\$repo_to_complete"
             fi
 
             # note: username completion works only for lowercase at the
             # moment. usernames with uppercase letters will be lowercased
-            if [[ "\$repo_to_complete" =~ ^@([a-z0-9_][a-z0-9_-]+) ]];
+            if [[ \$repo_to_complete =~ ^@([a-z0-9_][a-z0-9_-]+) ]];
             then
                 # git hub repo \@foo<TAB>
                 local username="\${BASH_REMATCH[1]}"
@@ -363,7 +363,7 @@ $function_list
                 local cached
                 __git_hub_try_cache "user" "\$username"
                 local users=("\${cached[\@]}")
-                if [[ -z "\$cached" ]]; then
+                if [[ -z \$cached ]]; then
                     # nothing in cache
                     # echo \$'\\n'"Completing usernames..."
                     users=( \$(git hub search-user "\$username in:login" --raw --count 100 | tr '[:upper:]' '[:lower:]' | sed -e 's/^/\@/' ) )
@@ -376,13 +376,13 @@ $function_list
                     user="\${user/\\\@/}"
                     COMPREPLY=("\$user/")
                 fi
-                if [[ -z "\$cached" ]]; then
+                if [[ -z \$cached ]]; then
                     __git_hub_save_user_cache "\$username"
                 fi
 
             else
                 local username reponame
-                if [[ "\$repo_to_complete" =~ ^([a-zA-Z0-9_-]+)/(.*) ]];
+                if [[ \$repo_to_complete =~ ^([a-zA-Z0-9_-]+)/(.*) ]];
                 then
                     # git hub repo foobar/<TAB>
                     username="\${BASH_REMATCH[1]}"
@@ -397,7 +397,7 @@ $function_list
                 local cached
                 __git_hub_try_cache "repo" "\$username/\$reponame"
                 local reponames=("\${cached[\@]}")
-                if [[ -z "\$cached" ]]; then
+                if [[ -z \$cached ]]; then
                     # nothing in cache
                     # echo \$'\\n'"Completing reponames..."
                     reponames=( \$( git hub search-repo "\$reponame user:\$username in:name fork:true" --raw --count 100 ) )
@@ -438,8 +438,8 @@ __git_hub_try_cache() {
     elif [[ \$cachetype == repo ]]; then
         result=("\${__git_hub_last_repo_result[@]}")
     fi
-    if [[ "\$key" == "\$name" \\
-        || ( "\${name:0:\${#key}}" == "\$key" \\
+    if [[ \$key == "\$name" \\
+        || ( \${name:0:\${#key}} == "\$key" \\
         && \${#result[@]} -lt 100 \\
         ) ]]; then
         cached=("\${result[@]}")

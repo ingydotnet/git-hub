@@ -3,7 +3,7 @@
 set -ex
 
 spec=${1:?"$0 requires a repo spec"}
-[[ "$spec" =~ / ]] || {
+[[ $spec =~ / ]] || {
   echo "Invalid repo spec"
   exit 1
 }

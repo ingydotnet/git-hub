@@ -4,7 +4,7 @@ source test/setup
 
 use Test::More
 
-if [[ -n $ALL_TESTS ]]; then
+if [[ $ALL_TESTS ]]; then
   ALL_TESTS=($ALL_TESTS)
 else
   ALL_TESTS=()

@@ -8,7 +8,7 @@ command:repo-init() {
   if [[ -d $dir ]]; then
     if [[ -d $dir/.git ]]; then
       need_init=false
-      if [[ -n $(GIT_DIR="$dir/.git" git remote) ]]; then
+      if [[ $(GIT_DIR="$dir/.git" git remote) ]]; then
         need_repo=false
         need_remote=false
       fi

@@ -11,10 +11,10 @@ source git-hub
 
 while IFS= read -r file; do
   library=${file##*/}
-  if [[ "$library" =~ ^git-hub ]] || [[ "$library" =~ \.bash$ ]]; then
+  if [[ $library =~ ^git-hub ]] || [[ $library =~ \.bash$ ]]; then
     (source "$file" &> /dev/null) && OK=$? || OK=$?
     ok "$OK" "'source $file' works"
-  elif [[ "$library" =~ \.pl$ ]]; then
+  elif [[ $library =~ \.pl$ ]]; then
     (perl -c "$file" &> /dev/null) && OK=$? || OK=$?
     ok "$OK" "'perl -c $file' works"
   fi

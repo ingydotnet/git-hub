@@ -25,7 +25,7 @@ command:fork() {
   get-args '?owner:get-user/repo:get-repo'
   local data='{}'
   local repo_name
-  if [[ -n $organization ]]; then
+  if [[ $organization ]]; then
     api-post "/repos/$owner/$repo/forks" \
       "$(json-dump-object organization "$organization")"
     msg_ok="Repository '$owner/$repo' forked to '$organization'"
@@ -41,7 +41,7 @@ command:fork() {
     remote_name="$login"
   fi
   if OK &&
-    [[ -n $remote_name ]] &&
+    [[ $remote_name ]] &&
     inside-git-repo &&
     [[ -z $GIT_HUB_TEST_RUN ]]
   then

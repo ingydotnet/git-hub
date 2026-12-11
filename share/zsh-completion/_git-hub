@@ -14,7 +14,7 @@ _git-hub() {
 
     local update_policy
     zstyle -s ":completion:$curcontext:" cache-policy update_policy
-    if [[ -z "$update_policy" ]]; then
+    if [[ -z $update_policy ]]; then
         zstyle ":completion:$curcontext:" cache-policy _git_hub_caching_policy
     fi
 
@@ -55,27 +55,27 @@ _git-hub() {
     repo)
         case $line[1] in
         clone|collabs|comment|fork|forks|issue|issue-close|issue-edit|issue-new|issue-resolve|issues|pr-diff|pr-fetch|pr-list|pr-merge|repo|repo-delete|repo-edit|repo-get|star|stars|trust|unstar|untrust|unwatch|watch|watchers)
-            [[ "$line[2]" =~ ^- ]] && return;
+            [[ $line[2] =~ ^- ]] && return;
             local repo_to_complete="$line[2]"
-            if [[ "$repo_to_complete" =~ "^@/?$" || \
-                "$repo_to_complete" =~ "^@/(.*)" || \
-                "$repo_to_complete" =~ "^/?([a-z0-9_-]*)$" ]];
+            if [[ $repo_to_complete =~ "^@/?$" || \
+                $repo_to_complete =~ "^@/(.*)" || \
+                $repo_to_complete =~ "^/?([a-z0-9_-]*)$" ]];
             then
                 local login=`git hub config login`
                 compadd -U -S '' "$login/$match[1]"
                 return
-            elif [[ "$repo_to_complete" =~ "^@.+/" ]]; then
+            elif [[ $repo_to_complete =~ "^@.+/" ]]; then
                 repo_to_complete="${repo_to_complete/\@}"
                 compadd -U -S '' "$repo_to_complete"
                 return
             fi
 
-            if [[ "$repo_to_complete" =~ "^@([a-z0-9_][a-z0-9_-]*)$" ]];
+            if [[ $repo_to_complete =~ "^@([a-z0-9_][a-z0-9_-]*)$" ]];
             then
                 local users
                 local username="$match[1]"
 
-                if [[ "$#username" -lt 2 ]]; then
+                if [[ $#username -lt 2 ]]; then
                     compadd -x "Users (type at least two characters)"
                     return
                 fi
@@ -100,7 +100,7 @@ _git-hub() {
 
             else
                 local username reponame
-                if [[ "$repo_to_complete" =~ "^([a-z0-9_][a-z0-9_-]+)/([a-zA-Z0-9_.-]*)" ]];
+                if [[ $repo_to_complete =~ "^([a-z0-9_][a-z0-9_-]+)/([a-zA-Z0-9_.-]*)" ]];
                 then
                     local username="$match[1]"
                     local reponame="$match[2]"

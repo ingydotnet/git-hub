@@ -15,7 +15,7 @@ command:comment() {
 #
 $issue_report"
 
-  if [[ ! "$body" =~ [^[:space:]] ]]; then
+  if [[ ! $body =~ [^[:space:]] ]]; then
     abort "no comment body provided."
   fi
 

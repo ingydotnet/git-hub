@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 interactive() {
-  [[ -n $GIT_HUB_TEST_INTERACTIVE ]] && return 0
+  [[ $GIT_HUB_TEST_INTERACTIVE ]] && return 0
 
   if [[ -t 0 && -t 1 ]]; then
     return 0
@@ -16,7 +16,7 @@ prompt() {
 }
 
 read-config-value() {
-  if [[ -n $GIT_HUB_TEST_MAKE ]]; then
+  if [[ $GIT_HUB_TEST_MAKE ]]; then
     if [[ $1 == login ]]; then
       value=aocole
       return

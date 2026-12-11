@@ -3,7 +3,7 @@ set -e
 source json.bash
 
 get-var json-lib
-if [[ -n $json_lib ]]; then
+if [[ $json_lib ]]; then
   source "$json_lib"
 fi
 
@@ -74,7 +74,7 @@ json-dump-object-pairs() {
 
 pretty-json-list() {
   local num
-  if [[ -n "$key_prefix" ]]; then
+  if [[ $key_prefix ]]; then
     num=$(JSON.object "$key_prefix" - | tail -n1 | cut -d '/' -f2)
   else
     num=$(JSON.cache | tail -n1 | cut -d '/' -f2)
@@ -92,7 +92,7 @@ pretty-json-list() {
       local key="${keys[$j]}"
       local key="${key//__/\/}"
       local value=$(JSON.get "$key_prefix/$i/$key" - || true)
-      if [[ -n $value ]]; then
+      if [[ $value ]]; then
         if (( $first_line )); then
           echo ""
         else
@@ -121,7 +121,7 @@ pretty-json-object() {
     local key="${keys[$i]}"
     local key="${key//__/\/}"
     local value=$(JSON.get "/$key" - || true)
-    if [[ -n $value ]]; then
+    if [[ $value ]]; then
       if (( $first_line )); then
         echo ""
       else
