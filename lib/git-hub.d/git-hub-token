@@ -9,13 +9,13 @@ command:tokens() {
     'token id note app/name'
 }
 
-format-entry:tokens() {
+format-entry:tokens() (
   if "$raw_output" || "$quiet_output"; then
     printf "%-7s\t%s\n" "$3" "${4:-$5}"
   else
     printf "%d) %s %-14s  %s\n" "$1" "$2" "(id: $3)" "${4:-$5}"
   fi
-}
+)
 
 command:token-new() {
   get-args '?note'

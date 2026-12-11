@@ -14,8 +14,8 @@ command:search-repo() {
     'full_name stargazers_count'
 }
 
-format-entry:search-repo() {
-  local number=$1 repo=$2 stars=$3
+format-entry:search-repo() (
+  number=$1 repo=$2 stars=$3
   if "$raw_output"; then
     echo "$repo"
   else
@@ -24,7 +24,7 @@ format-entry:search-repo() {
       "%-40s"      "" "$repo" \
       "(%d stars)" YELLOW "$stars"
   fi
-}
+)
 
 command:search-user() {
   get-args query
@@ -38,14 +38,14 @@ command:search-user() {
     'login'
 }
 
-format-entry:search-user() {
-  local number=$1 login=$2
+format-entry:search-user() (
+  number=$1 login=$2
   if "$raw_output"; then
     echo "$login"
   else
     printf "%s %-40s\n" "$(colorize LABEL "$number)" )" "$login"
   fi
-}
+)
 
 command:search-issues() {
   get-args query
@@ -56,8 +56,8 @@ command:search-issues() {
     'number repository_url title'
 }
 
-format-entry:search-issues() {
-  local number=$2 url=$3 title=$4
+format-entry:search-issues() (
+  number=$2 url=$3 title=$4
   url="${url/https:\/\/api.github.com\/repos\//}"
   if "$raw_output"; then
     printf '%s\t%s\n' "$url" "$number"
@@ -67,7 +67,7 @@ format-entry:search-issues() {
       "%-40s" REPO "$url" \
       ""      "" "$title"
   fi
-}
+)
 
 # vim: set lisp:
 

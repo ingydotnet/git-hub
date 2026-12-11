@@ -8,8 +8,9 @@ command:scopes() {
   api-get "/authorizations/$token_id"
 }
 
-ok:scopes() {
-  local i=0 scopes scope
+ok:scopes() (
+  i=0
+  scopes=()
   while true; do
     scope=$(JSON.get -s "/scopes/$i" - 2>/dev/null || echo '')
     [[ -z $scope ]] && break
@@ -48,7 +49,7 @@ Available scopes are:
 
 For more info, see: http://developer.github.com/v3/oauth/#scopes
 eos
-}
+)
 
 all_scopes=(
   user user:email user:follow

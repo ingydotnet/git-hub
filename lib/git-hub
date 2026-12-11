@@ -463,11 +463,11 @@ dump-config() {
   cat "$GIT_HUB_CONFIG" || return 1
 }
 
-list-config-values() {
+list-config-values() (
   git config -f "$GIT_HUB_CONFIG" --list
-}
+)
 
-list-possible-config-keys() {
+list-possible-config-keys() (
   cat <<EOM
 api-token
 browser
@@ -484,22 +484,22 @@ show-token
 use-auth
 verbose-output
 EOM
-}
+)
 
 read-config-value() {
   value=
   value=$(git config -f "$GIT_HUB_CONFIG" "git-hub.$1") || return 1
 }
 
-write-config-value() {
+write-config-value() (
   git config -f "$GIT_HUB_CONFIG" "git-hub.$1" "$2" || return 1
-}
+)
 
-delete-config-value() {
+delete-config-value() (
   git config -f "$GIT_HUB_CONFIG" --unset "git-hub.$1" || {
     git config -f "$GIT_HUB_CONFIG" --unset "github.$1" || return 1
   }
-}
+)
 
 #------------------------------------------------------------------------------
 # Argument parsing functions:
@@ -650,15 +650,14 @@ get-login() (
   fi
 )
 
-get-owner() {
-  local owner
+get-owner() (
   owner=$(git config github.owner)
   if [[ $owner ]]; then
     echo "$owner"
     return 0
   fi
   get-repo-config-owner
-}
+)
 
 get-repo() {
   get-repo-config repo
@@ -913,13 +912,13 @@ get-next-page-url() (
   true
 )
 
-default-format-entry() {
+default-format-entry() (
   if "$raw_output"; then
     out "$2"
   else
     printf "%s %s\n" "$(colorize LABEL "$1)" )" "$2"
   fi
-}
+)
 
 normalize-multiline-text-output() {
   text=$1
@@ -1300,13 +1299,13 @@ get-opts() {
   true
 }
 
-interactive() {
+interactive() (
   if [[ $interactive ]]; then
     "$interactive"
   else
     [[ -t 0 && -t 1 ]]
   fi
-}
+)
 
 osx() {
   [[ $(uname) == Darwin ]]
@@ -1492,13 +1491,15 @@ Found existing $GIT_HUB_MSG_FILE from:
 
 }
 
-delete-empty-msg-file() {
-  local content
-  content=$(grep -v '^#' "$GIT_HUB_MSG_FILE" | grep -v '^$')
-  if [[ -z $content ]]; then
-    rm "$GIT_HUB_MSG_FILE"
+delete-empty-msg-file() (
+  if grep -q '^[^#]' "$GIT_HUB_MSG_FILE"; then
+    return 0
+  else
+    status=$?
   fi
-}
+  [[ $status == 1 ]] || return "$status"
+  rm "$GIT_HUB_MSG_FILE"
+)
 
 editor-title-body() {
   if [[ $GIT_HUB_MSG ]]; then
@@ -1841,9 +1842,9 @@ assert-git-repo-is-clean() {
     abort "index has changes."
 }
 
-inside-git-repo() {
-  (git rev-parse --is-inside-work-tree &> /dev/null)
-}
+inside-git-repo() (
+  git rev-parse --is-inside-work-tree &> /dev/null
+)
 
 #------------------------------------------------------------------------------
 # Test overrides:

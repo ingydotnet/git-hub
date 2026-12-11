@@ -12,8 +12,8 @@ fi
 # JSON support functions:
 #------------------------------------------------------------------------------
 # Format a JSON object from an input list of key/value pairs.
-json-dump-object() {
-  local json='{' key= value=
+json-dump-object() (
+  json='{' value=
   while [[ $# -gt 0 ]]; do
     if [[ $2 =~ (^[\[\{]|^(null|true|false)$|^[0-9]+$) ]]; then
       json="$json\"$1\":$2"
@@ -28,7 +28,7 @@ json-dump-object() {
   done
   json="$json}"
   echo "$json"
-}
+)
 
 json-escape() {
   local escaped= back='\'
@@ -39,8 +39,8 @@ json-escape() {
   printf -v "$2" "%s" "$escaped"
 }
 
-json-dump-array() {
-  local json='['
+json-dump-array() (
+  json='['
   while [[ $# -gt 0 ]]; do
     json="$json\"$1\""
     shift
@@ -50,7 +50,7 @@ json-dump-array() {
   done
   json="$json]"
   echo "$json"
-}
+)
 
 # Format a JSON object from an array.
 json-dump-object-pairs() (
@@ -72,26 +72,25 @@ json-dump-object-pairs() (
   echo "$json"
 )
 
-pretty-json-list() {
-  local num
+pretty-json-list() (
   if [[ $key_prefix ]]; then
     num=$(JSON.object "$key_prefix" - | tail -n1 | cut -d '/' -f2)
   else
     num=$(JSON.cache | tail -n1 | cut -d '/' -f2)
   fi
-  local -a keys=("$@")
+  keys=("$@")
   if [[ -z $num ]]; then
       num=-1
   fi
 
   echo '['
   for (( i = 0; i <= $num; i++)); do
-    local first_line=1
+    first_line=1
     echo -n '  {'
     for (( j = 0; j < ${#keys[@]}; j++)); do
-      local key=${keys[$j]}
-      local key="${key//__/\/}"
-      local value=$(JSON.get "$key_prefix/$i/$key" - || true)
+      key=${keys[$j]}
+      key="${key//__/\/}"
+      value=$(JSON.get "$key_prefix/$i/$key" - || true)
       if [[ $value ]]; then
         if (( $first_line )); then
           echo ""
@@ -110,17 +109,17 @@ pretty-json-list() {
     fi
   done
   echo ']'
-}
+)
 
-pretty-json-object() {
-  local -a keys=("$@")
+pretty-json-object() (
+  keys=("$@")
 
-  local first_line=1
+  first_line=1
   echo -n '{'
   for (( i = 0; i < ${#keys[@]}; i++)); do
-    local key=${keys[$i]}
-    local key="${key//__/\/}"
-    local value=$(JSON.get "/$key" - || true)
+    key=${keys[$i]}
+    key="${key//__/\/}"
+    value=$(JSON.get "/$key" - || true)
     if [[ $value ]]; then
       if (( $first_line )); then
         echo ""
@@ -132,7 +131,7 @@ pretty-json-object() {
     fi
   done
   echo $'\n''}'
-}
+)
 
 json-var-list() {
   local fields="$@"

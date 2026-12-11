@@ -22,7 +22,7 @@ command:teams() {
     'name id'
 }
 
-format-entry:teams() {
+format-entry:teams() (
   if "$raw_output"; then
     out "$3"
   else
@@ -31,7 +31,7 @@ format-entry:teams() {
       "%-12s"   "" "$2" \
       "(ID %s)" YELLOW "$3"
   fi
-}
+)
 
 command:team-repos() {
   require-auth

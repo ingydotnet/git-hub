@@ -16,11 +16,11 @@ command:notify-list() {
     'subject/title reason updated_at unread subject/type subject/url'
 }
 
-format-entry:notify-list() {
+format-entry:notify-list() (
   if "$raw_output"; then
     out "$2"
   else
-    local url="${7/api\./}"
+    url="${7/api\./}"
     url="${url/repos\//}"
     color-table-row \
       "%2d)" LABEL "$1" \
@@ -32,4 +32,4 @@ format-entry:notify-list() {
       "(%s)" LABEL "$6" \
       "" "" "$url"
   fi
-}
+)

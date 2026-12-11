@@ -45,11 +45,11 @@ sub write_all_function {
     chomp $out;
     print <<"....";
 
-help:all() {
+help:all() (
     cat <<'...'
 $out
 ...
-}
+)
 ....
 }
 
@@ -57,14 +57,14 @@ sub write_usage_function {
     my ($name, $usage, $desc) = @_;
     print <<"....";
 
-help:$name() {
+help:$name() (
     cat <<'...'
 
   Usage: git hub $usage
 
 $desc
 ...
-}
+)
 ....
 }
 

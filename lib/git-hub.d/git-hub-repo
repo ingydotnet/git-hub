@@ -10,8 +10,8 @@ command:repos() {
     'pushed_at full_name description'
 }
 
-format-entry:repos() {
-  local number=$1 pushed_at=$2 name=$3 desc=$4
+format-entry:repos() (
+  number=$1 pushed_at=$2 name=$3 desc=$4
   pushed_at=${pushed_at/T*}
   if "$raw_output"; then
     out "$3"
@@ -22,7 +22,7 @@ format-entry:repos() {
       "%-30s" REPO "$name" \
       "" ""   "$desc"
   fi
-}
+)
 
 command:repo() {
   get-args '?owner:get-user/repo:get-repo'

@@ -217,7 +217,7 @@ JSON::MaybeXS module from CPAN and then run 'git hub setup' again.
   fi
 }
 
-setup:outro() {
+setup:outro() (
   clear
   cat <<'...'
 
@@ -238,4 +238,4 @@ For more advanced configuration commands, see the complete documentation:
 Enjoy GitHubbing from the command line!
 
 ...
-}
+)

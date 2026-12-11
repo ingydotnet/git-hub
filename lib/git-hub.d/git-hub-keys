@@ -9,14 +9,14 @@ command:keys() {
     key
 }
 
-format-entry:keys() {
+format-entry:keys() (
   if "$raw_output"; then
     out "$2"
   else
     say "Public SSH keys for '$owner':"
     printf "%s %s\n" "$(colorize LABEL "$1)" )" "$2"
   fi
-}
+)
 
 command:keys-add() {
   require-auth

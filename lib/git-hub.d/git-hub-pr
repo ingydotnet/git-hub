@@ -105,11 +105,11 @@ command:pr-list() {
     'number state title user/login created_at updated_at head/label base/label html_url draft'
 }
 
-format-entry:pr-list() {
-  local number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7
-  local head=$8 base=$9 url=${10} draft=${11} statecolor=YELLOW
+format-entry:pr-list() (
+  number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7
+  head=$8 base=$9 url=${10} draft=${11} statecolor=YELLOW
   if "$raw_output"; then
-    local repo=$url
+    repo=$url
     repo="${url#https\:\/\/github\.com\/}"
     repo="${repo%\/pull\/[[:digit:]]*}"
     printf '%s\t%s\n' "$repo" "$number"
@@ -132,14 +132,14 @@ format-entry:pr-list() {
     color-table-row \
       "     %s" "" "$head → $base"
   fi
-}
+)
 
 command:pr-diff() {
   get-args '?owner:get-owner/repo:get-repo' number
   api-get "/repos/$owner/$repo/pulls/$number"
 }
 
-ok:pr-diff() {
+ok:pr-diff() (
   head_url=$(JSON.get -s /head/repo/ssh_url -)
   head_sha=$(JSON.get -s /head/sha -)
   head_ref=$(JSON.get -s /head/ref -)
@@ -151,7 +151,7 @@ ok:pr-diff() {
   git fetch "$base_url" "$base_ref" &> /dev/null
 
   git diff "$base_sha" "$head_sha"
-}
+)
 
 command:pr-fetch() {
   get-args '?owner:get-owner/repo:get-repo' number
@@ -223,9 +223,9 @@ format-entry:pr-involves() {
     list-pr-queue "$@"
 }
 
-list-pr-queue() {
-  local number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7 url=$8
-  local repo=$url
+list-pr-queue() (
+  number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7 url=$8
+  repo=$url
   repo="${url#https\:\/\/github\.com\/}"
   repo="${repo%\/pull\/[[:digit:]]*}"
 
@@ -246,6 +246,6 @@ list-pr-queue() {
       color-table-row \
         "     %s" "" "$url"
   fi
-}
+)
 
 # vim: set ft=sh lisp:

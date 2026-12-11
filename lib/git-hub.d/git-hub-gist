@@ -10,7 +10,7 @@ command:gists() {
     'id description'
 }
 
-format-entry:gists() {
+format-entry:gists() (
   if "$raw_output"; then
     out "$2"
   else
@@ -21,7 +21,7 @@ format-entry:gists() {
       "%-20s" "" "$3")
     printf '%s\n' "$out"
   fi
-}
+)
 
 command:gist() {
   get-args 'gist:get-gist'

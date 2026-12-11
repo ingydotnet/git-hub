@@ -47,17 +47,17 @@ command:issues() {
     'number updated_at state user/login title html_url'
 }
 
-format-entry:issues() {
-  local number=$2 updated=$3 state=$4 creator=$5 title=$6 url=$7
+format-entry:issues() (
+  number=$2 updated=$3 state=$4 creator=$5 title=$6 url=$7
   if "$raw_output"; then
-    local repo="${url#https\:\/\/github\.com\/}"
+    repo="${url#https\:\/\/github\.com\/}"
     repo="${repo%\/pull\/[[:digit:]]*}"
     repo="${repo%\/issues\/[[:digit:]]*}"
     printf '%s\t%s\n' "$repo" "$number"
   else
 #    printf "#%-3d (%s) %-6s @%-16s %s\n" \
 #      "$number" "${updated/T*/}" "$state" "$creator" "$title"
-    local updated=${updated/T*/}
+    updated=${updated/T*/}
     color-table-row \
       "#%-3d" BOLD "$number" \
       ""      DATE "($updated)" \
@@ -65,7 +65,7 @@ format-entry:issues() {
       "%-17s" LOGIN "$creator" \
       ""      "" "$title"
   fi
-}
+)
 
 command:issue() {
   get-args '?owner:get-user/repo:get-repo' "number:'none'"
@@ -124,23 +124,22 @@ write-issue() {
   fi
 }
 
-format-entry:comments() {
-  local number=$1
-  local creator=$2
-  local created=${3/T*/}
+format-entry:comments() (
+  number=$1
+  creator=$2
+  created=${3/T*/}
 
     color-table-row \
       "%d)"   LABEL "$number" \
       "%-14s" LOGIN "$creator" \
       ""      DATE "($created)"
 
-  local text
   normalize-multiline-text-output "$4" " "
   text=$(format-markdown "$text")
   echo "$text"
   echo
   :
-}
+)
 
 command:issue-close() {
   get-args '?owner:get-user/repo:get-repo' number
