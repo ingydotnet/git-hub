@@ -36,7 +36,7 @@ Ingy döt Net <ingy@cpan.org>
 
 =head1 Copyright and License
 
-Copyright 2014-2015. Ingy döt Net.
+Copyright 2014-2026. Ingy döt Net.
 
 This program is free software; you can redistribute it and/or modify it under
 the same terms as Perl itself.
