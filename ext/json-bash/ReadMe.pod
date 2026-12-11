@@ -10,9 +10,6 @@ See http://github.com/ingydotnet/swim-pm#readme
 
 JSON - JSON for Bash
 
-=for html
-<a href="https://travis-ci.org/ingydotnet/json-bash"><img src="https://travis-ci.org/ingydotnet/json-bash.png" alt="json-bash"></a>
-
 =head1 Synopsis
 
     source json.bash

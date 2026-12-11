@@ -3,8 +3,6 @@ git-hub
 
 The Git command for GitHub
 
-<badge travis ingydotnet/git-hub>
-
 = Synopsis
 
 Here are just a few of the things you can do on GitHub with a simple command:
@@ -517,9 +515,6 @@ interactions from the command line. They are installed by default.
 - `url [<owner>/<repo>] [<file-path> [<line-number>]]`
   Print the URL of a repo or a file in a repo.
 
-- `git-hub-travis`
-  Enable and/or disable travis-ci testing from the command line.
-
 - `gists [<user>]`
   List gists for a user.
 
@@ -758,7 +753,7 @@ You might want to enable caching (the cache is invalidated after 20 minutes):
 
 The `git-hub` command supports plugins. All you need to do to install a plugin,
 is to clone the plugin repo into the `plugin/` subdirectory of the `git-hub`
-repository. There are example plugins already installed. If you do a
+repository. If you do a
 system-style install, then just `make install` the plugins too.
 
 = Faster

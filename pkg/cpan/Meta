@@ -23,7 +23,3 @@ devel:
   git: https://github.com/ingydotnet/git-hub
   bug: https://github.com/ingydotnet/git-hub/issues
   irc: irc.freenode.net#git-commands
-
-=travis:
-  type: perl
-  irc: irc.freenode.net#git-commands

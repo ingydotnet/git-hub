@@ -61,7 +61,6 @@ This repoository contains the following top level files and directories:
   Changes     - Change log file in YAML.
   Meta        - All metadata for the project.
   ReadMe.pod  - Top level ReadMe file for GitHub. (generated)
-  .travis.yml - Travis CI test control file. (generated)
 
   bin/        - Directory of installable scripts.
   doc/        - Documentation directory.

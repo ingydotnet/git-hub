@@ -3,8 +3,6 @@ Test::More
 
 TAP Testing for Bash
 
-<badge travis ingydotnet/test-more-bash>
-
 = Synopsis
 
 Write a test file like this. Maybe call it `test/test.t`:

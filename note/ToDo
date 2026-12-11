@@ -58,7 +58,6 @@
 
 == Plugin
 - Document plugins
-- git-hub-travis-irc
 - git-hub-irc
 
 == Refactoring

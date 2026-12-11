@@ -10,9 +10,6 @@ See http://github.com/ingydotnet/swim-pm#readme
 
 git-hub - The Git command for GitHub
 
-=for html
-<a href="https://travis-ci.org/ingydotnet/git-hub"><img src="https://travis-ci.org/ingydotnet/git-hub.png" alt="git-hub"></a>
-
 =head1 Synopsis
 
 Here are just a few of the things you can do on GitHub with a simple command:
@@ -652,10 +649,6 @@ Open a browser window to a repo or a file in a repo.
 
 Print the URL of a repo or a file in a repo.
 
-=item C<git-hub-travis>
-
-Enable and/or disable travis-ci testing from the command line.
-
 =item C<< gists [<user>] >>
 
 List gists for a user.
@@ -933,8 +926,8 @@ You might want to enable caching (the cache is invalidated after 20 minutes):
 
 The C<git-hub> command supports plugins. All you need to do to install a
 plugin, is to clone the plugin repo into the C<plugin/> subdirectory of the
-C<git-hub> repository. There are example plugins already installed. If you do
-a system-style install, then just C<make install> the plugins too.
+C<git-hub> repository. If you do a system-style install, then just
+C<make install> the plugins too.
 
 =head1 Faster
 

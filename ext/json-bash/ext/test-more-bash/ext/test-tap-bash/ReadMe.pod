@@ -10,9 +10,6 @@ See http://github.com/ingydotnet/swim-pm#readme
 
 Test::Tap - TAP Test Base for Bash
 
-=for html
-<a href="https://travis-ci.org/ingydotnet/test-tap-bash"><img src="https://travis-ci.org/ingydotnet/test-tap-bash.png" alt="test-tap-bash"></a>
-
 =head1 Synopsis
 
     source test/tap.bash

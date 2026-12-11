@@ -9,9 +9,7 @@ use Test::More
 # use git-hub
 source git-hub
 
-files=("$(find lib/git-hub.d plugin/*/lib -type f | sort)")
-
-for file in ${files[@]}; do
+while IFS= read -r file; do
   library=${file##*/}
   if [[ "$library" =~ ^git-hub ]] || [[ "$library" =~ \.bash$ ]]; then
     (source "$file" &> /dev/null) && OK=$? || OK=$?
@@ -20,7 +18,10 @@ for file in ${files[@]}; do
     (perl -c "$file" &> /dev/null) && OK=$? || OK=$?
     ok "$OK" "'perl -c $file' works"
   fi
-done
+done < <(
+  shopt -s nullglob
+  find lib/git-hub.d plugin/*/lib -type f | sort
+)
 
 done_testing
 

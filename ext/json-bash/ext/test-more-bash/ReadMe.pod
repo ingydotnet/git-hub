@@ -10,9 +10,6 @@ See http://github.com/ingydotnet/swim-pm#readme
 
 Test::More - TAP Testing for Bash
 
-=for html
-<a href="https://travis-ci.org/ingydotnet/test-more-bash"><img src="https://travis-ci.org/ingydotnet/test-more-bash.png" alt="test-more-bash"></a>
-
 =head1 Synopsis
 
 Write a test file like this. Maybe call it C<test/test.t>:

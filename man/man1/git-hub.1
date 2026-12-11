@@ -609,10 +609,6 @@ Open a browser window to a repo or a file in a repo.
 .el .IP "\f(CWurl [<owner>/<repo>] [<file\-path> [<line\-number>]]\fR" 4
 .IX Item "url [<owner>/<repo>] [<file-path> [<line-number>]]"
 Print the \s-1URL\s0 of a repo or a file in a repo.
-.ie n .IP """git\-hub\-travis""" 4
-.el .IP "\f(CWgit\-hub\-travis\fR" 4
-.IX Item "git-hub-travis"
-Enable and/or disable travis-ci testing from the command line.
 .ie n .IP """gists [<user>]""" 4
 .el .IP "\f(CWgists [<user>]\fR" 4
 .IX Item "gists [<user>]"
@@ -854,7 +850,7 @@ You might want to enable caching (the cache is invalidated after 20 minutes):
 .Ve
 .SH "Plugins"
 .IX Header "Plugins"
-The \f(CW\*(C`git\-hub\*(C'\fR command supports plugins. All you need to do to install a plugin, is to clone the plugin repo into the \f(CW\*(C`plugin/\*(C'\fR subdirectory of the \f(CW\*(C`git\-hub\*(C'\fR repository. There are example plugins already installed. If you do a system-style install, then just \f(CW\*(C`make install\*(C'\fR the plugins too.
+The \f(CW\*(C`git\-hub\*(C'\fR command supports plugins. All you need to do to install a plugin, is to clone the plugin repo into the \f(CW\*(C`plugin/\*(C'\fR subdirectory of the \f(CW\*(C`git\-hub\*(C'\fR repository. If you do a system-style install, then just \f(CW\*(C`make install\*(C'\fR the plugins too.
 .SH "Faster"
 .IX Header "Faster"
 The \f(CW\*(C`git\-hub\*(C'\fR command is written in pure Bash, including a complete \s-1JSON\s0 parser written in Bash. Unfortunately, this parser is a bit slow. It is \fBreally\fR slow for large \s-1API\s0 payloads.

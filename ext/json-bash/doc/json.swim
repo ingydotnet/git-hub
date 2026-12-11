@@ -3,8 +3,6 @@ JSON
 
 JSON for Bash
 
-<badge travis ingydotnet/json-bash>
-
 = Synopsis
 
   source json.bash

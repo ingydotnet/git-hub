@@ -31,7 +31,6 @@ gist-new             gist-new (public|secret) <description> <files...>
 gist-star            gist-star <gist-id>
 gist-unstar          gist-unstar <gist-id>
 gists                gists [<user>]
-git-hub-travis       git-hub-travis
 help                 help
 info                 info
 irc-enable           irc-enable <room> [<server>]
@@ -343,15 +342,6 @@ help:gists() {
   Usage: git hub gists [<user>]
 
   List gists for a user.
-...
-}
-
-help:git-hub-travis() {
-    cat <<'...'
-
-  Usage: git hub git-hub-travis
-
-  Enable and/or disable travis-ci testing from the command line.
 ...
 }
 

@@ -3,8 +3,6 @@ Test::Tap
 
 TAP Test Base for Bash
 
-<badge travis ingydotnet/test-tap-bash>
-
 = Synopsis
 
   source test/tap.bash

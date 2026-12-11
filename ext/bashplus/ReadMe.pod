@@ -10,9 +10,6 @@ See http://github.com/ingydotnet/swim-pm#readme
 
 Bash+(1) - Modern Bash Programming
 
-=for html
-<a href="https://travis-ci.org/ingydotnet/bashplus"><img src="https://travis-ci.org/ingydotnet/bashplus.png" alt="bashplus"></a>
-
 =head1 Synopsis
 
     source bash+ :std :array
