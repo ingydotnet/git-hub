@@ -14,16 +14,18 @@ run-test() {
   local expect="$2"
   local a=("$@")
   local opts=('<cmd>' "${a[@]:2}")
-  local label="git hub ${opts[@]}"
+  local label="git hub ${opts[*]}"
   get-opts "${opts[@]}"
-  get-args $spec
-  local got=$(result "$spec")
+  local specs got
+  read -ra specs <<< "$spec"
+  get-args "${specs[@]}"
+  got=$(result "$spec")
   is "$got" "$expect" "$label"
 }
 result() {
-  local spec="$@"
+  local spec=$1
   spec="${spec/\// }"
-  IFS=' ' read -a specs <<< "$spec"
+  IFS=' ' read -ra specs <<< "$spec"
   local format='='
   for s in "${specs[@]}"; do
     s=${s/:*/}
@@ -31,7 +33,9 @@ result() {
     if [[ $s =~ ^[%@] ]]; then
       s="${s#%}"
       s="${s#@}"
-      printf -v "$s" '%s' "$(IFS=,; eval echo \"\${$s[*]}\")"
+      local joined
+      joined=$(IFS=,; eval 'printf "%s" "${'"$s"'[*]}"')
+      printf -v "$s" '%s' "$joined"
     fi
     format+="\$$s="
   done
@@ -42,8 +46,9 @@ run-test-error() {
   local expect="$1"
   set -- "$2" "XXX" "${a[@]:2}"
   local opts=('<cmd>' "${a[@]:2}")
-  local label="ERROR: git hub ${opts[@]}"
-  local error=$(run-test "$@" 2>&1)
+  local label="ERROR: git hub ${opts[*]}"
+  local error
+  error=$(run-test "$@" 2>&1) || :
   like "$error" "$expect" "$label"
 }
 

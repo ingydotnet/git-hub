@@ -52,7 +52,7 @@ ok:token-new() {
 
 status-401:token-new() {
   if [[ -z $GIT_HUB_2FA_OTP ]]; then
-    if [[ $(grep "X-GitHub-OTP: required;" "$command_header_file") ]]; then
+    if grep -q "X-GitHub-OTP: required;" "$command_header_file"; then
       GIT_HUB_2FA_OTP=$(
         prompt "Enter your 2-Factor-Auth code: "
       )

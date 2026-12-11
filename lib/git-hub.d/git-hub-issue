@@ -116,7 +116,7 @@ write-issue() {
   local comments
   comments=$(JSON.get -n /comments -)
   if [[ $comments -gt 0 ]]; then
-    echo $( colorize LABEL Comments: )
+    colorize LABEL Comments:
     command=comments
     report-list \
       "/repos/$owner/$repo/issues/$number/comments?sort=updated;per_page=PER_PAGE" \
@@ -212,16 +212,12 @@ $issue_report"
   then
     [[ -z $title ]] && abort "title can't be empty"
     (
-      [[ -z $state ]] && state=open
-      [[ -z $assignee ]] && assignee=null
-      [[ -z $milestone ]] && milestone=null
-
       api-patch "/repos/$owner/$repo/issues/$number" "$( \
         json-dump-object \
           title "$title" \
-          state "$state" \
-          assignee "$assignee" \
-          milestone "$milestone" \
+          state "${state:-open}" \
+          assignee "${assignee:-null}" \
+          milestone "${milestone:-null}" \
       )"
     ) || return 1
 

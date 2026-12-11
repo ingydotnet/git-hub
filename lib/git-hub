@@ -95,7 +95,7 @@ main() {
   local terminal_lines terminal_cols
   local commit_sha commit_title commit_message merge_method
 
-  init_terminal
+  init-terminal
   if run-for-each "$@"; then
     pager_in_use=true
     run-each "$@" | $GIT_HUB_PAGER
@@ -142,7 +142,7 @@ run-command() {
     elif [[ $status_code ]] && can "status-$status_code:$command"; then
       "status-$status_code:$command"
     elif [[ $msg_fail ]]; then
-      msg_fail=$(colorize_error ERROR "$msg_fail" )
+      msg_fail=$(colorize-error ERROR "$msg_fail" )
       nay "$msg_fail"
     elif can "fail:$command"; then
       "fail-$command"
@@ -150,7 +150,7 @@ run-command() {
       local msg="Error: 'git hub $command' command failed"
       ! "$verbose_output" && [[ $status_code ]] &&
         msg+=": $status_code"
-      msg=$(colorize_error ERROR "$msg" )
+      msg=$(colorize-error ERROR "$msg" )
       nay "$msg"
     fi
     if "$verbose_output" && [[ $ERROR ]]; then
@@ -178,7 +178,9 @@ run-each() {
   done
   while read -r line; do
     local lines=("$line")
-    "$split_words" && lines=($line)
+    if "$split_words"; then
+      read -ra lines <<< "$line"
+    fi
     local arg
     for arg in "${lines[@]}"; do
       options=()
@@ -254,7 +256,9 @@ api-call() {
   format-curl-command "$@"
 
   if "$verbose_output"; then
-    local cc="${curl_command[@]}"
+    local cc
+    printf -v cc '%s ' "${curl_command[@]}"
+    cc=${cc% }
     if ! "$show_token"; then
       [[ $api_token ]] &&
         cc="${cc/token $api_token/token ********}"
@@ -287,7 +291,7 @@ api-call() {
       mtime=$(date -r "$fetched" +%s)
       local now
       now=$(date +%s)
-      if [[ $(($mtime + $force_cache_expire)) -gt $now ]]; then
+      if [[ $((mtime + force_cache_expire)) -gt $now ]]; then
         expired=0
       fi
     fi
@@ -363,7 +367,9 @@ format-curl-command() {
     curl_command+=(--header "Authorization: token $api_token")
   fi
 
-  local sha1seed="${curl_command[@]}"
+  local sha1seed
+  printf -v sha1seed '%s ' "${curl_command[@]}"
+  sha1seed=${sha1seed% }
   [[ $api_token ]] && [[ $GIT_HUB_TEST_MAKE ]] &&
     sha1seed="${sha1seed/$api_token/0123456789abcdef0123456789abcdef01234567}"
   # echo "$sha1seed" >> sha1seed
@@ -518,7 +524,7 @@ get-args() {
         continue
       fi
       if [[ ${#args[@]} -lt ${#specs[@]} ]] &&
-        [[ ! ${specs[1]} =~ ^\? ]]
+        [[ ! ${specs[1]} =~ $re ]]
       then
         if [[ $spec =~ : ]]; then
           arg=''
@@ -576,7 +582,7 @@ spec-assign() {
   local arg="$arg"
   [[ $arg == @ ]] && arg="$login"
   local var="${spec/:*/}"
-  [[ $spec =~ : ]] && spec="${spec#$var:}" || spec=
+  [[ $spec =~ : ]] && spec="${spec#"$var":}" || spec=
   if [[ -z $arg ]]; then
     for func in ${spec/:/ }; do
       if [[ $func == empty ]]; then
@@ -599,11 +605,11 @@ spec-assign() {
 
 slash-assign() {
   local spec1="${spec/\/*/}"
-  local spec2="${spec#$spec1/}"
+  local spec2="${spec#"$spec1"/}"
   local arg1='' arg2=''
   if [[ $arg =~ / ]]; then
     local arg1="${arg/\/*/}"
-    local arg2="${arg#$arg1/}"
+    local arg2="${arg#"$arg1"/}"
   elif "$optional"; then
     local arg1=''
     local arg2="$arg"
@@ -623,13 +629,13 @@ hash-assign() {
     error "odd number of items for key/value pairs"
   fi
   local spec="${spec#%}"
-  eval "$spec"=\(\"\${args[@]}\"\)
+  eval "$spec"'=("${args[@]}")'
   args=()
 }
 
 array-assign() {
   local spec="${spec#@}"
-  eval "$spec"=\(\"\${args[@]}\"\)
+  eval "$spec"'=("${args[@]}")'
   args=()
 }
 
@@ -732,6 +738,8 @@ get-repo-config() {
   login=$(get-login)
   local remote="$remote_name"
   [[ $remote ]] && remote="^$remote"$'\t'
+  # Split the remote listing into tokens for the URL matcher below.
+  # shellcheck disable=SC2207
   urls=($(
     git remote -v 2> /dev/null |
     grep "$remote" |
@@ -770,6 +778,8 @@ get-repo-config() {
 }
 
 get-repo-config-owner() {
+  # Split the remote listing into tokens for the URL matcher below.
+  # shellcheck disable=SC2207
   urls=($(
     git config --get-regex '^remote\..*\.url$' 2> /dev/null |
     grep 'github\.com' |
@@ -832,7 +842,8 @@ report-list() {
 
 report-list-process() {
   msg_ok=0
-  local url="$1" fields=($2) ii
+  local url="$1" fields ii
+  read -ra fields <<< "$2"
   local list_max=${list_size:-1000}
   local line_max=$terminal_cols
   local per_page=100
@@ -878,8 +889,8 @@ report-list-process() {
           out "$output_line"
         fi
       fi
-      let counter=counter+1
-      let list_counter=list_counter+1
+      ((++counter))
+      ((++list_counter))
       [[ $list_size ]] && [[ $list_counter -gt $list_size ]] && return
     done
     url=$(get-next-page-url)
@@ -999,7 +1010,7 @@ report-value() {
       label=$(echo "$label" | tr '_' ' ')
       label=$(
         for word in $label; do
-          title=$(echo "${word:0:1}" | tr a-z A-Z)${word:1}
+          title=$(echo "${word:0:1}" | LC_ALL=C tr '[:lower:]' '[:upper:]')${word:1}
           echo -n "$title "
         done
       )
@@ -1015,7 +1026,7 @@ report-value() {
          [[ $value =~ \\n ]] ||
          [[ $label == Description ]]
       then
-        echo "$(colorize LABEL "$label:" )"
+        colorize LABEL "$label:"
         normalize-multiline-text-output "$value" " "
         echo "$text"
       else
@@ -1133,7 +1144,7 @@ check-system-commands() {
   local missing=false
   local cmd
   for cmd in "$@"; do
-    if ! $(type "$cmd" &> /dev/null); then
+    if ! type "$cmd" &> /dev/null; then
       echo "Required shell command not found: '$cmd'"
       missing=true
     fi
@@ -1143,11 +1154,15 @@ check-system-commands() {
 }
 
 source-ext() {
+  # The command or plugin selects the file at runtime.
+  # shellcheck source=/dev/null
   PATH="$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH" source "$1"
 }
 
 source-ext-maybe() {
   set +e
+  # The command or plugin selects the file at runtime.
+  # shellcheck source=/dev/null
   PATH="$GIT_HUB_EXT_PATH:$GIT_HUB_PLUGIN_LIBS:$PATH" source "$1" 2> /dev/null
   local rc=$?
   set -e
@@ -1156,7 +1171,7 @@ source-ext-maybe() {
 
 assert-env-var() {
   local var
-  for var in $@; do
+  for var in "$@"; do
     var="GIT_HUB_$var"
     [[ ${!var} ]] ||
       abort "'$var' is not set"
@@ -1333,7 +1348,7 @@ get-var() {
   local var="${1//-/_}"
   [[ ${!var} ]] && return
   local env
-  env="GIT_HUB_$(echo "$var" | tr 'a-z' 'A-Z')"
+  env="GIT_HUB_$(echo "$var" | LC_ALL=C tr '[:lower:]' '[:upper:]')"
   printf -v "$var" '%s' "${!env}"
   [[ ${!var} ]] && return
   read-config-value "$1" || true
@@ -1416,6 +1431,8 @@ Would you like to start the automated 'setup' process right now? (Do it!)
 }
 
 prompt-to-run-setup() {
+  # With no arguments, prompt waits for Enter.
+  # shellcheck disable=SC2119
   prompt
   source-ext git-hub-setup
   command:setup || exit 1
@@ -1458,7 +1475,7 @@ Found existing $GIT_HUB_MSG_FILE from:
       do
         echo -n "$prompt "
         local action
-        read action
+        read -r action
 
         case $action in
 
@@ -1593,7 +1610,7 @@ editor-comment-state() {
 }
 
 execute-clone-cmd() {
-  local cmd="$@"
+  local cmd=$1
   # configure preferred email/name locally
   if read-config-value github-email; then
     cmd+=' --config user.email="'$value'"'
@@ -1633,7 +1650,7 @@ execute-clone-cmd() {
       say "$repo cloned"
     fi
   else
-    say "Failed: 'git hub $@'"
+    say "Failed: 'git hub $1'"
     if ! "$verbose_output"; then
       say "  Try using -v for more info"
     fi
@@ -1681,7 +1698,7 @@ colorize() {
   fi
 }
 
-colorize_error() {
+colorize-error() {
   local colorize="GIT_HUB_COLOR_$1"
   local msg=$2
   if [[ $stderr_terminal && $color == auto || $color == always ]]; then
@@ -1691,7 +1708,7 @@ colorize_error() {
   fi
 }
 
-init_terminal() {
+init-terminal() {
   if [[ -t 1 ]]; then
     stdout_terminal=1
   fi
@@ -1703,7 +1720,7 @@ init_terminal() {
 error() {
   local msg="Error: $1" usage=
   source-ext help-functions.bash
-  msg=$(colorize_error ERROR "$msg" )
+  msg=$(colorize-error ERROR "$msg" )
   if can "help:$command"; then
     msg=$'\n'"$msg"$'\n'$("help:$command")$'\n'
   fi
@@ -1713,6 +1730,8 @@ error() {
 
 abort() { echo "Abort: $1" >&2; exit 1; }
 
+# Command modules call prompt with their own messages.
+# shellcheck disable=SC2120
 prompt() {
   local msg answer default yn=false password=false
   case $# in
@@ -1739,9 +1758,9 @@ prompt() {
   fi
   while true; do
     if "$password"; then
-      read -s -p "$msg" answer
+      read -rs -p "$msg" answer
     else
-      read -p "$msg" answer
+      read -r -p "$msg" answer
     fi
     [[ $# -eq 0 ]] && return 0
     [[ $answer || $default ]] && break
@@ -1765,14 +1784,14 @@ format-markdown() {
   while IFS=$'\r\n' read -r line; do
     if [[ $line =~ ^\ *\`\`\` ]]; then
 
-      if (( $state )); then
+      if (( state )); then
         state=0
         line=$(colorize DARKGRAY "$line" )
       else
         state=1
       fi
     fi
-    if (( $state )); then
+    if (( state )); then
       line=$(colorize DARKGRAY "$line" )
     fi
     echo "$line"

@@ -5,10 +5,10 @@ source test/setup
 use Test::More
 
 if [[ $ALL_TESTS ]]; then
-  ALL_TESTS=($ALL_TESTS)
+  read -r -d '' -a ALL_TESTS <<< "$ALL_TESTS" || :
 else
   ALL_TESTS=()
-  for dir in $TEST_DIR/*/run.bash; do
+  for dir in "$TEST_DIR"/*/run.bash; do
     dir=$(dirname "$dir")
     if [[ ! -e $dir/skip:${OSTYPE/[0-9]*/} ]]; then
       ALL_TESTS+=("$dir")
@@ -40,7 +40,7 @@ main() {
 file-test() {
   local file="$1"
   local label=$test_dir
-  label="${label#$TEST_DIR/}"
+  label="${label#"$TEST_DIR"/}"
   label+=" ($file)"
   is "$(< "$TEST_DIR/$file")" "$(< "$test_dir/$file")" "$label"
 }

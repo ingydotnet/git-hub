@@ -14,7 +14,7 @@ ok:scopes() {
     scope=$(JSON.get -s "/scopes/$i" - 2>/dev/null || echo '')
     [[ -z $scope ]] && break
     scopes+=("$scope")
-    let i=i+1
+    ((++i))
   done
 
   if "$raw_output" || "$quiet_output"; then

@@ -71,7 +71,7 @@ local env=(
   VARIABLE_NAME
   VERSION
 )
-for e in ${env[@]}; do
+for e in "${env[@]}"; do
   var="GIT_HUB_$e"
   if [[ ${!var} ]]; then
     printf "%-25s %s\n" "$var" "${!var}"

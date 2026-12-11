@@ -12,6 +12,7 @@ source git-hub
 while IFS= read -r file; do
   library=${file##*/}
   if [[ $library =~ ^git-hub ]] || [[ $library =~ \.bash$ ]]; then
+    # shellcheck source=/dev/null
     (source "$file" &> /dev/null) && OK=$? || OK=$?
     ok "$OK" "'source $file' works"
   elif [[ $library =~ \.pl$ ]]; then

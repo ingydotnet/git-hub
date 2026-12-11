@@ -1,5 +1,5 @@
 M := .cache/makes
-$([ -d $M ] || git clone -q https://github.com/makeplus/makes $M)
+$(shell [ -d '$M' ] || git clone -q https://github.com/makeplus/makes '$M')
 include $M/init.mk
 include $M/shellcheck.mk
 include $M/clean.mk
@@ -57,12 +57,8 @@ endif
 	prove$(if $v, -v) test/
 
 test-shellcheck: $(SHELLCHECK)
-	@if $(SHELLCHECK-CMD) $(SHELL-SCRIPTS); then \
-	  echo "shellcheck PASSED"; \
-	else \
-	  echo "shellcheck FAILED: $$($(SHELLCHECK-CMD) $(SHELL-SCRIPTS) | \
-	    grep ^In | wc -l) times"; \
-	fi
+	$(SHELLCHECK-CMD) $(SHELL-SCRIPTS)
+	@echo "shellcheck PASSED"
 
 install: install-lib install-doc
 

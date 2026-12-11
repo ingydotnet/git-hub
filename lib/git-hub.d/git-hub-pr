@@ -156,7 +156,7 @@ ok:pr-diff() {
 command:pr-fetch() {
   get-args '?owner:get-owner/repo:get-repo' number
   assert-inside-git-repo
-  if [[ $(git branch | grep -E "^PR/$number$") ]]; then
+  if git branch | grep -Eq "^PR/$number$"; then
     echo "Branch PR/$number already exists"
   else
     git fetch -f "git@github.com:$owner/$repo" "refs/pull/$number/head:PR/$number" ||
@@ -212,18 +212,18 @@ pr-search-query() {
 }
 
 format-entry:pr-queue() {
-    _list-pr-queue "$@"
+    list-pr-queue "$@"
 }
 
 format-entry:pr-created() {
-    _list-pr-queue "$@"
+    list-pr-queue "$@"
 }
 
 format-entry:pr-involves() {
-    _list-pr-queue "$@"
+    list-pr-queue "$@"
 }
 
-_list-pr-queue() {
+list-pr-queue() {
   local number=$2 state=$3 title=$4 creator=$5 created=$6 updated=$7 url=$8
   local repo=$url
   repo="${url#https\:\/\/github\.com\/}"
@@ -232,7 +232,7 @@ _list-pr-queue() {
   if "$raw_output"; then
     printf '%s\t%s\n' "$repo" "$number"
   else
-      echo "$(colorize REPO "$repo" )"
+      colorize REPO "$repo"
       color-table-row \
         "#%-3d" LABEL "$number" \
         "%-8s" YELLOW "($state)" \

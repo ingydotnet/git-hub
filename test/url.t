@@ -18,7 +18,7 @@ mkdir tmp
 # Parens () create a subprocess
 url=$(
   # This will change back to current dir after we exit subprocess
-  cd tmp
+  cd tmp || exit 1
   # Set up dir as a minimal repo the way we want it.
   # D it in subprocess and throw away output
   (

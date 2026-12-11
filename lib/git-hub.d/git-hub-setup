@@ -13,7 +13,7 @@ command:setup() {
 }
 
 center() {
-  local line="$@"
+  local line=$1
   printf "%*s\n" $(( (${#line} + 80) / 2)) "$line"
 }
 
@@ -31,6 +31,8 @@ Your config will be stored here: '$GIT_HUB_CONFIG'.
 
 ...
   prompt
+  # Only the git-hub configuration directory needs private permissions.
+  # shellcheck disable=SC2174
   mkdir -m 700 -p "$GIT_HUB_USER_DIR"
 }
 

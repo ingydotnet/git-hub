@@ -13,7 +13,7 @@ command:open() {
 
   set -- "${command_arguments[@]}"
 
-  url=$(git hub url $@ ${options[@]})
+  url=$(git hub url "$@" "${options[@]}")
 
   get-browser
 
