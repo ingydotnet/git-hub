@@ -47,13 +47,13 @@ The 'git hub' command needs to know your GitHub login id.
   if [[ -n $login ]]; then
     echo "Your login is currently set to '$login'".
     echo
-    a="$(prompt "Do you want to keep this value? [Yn] ")"
+    a=$(prompt "Do you want to keep this value? [Yn] ")
     [[ $a == y ]] && return
   fi
 
   while true; do
     echo
-    login="$(prompt "Enter your GitHub login id: ")"
+    login=$(prompt "Enter your GitHub login id: ")
     [[ $login =~ ^[-a-zA-Z0-9]+$ ]] && break
     echo "Invalid login value '$login'"
   done
@@ -91,7 +91,7 @@ Verify that this is the correct token. If not, we will generate a new token
 for you and put it in the config file.
 
 ...
-    a="$(prompt "Is this the correct token? [Yn] ")"
+    a=$(prompt "Is this the correct token? [Yn] ")
     [[ $a == y ]] && return
   fi
   cat <<...
@@ -102,9 +102,9 @@ be prompted for a 2FA code.
 
 The password will not be stored after the commands finish running.
 ...
-  GIT_HUB_PASSWORD="$(
+  GIT_HUB_PASSWORD=$(
     prompt "Enter your GitHub password (for '$login'): "
-  )"
+  )
   export GIT_HUB_PASSWORD
   echo
   echo
@@ -113,7 +113,7 @@ The password will not be stored after the commands finish running.
   local rc=0 token='' desc
   desc="API Token for git-hub ($(date "+%s"))"
 
-  token="$(git hub token-new -qr "$desc" | tail -1)" || rc=$?
+  token=$(git hub token-new -qr "$desc" | tail -1) || rc=$?
   [[ -n $token ]] || die "Command failed"
   echo "Token successfully generated."
   echo "Adding the new token to your config file..."
@@ -137,15 +137,15 @@ setup:json-perl() {
   clear
 
   local perl
-  perl="$(perl -e 'print "OK"' 2> /dev/null)"
+  perl=$(perl -e 'print "OK"' 2> /dev/null)
   local perl_json_pp
-  perl_json_pp="$(perl -MJSON::PP -e 'print "OK"' 2> /dev/null)"
+  perl_json_pp=$(perl -MJSON::PP -e 'print "OK"' 2> /dev/null)
   local perl_json
-  perl_json="$(perl -MJSON -e 'print "OK"' 2> /dev/null)"
+  perl_json=$(perl -MJSON -e 'print "OK"' 2> /dev/null)
   local perl_json_maybexs
-  perl_json_maybexs="$(
+  perl_json_maybexs=$(
     perl -MJSON::MaybeXS -e 'print "OK"' 2> /dev/null
-  )"
+  )
   read-config-value json-lib && set="$value" || set=
   local a=
 
@@ -165,7 +165,7 @@ requires Perl and the JSON::MaybeXS modules for Perl.
 You already have this option set to '$set'.
 
 ...
-    a="$(prompt "Do you want to keep this value? [Yn] ")"
+    a=$(prompt "Do you want to keep this value? [Yn] ")
 
     if [[ $a == y ]]; then
       return
@@ -183,7 +183,7 @@ You already have this option set to '$set'.
 You seem to have the prerequisites to speed up your 'git-hub' experience.
 
 ...
-      a="$(prompt "Would you like to turn this setting on? [Yn] ")"
+      a=$(prompt "Would you like to turn this setting on? [Yn] ")
       if [[ $a == y ]]; then
         write-config-value json-lib json-perl.bash ||
           die "Can't write-config-value json-lib json-perl.bash"

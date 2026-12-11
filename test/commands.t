@@ -9,7 +9,7 @@ if [[ -n $ALL_TESTS ]]; then
 else
   ALL_TESTS=()
   for dir in $TEST_DIR/*/run.bash; do
-    dir="$(dirname "$dir")"
+    dir=$(dirname "$dir")
     if [[ ! -e $dir/skip:${OSTYPE/[0-9]*/} ]]; then
       ALL_TESTS+=("$dir")
     fi

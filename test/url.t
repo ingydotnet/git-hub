@@ -16,7 +16,7 @@ mkdir tmp
 # Create a basic repo with a 'bar' branch
 # Run our test command and capture the output
 # Parens () create a subprocess
-url="$(
+url=$(
   # This will change back to current dir after we exit subprocess
   cd tmp
   # Set up dir as a minimal repo the way we want it.
@@ -31,7 +31,7 @@ url="$(
   ) &> /dev/null
   # Run the test command
   git hub url
-)"
+)
 # Make sure output URL has 'bar' in it:
 like "$url" bar "'git hub url' respects branches"
 

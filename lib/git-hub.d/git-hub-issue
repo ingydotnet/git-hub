@@ -109,12 +109,12 @@ write-issue() {
 
   # TODO
   # how to get /body without report-data printing it
-  # local description="$(JSON.get -s /body -)"
-  # description="$(printf "$description")"
-  # description="$(format-markdown "$description")"
+  # local description=$(JSON.get -s /body -)
+  # description=$(printf "$description")
+  # description=$(format-markdown "$description")
   # echo "$description"
   local comments
-  comments="$(JSON.get -n /comments -)"
+  comments=$(JSON.get -n /comments -)
   if [[ $comments -gt 0 ]]; then
     echo $( colorize LABEL Comments: )
     command=comments
@@ -136,7 +136,7 @@ format-entry:comments() {
 
   local text
   normalize-multiline-text-output "$4" " "
-  text="$(format-markdown "$text")"
+  text=$(format-markdown "$text")
   echo "$text"
   echo
   :
@@ -159,13 +159,13 @@ command:issue-edit() {
   get-args '?owner:get-user/repo:get-repo' number
   api-get "/repos/$owner/$repo/issues/$number"
 
-  old_title="$(JSON.get -s /title -)"
-  old_state="$(JSON.get -s /state -)"
-  old_assignee="$(JSON.get -a /assignee/login -)"
-  old_milestone="$(JSON.get -a /milestone/number -)"
+  old_title=$(JSON.get -s /title -)
+  old_state=$(JSON.get -s /state -)
+  old_assignee=$(JSON.get -a /assignee/login -)
+  old_milestone=$(JSON.get -a /milestone/number -)
 
   local issue_report
-  issue_report="$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')"
+  issue_report=$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')
 
   editor-comment-state "
 ---

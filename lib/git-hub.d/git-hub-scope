@@ -11,7 +11,7 @@ command:scopes() {
 ok:scopes() {
   local i=0 scopes scope
   while true; do
-    scope="$(JSON.get -s "/scopes/$i" - 2>/dev/null || echo '')"
+    scope=$(JSON.get -s "/scopes/$i" - 2>/dev/null || echo '')
     [[ -z $scope ]] && break
     scopes+=("$scope")
     let i=i+1
@@ -65,9 +65,9 @@ command:scope-add() {
   check-token-id "$token_id"
   basic-auth
   local array
-  array="$(json-dump-array "${scopes[@]}")"
+  array=$(json-dump-array "${scopes[@]}")
   local json
-  json="$(json-dump-object add_scopes "$array")"
+  json=$(json-dump-object add_scopes "$array")
   api-patch "/authorizations/$token_id" "$json"
   msg_ok="Scopes added: ${scopes[*]}"
 }
@@ -81,9 +81,9 @@ command:scope-remove() {
   fi
   basic-auth
   local array
-  array="$(json-dump-array "${scopes[@]}")"
+  array=$(json-dump-array "${scopes[@]}")
   local json
-  json="$(json-dump-object remove_scopes "$array")"
+  json=$(json-dump-object remove_scopes "$array")
   api-patch "/authorizations/$token_id" "$json"
   msg_ok="Scopes removed: ${scopes[*]}"
 }

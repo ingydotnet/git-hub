@@ -34,14 +34,14 @@ command:token-new() {
 
 ok:token-new() {
   local token
-  token="$(JSON.get -s "/token" -)"
+  token=$(JSON.get -s "/token" -)
   [[ -n $token ]] || error "can't figure out token value"
   local id
-  id="$(JSON.get -n "/id" -)"
+  id=$(JSON.get -n "/id" -)
   local note
-  note="$(JSON.get -s "/note" -)"
+  note=$(JSON.get -s "/note" -)
   local name
-  name="$(JSON.get "/app/name" -)"
+  name=$(JSON.get "/app/name" -)
   if "$raw_output" || "$quiet_output"; then
     out "$token"
   else
@@ -53,18 +53,18 @@ ok:token-new() {
 status-401:token-new() {
   if [[ -z $GIT_HUB_2FA_OTP ]]; then
     if [[ -n $(grep "X-GitHub-OTP: required;" "$command_header_file") ]]; then
-      GIT_HUB_2FA_OTP="$(
+      GIT_HUB_2FA_OTP=$(
         prompt "Enter your 2-Factor-Auth code: "
-      )"
+      )
       export GIT_HUB_2FA_OTP
     else
       echo "Invalid password."
     fi
   else
     echo "Invalid code."
-    GIT_HUB_2FA_OTP="$(
+    GIT_HUB_2FA_OTP=$(
       prompt "Enter your 2-Factor-Auth code: "
-    )"
+    )
     export GIT_HUB_2FA_OTP
   fi
   run-command token-new "${command_arguments[@]}"
@@ -79,7 +79,7 @@ command:token-get() {
     return
   }
   local value
-  value="$(JSON.get -a "/$key" -)"
+  value=$(JSON.get -a "/$key" -)
   if [[ -n $value ]]; then
     msg_ok="$value"
   else

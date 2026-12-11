@@ -297,7 +297,7 @@ _git_hub() {
     local _opts="$options_string"
     local subcommands="@$list"
     local repocommands="@$repo_cmds"
-    local subcommand="\$(__git_find_on_cmdline "\$subcommands")"
+    local subcommand=\$(__git_find_on_cmdline "\$subcommands")
 
     if [ -z "\$subcommand" ]; then
         # no subcommand yet
@@ -334,7 +334,7 @@ $function_list
             return
         fi
 
-        local repocommand="\$(__git_find_on_cmdline "\$repocommands")"
+        local repocommand=\$(__git_find_on_cmdline "\$repocommands")
         if [ -n "\$repocommand" ]; then
 
             local repo_to_complete="\$cur"

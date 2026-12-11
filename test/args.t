@@ -17,7 +17,7 @@ run-test() {
   local label="git hub ${opts[@]}"
   get-opts "${opts[@]}"
   get-args $spec
-  local got="$(result "$spec")"
+  local got=$(result "$spec")
   is "$got" "$expect" "$label"
 }
 result() {

@@ -5,9 +5,9 @@ command:pr-new() {
   get-args "?number:'none'"
 
   local owner
-  owner="$(get-owner)"
+  owner=$(get-owner)
   local repo
-  repo="$(get-repo)"
+  repo=$(get-repo)
 
   assert-inside-git-repo
   assert-repo-top-level
@@ -30,7 +30,7 @@ command:pr-new() {
     abort "Can't fetch parent remote='$parent_remote_name' branch='$parent_base'"
 
   local diff
-  diff="$(git diff "$parent_remote_name"/"$parent_base".."$branch_name")"
+  diff=$(git diff "$parent_remote_name"/"$parent_base".."$branch_name")
   if [[ -z $diff ]]; then
     abort "No changes between $parent_remote_name/$parent_base and $branch_name."
   fi
@@ -140,14 +140,14 @@ command:pr-diff() {
 }
 
 ok:pr-diff() {
-  head_url="$(JSON.get -s /head/repo/ssh_url -)"
-  head_sha="$(JSON.get -s /head/sha -)"
-  head_ref="$(JSON.get -s /head/ref -)"
+  head_url=$(JSON.get -s /head/repo/ssh_url -)
+  head_sha=$(JSON.get -s /head/sha -)
+  head_ref=$(JSON.get -s /head/ref -)
   git fetch "$head_url" "$head_ref" &> /dev/null
 
-  base_url="$(JSON.get -s /base/repo/ssh_url -)"
-  base_sha="$(JSON.get -s /base/sha -)"
-  base_ref="$(JSON.get -s /base/ref -)"
+  base_url=$(JSON.get -s /base/repo/ssh_url -)
+  base_sha=$(JSON.get -s /base/sha -)
+  base_ref=$(JSON.get -s /base/ref -)
   git fetch "$base_url" "$base_ref" &> /dev/null
 
   git diff "$base_sha" "$head_sha"
@@ -181,7 +181,7 @@ command:pr-merge() {
     json_list=("${json_list[@]}" "commit_message" "$commit_message")
   fi
 
-  IFS='' json="$( json-dump-object "${json_list[@]}" )"
+  IFS='' json=$( json-dump-object "${json_list[@]}" )
   api-put "/repos/$owner/$repo/pulls/$number/merge" "$json"
 }
 

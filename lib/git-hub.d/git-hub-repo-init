@@ -28,7 +28,7 @@ command:repo-init() {
     (
       cd "$dir"
       local name
-      name="$(basename "$PWD")"
+      name=$(basename "$PWD")
       set -x
       git hub repo-new "$name"
     )
@@ -38,7 +38,7 @@ command:repo-init() {
     (
       cd "$dir"
       local name
-      name="$(basename "$PWD")"
+      name=$(basename "$PWD")
       set -x
       git remote add origin "git@github.com:$login/$name.git"
     )

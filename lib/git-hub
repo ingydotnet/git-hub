@@ -142,7 +142,7 @@ run-command() {
     elif [[ -n $status_code ]] && can "status-$status_code:$command"; then
       "status-$status_code:$command"
     elif [[ -n $msg_fail ]]; then
-      msg_fail="$(colorize_error ERROR "$msg_fail" )"
+      msg_fail=$(colorize_error ERROR "$msg_fail" )
       nay "$msg_fail"
     elif can "fail:$command"; then
       "fail-$command"
@@ -150,7 +150,7 @@ run-command() {
       local msg="Error: 'git hub $command' command failed"
       ! "$verbose_output" && [[ -n $status_code ]] &&
         msg+=": $status_code"
-      msg="$(colorize_error ERROR "$msg" )"
+      msg=$(colorize_error ERROR "$msg" )
       nay "$msg"
     fi
     if "$verbose_output" && [[ -n $ERROR ]]; then
@@ -284,9 +284,9 @@ api-call() {
     if [[ "$force_cache" && -f "$fetched" ]]; then
       local force_cache_expire="${GIT_HUB_FORCE_CACHE_EXPIRE:-30}"
       local mtime
-      mtime="$(date -r "$fetched" +%s)"
+      mtime=$(date -r "$fetched" +%s)
       local now
-      now="$(date +%s)"
+      now=$(date +%s)
       if [[ $(($mtime + $force_cache_expire)) -gt "$now" ]]; then
         expired=0
       fi
@@ -314,7 +314,7 @@ api-call() {
   "$show_headers" && cat "$command_header_file" >&2
 
   if [[ -s $command_output_file ]]; then
-    JSON__cache="$(cat "$command_output_file" | JSON.load)"
+    JSON__cache=$(cat "$command_output_file" | JSON.load)
     "$show_output" && cat "$command_output_file" >&2
     "$show_json" && JSON.cache >&2
   fi
@@ -350,7 +350,7 @@ format-curl-command() {
   [[ -n $data ]] || [[ $action = PUT ]] && curl_command+=(-d "$data")
   if [[ -n "$basic_auth" ]]; then
     local login
-    login="$(get-login)"
+    login=$(get-login)
     if [[ -n $GIT_HUB_PASSWORD ]]; then
       curl_command+=(-u "$login:$GIT_HUB_PASSWORD")
     else
@@ -368,7 +368,7 @@ format-curl-command() {
     sha1seed="${sha1seed/$api_token/0123456789abcdef0123456789abcdef01234567}"
   # echo "$sha1seed" >> sha1seed
   "$show_output" && sha1seed+=' -O'
-  command_sha1="$(echo "$sha1seed" | $sha1sum | cut -d ' ' -f1)"
+  command_sha1=$(echo "$sha1seed" | $sha1sum | cut -d ' ' -f1)
   command_header_file="$GIT_HUB_CACHE/$command_sha1/head"
   command_output_file="$GIT_HUB_CACHE/$command_sha1/out"
   command_error_file="$GIT_HUB_CACHE/$command_sha1/err"
@@ -377,7 +377,7 @@ format-curl-command() {
     [[ ! $url =~ hooks$ ]] &&
     [[ -e $command_header_file ]]
   then
-    etag="$(grep -Em1 '^ETag:' "$command_header_file" | tr -d '\r')"
+    etag=$(grep -Em1 '^ETag:' "$command_header_file" | tr -d '\r')
     if [[ -n $etag ]]; then
       curl_command+=(--header "${etag/ETag/If-None-Match}")
     fi
@@ -404,17 +404,17 @@ cache-response-files() {
 check-api-call-status() {
   OK=$1
   if [[ ! -f $command_header_file ]]; then
-    ERROR="$(head -n1 "$command_error_file")"
+    ERROR=$(head -n1 "$command_error_file")
     if [[ $OK == 6 ]]; then
       ERROR+=$'\n'$'\n'"Check your internet connection."
       verbose_output=true
     fi
     return
   fi
-  status_code="$(
+  status_code=$(
     grep -E '^HTTP/(1\.1|2) [2-9]' "$command_header_file" |
     head -n1 | cut -d ' ' -f2
-  )"
+  )
   [[ $status_code =~ ^[0-9]{3}$ ]] ||
     die "Can't get the status code from $command_header_file"
   case "$status_code" in
@@ -423,17 +423,17 @@ check-api-call-status() {
       ;;
     403)
       OK=1
-      ERROR="$(JSON.get -s '/message' -)"
+      ERROR=$(JSON.get -s '/message' -)
       if [[ $ERROR =~ rate\ limit\ exceeded ]]; then
         ERROR="$ERROR Try the --use-auth option."
       fi
       local width=81
       osx && width=78
-      ERROR="$(echo "$ERROR" | fmt -w $width)"
+      ERROR=$(echo "$ERROR" | fmt -w $width)
       ;;
     *)
       OK=1
-      ERROR="$(head -n1 "$command_header_file" | cut -d ' ' -f3-)"
+      ERROR=$(head -n1 "$command_header_file" | cut -d ' ' -f3-)
       ;;
   esac
 }
@@ -482,7 +482,7 @@ EOM
 
 read-config-value() {
   value=
-  value="$(git config -f "$GIT_HUB_CONFIG" "git-hub.$1")" || return 1
+  value=$(git config -f "$GIT_HUB_CONFIG" "git-hub.$1") || return 1
 }
 
 write-config-value() {
@@ -586,7 +586,7 @@ spec-assign() {
         printf -v "$var" '%s' "${BASH_REMATCH[1]}"
         return
       fi
-      arg="$($func)"
+      arg=$($func)
       [[ -n $arg ]] && break
     done
   fi
@@ -646,7 +646,7 @@ get-login() {
 
 get-owner() {
   local owner
-  owner="$(git config github.owner)"
+  owner=$(git config github.owner)
   if [[ -n $owner ]]; then
     echo "$owner"
     return 0
@@ -665,28 +665,28 @@ get-gist() {
 get-remote-name() {
   value=
   [[ -n $remote_name ]] && value="$remote_name" && return
-  value="$(get-default-remote-name)"
+  value=$(get-default-remote-name)
   [[ -n $value ]] && return 0 || return 1
 }
 
 get-default-remote-name() {
   [[ -n $remote_name ]] && return
   local owner
-  owner="$(get-repo-config-owner)"
+  owner=$(get-repo-config-owner)
   local repo
-  repo="$(get-repo-config repo)"
-  remote_name="$(
+  repo=$(get-repo-config repo)
+  remote_name=$(
     git remote -v |
     grep "$owner/$repo" |
     grep "(fetch)" |
     head -n1 |
     cut -f 1
-  )"
+  )
 }
 
 get-branch-name() {
   [[ -n $branch_name ]] && return
-  branch_name="$(git rev-parse --abbrev-ref HEAD)"
+  branch_name=$(git rev-parse --abbrev-ref HEAD)
 }
 
 get-parent-owner-repo() {
@@ -694,42 +694,42 @@ get-parent-owner-repo() {
   get-parent-remote-name
   local remote_name="$parent_remote_name"
   local parent_owner
-  parent_owner="$(get-repo-config owner)"
+  parent_owner=$(get-repo-config owner)
   local parent_repo
-  parent_repo="$(get-repo-config repo)"
+  parent_repo=$(get-repo-config repo)
   parent_owner_repo="$parent_owner/$parent_repo"
 }
 
 get-parent-remote-name() {
   [[ -n $parent_remote_name ]] && return
   local owner
-  owner="$(get-owner)"
+  owner=$(get-owner)
   local repo
-  repo="$(get-repo)"
+  repo=$(get-repo)
   api-get "/repos/$owner/$repo"
   OK || {
     abort "Repo '$owner/$repo' not found"
   }
   local value
-  value="$(JSON.get -a "/parent/full_name" -)"
+  value=$(JSON.get -a "/parent/full_name" -)
   if [[ -z $value ]]; then
     # parent for PR is self
     get-default-remote-name
     parent_remote_name="$remote_name"
   else
-    parent_remote_name="$(git remote -v | grep "$value" | grep "(fetch)" | cut -f 1)"
+    parent_remote_name=$(git remote -v | grep "$value" | grep "(fetch)" | cut -f 1)
   fi
 }
 
 get-parent-base() {
   [[ -n $parent_base ]] && return
   get-parent-owner-repo
-  parent_base="$(git hub repo-get "$parent_owner_repo" default_branch)"
+  parent_base=$(git hub repo-get "$parent_owner_repo" default_branch)
 }
 
 get-repo-config() {
   local login
-  login="$(get-login)"
+  login=$(get-login)
   local remote="$remote_name"
   [[ -n $remote ]] && remote="^$remote"$'\t'
   urls=($(
@@ -850,9 +850,9 @@ report-list-process() {
     json-var-list "${fields[@]}"
     local page_size
     if [[ -n $key_prefix ]]; then
-      page_size="$(JSON.cache | grep "^$key_prefix" | tail -n1 | cut -d '/' -f3)"
+      page_size=$(JSON.cache | grep "^$key_prefix" | tail -n1 | cut -d '/' -f3)
     else
-      page_size="$(JSON.cache | tail -n1 | cut -d '/' -f2)"
+      page_size=$(JSON.cache | tail -n1 | cut -d '/' -f2)
     fi
     [[ -z $page_size ]] && say '--None--' && break
     local counter=0
@@ -916,7 +916,7 @@ normalize-multiline-text-output() {
   local indent="$2"
   text="${text//\\r/}"
   text="${text//\\n/$'\n'}"
-  text="$(
+  text=$(
     echo "$text" | (
       local start=false blank=false para=false code=false output=''
       IFS=''
@@ -931,7 +931,7 @@ normalize-multiline-text-output() {
           else
             local width=81
             osx && width=78
-            output+="$( echo "$indent$line" | fmt -w $width )"$'\n'
+            output+=$( echo "$indent$line" | fmt -w $width )$'\n'
             para=true code=false
           fi
           start=true blank=false
@@ -947,7 +947,7 @@ normalize-multiline-text-output() {
       fi
       echo -n "$output"
     )
-  )"
+  )
 }
 
 #------------------------------------------------------------------------------
@@ -980,7 +980,7 @@ report-data-process() {
 report-value() {
   local key="${1//__/\/}"
   local value
-  value="$(JSON.get -a "/$key" -)"
+  value=$(JSON.get -a "/$key" -)
   local label="$key"
   if [[ $key == created_at ]]; then
     value="${value%T*}"
@@ -996,13 +996,13 @@ report-value() {
     if [[ -z $label ]]; then
       label="$1"
       label="${label/__*/}"
-      label="$(echo "$label" | tr '_' ' ')"
-      label="$(
+      label=$(echo "$label" | tr '_' ' ')
+      label=$(
         for word in $label; do
           title=$(echo "${word:0:1}" | tr a-z A-Z)${word:1}
           echo -n "$title "
         done
-      )"
+      )
       label="${label% }"
     fi
   fi
@@ -1019,8 +1019,8 @@ report-value() {
         normalize-multiline-text-output "$value" " "
         echo "$text"
       else
-        label="$(printf "%-15s" "$label")"
-        label="$(colorize LABEL "$label" )"
+        label=$(printf "%-15s" "$label")
+        label=$(colorize LABEL "$label" )
         echo "$label $value"
       fi
     fi
@@ -1058,11 +1058,11 @@ init-env() {
   : "${GIT_HUB_PLUGIN_PATH:=${GIT_HUB_EXEC_PATH%lib}plugin}"
 
   if [[ -z $GIT_HUB_PLUGIN_LIBS ]]; then
-    GIT_HUB_PLUGIN_LIBS="$(
+    GIT_HUB_PLUGIN_LIBS=$(
       $shopt_opt
       set -- "$GIT_HUB_PLUGIN_PATH"/*/lib
       IFS=':'; echo "$*"
-    )"
+    )
   fi
 
   : "${GIT_HUB_USER_DIR:=$HOME/.git-hub}"
@@ -1076,7 +1076,7 @@ init-env() {
   [[ $GIT_HUB_PAGER == less ]] && GIT_HUB_PAGER='less -FRX'
 
   if [[ -z $GIT_HUB_MSG_FILE ]]; then
-    GIT_HUB_MSG_FILE="$(git rev-parse --git-dir 2>/dev/null || true)"
+    GIT_HUB_MSG_FILE=$(git rev-parse --git-dir 2>/dev/null || true)
     [[ -z $GIT_HUB_MSG_FILE ]] && GIT_HUB_MSG_FILE=/tmp
     GIT_HUB_MSG_FILE+=/GIT_HUB_EDIT_MSG
   fi
@@ -1187,10 +1187,10 @@ get-opts() {
   set -- "${args[@]}"
 
   rc=0
-  parsed="$(
+  parsed=$(
     echo "$OPTIONS_SPEC" |
     git rev-parse --parseopt -- "$@"
-  )" || rc=$?
+  ) || rc=$?
   if [[ $rc -eq 0 ]]; then
     eval "$parsed"
   else
@@ -1323,7 +1323,7 @@ set-var() {
   local name="$1"
   local value="$2"
   if [[ $value == @ ]]; then
-    login="$(git config -f "$GIT_HUB_CONFIG" github.login || echo '')"
+    login=$(git config -f "$GIT_HUB_CONFIG" github.login || echo '')
     value="$login"
   fi
   printf -v "$name" '%s' "$value"
@@ -1518,12 +1518,12 @@ editor-title-body() {
 
   local line
   body=''
-  title="$(head -n1 "$GIT_HUB_MSG_FILE")"
+  title=$(head -n1 "$GIT_HUB_MSG_FILE")
   if [[ ! $title =~ [^[:space:]] || $title =~ ^\# ]]; then
     delete-empty-msg-file
     abort "no title provided"
   fi
-  line="$(head -n2 "$GIT_HUB_MSG_FILE" | tail -n1)"
+  line=$(head -n2 "$GIT_HUB_MSG_FILE" | tail -n1)
   if [[ ! $line =~ ^\s*$ ]] && [[ ! $line =~ ^\# ]]; then
     error "malformed message in '$GIT_HUB_MSG_FILE'"
   fi
@@ -1703,9 +1703,9 @@ init_terminal() {
 error() {
   local msg="Error: $1" usage=
   source-ext help-functions.bash
-  msg="$(colorize_error ERROR "$msg" )"
+  msg=$(colorize_error ERROR "$msg" )
   if can "help:$command"; then
-    msg=$'\n'"$msg"$'\n'"$("help:$command")"$'\n'
+    msg=$'\n'"$msg"$'\n'$("help:$command")$'\n'
   fi
   echo "$msg" >&2
   exit 1
@@ -1767,13 +1767,13 @@ format-markdown() {
 
       if (( $state )); then
         state=0
-        line="$(colorize DARKGRAY "$line" )"
+        line=$(colorize DARKGRAY "$line" )
       else
         state=1
       fi
     fi
     if (( $state )); then
-      line="$(colorize DARKGRAY "$line" )"
+      line=$(colorize DARKGRAY "$line" )
     fi
     echo "$line"
   done <<< "$1"
@@ -1788,10 +1788,10 @@ color-table-row() {
     local content="${args[$i+2]}"
     if [[ -n "$format" ]]; then
       # shellcheck disable=SC2059
-      content="$( printf "$format" "$content" )"
+      content=$( printf "$format" "$content" )
     fi
     if [[ -n "$item_color" ]]; then
-      content="$( colorize "$item_color" "$content" )"
+      content=$( colorize "$item_color" "$content" )
     fi
     if [[ -n "$line" ]]; then
       line="$line $content"

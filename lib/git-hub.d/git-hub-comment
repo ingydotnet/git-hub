@@ -8,7 +8,7 @@ command:comment() {
   local url="/repos/$owner/$repo/issues/$number/comments"
 
   local issue_report
-  issue_report="$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')"
+  issue_report=$(git hub issue "$owner/$repo" "$number" | sed 's/^/# /')
 
   editor-comment "
 # Add a comment for the issue above this line.

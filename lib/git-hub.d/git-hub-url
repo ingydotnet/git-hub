@@ -21,7 +21,7 @@ command:url() {
   fi
 
   get-args '?owner:get-user/repo:get-repo'
-  branch="$(git rev-parse --abbrev-ref HEAD)"
+  branch=$(git rev-parse --abbrev-ref HEAD)
   url="https://github.com/$owner/$repo/tree/$branch"
 
   if [[ $path == "." ]]; then
