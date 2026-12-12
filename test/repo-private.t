@@ -13,6 +13,7 @@ export response_status=201
 
 git config -f "$GIT_HUB_CONFIG" git-hub.login alice
 git config -f "$GIT_HUB_CONFIG" git-hub.api-token test-token
+git config -f "$GIT_HUB_CONFIG" git-hub.color always
 cd "$test_root"
 
 curl() {
@@ -37,9 +38,11 @@ curl() {
 }
 export -f curl
 
-git hub repo-new --private personal >/dev/null
+output=$(git hub repo-new --private personal)
 is "$(< "$request_log")" $'POST /user/repos\n{"name":"personal","private":true}' \
   'personal repository uses a JSON boolean'
+is "${output%%$'\n'*}" $'\e[34mhttps://github.com/alice/personal\e[0m' \
+  'repo-new prints the web URL in blue'
 
 : > "$request_log"
 git hub repo-new team/project --private >/dev/null
@@ -52,11 +55,17 @@ is "$(< "$request_log")" $'POST /user/repos\n{"name":"public"}' \
   'repository creation without the flag keeps the original payload'
 
 : > "$request_log"
-git hub repo-init --private local-project >/dev/null 2>&1
+output=$(git hub repo-init --private local-project 2>&1)
 is "$(< "$request_log")" $'POST /user/repos\n{"name":"local-project","private":true}' \
   'repo-init forwards private to repo-new'
 is "$(git -C local-project remote get-url origin)" \
   git@github.com:alice/local-project.git 'repo-init installs origin'
+blue_url=$'\e[34mhttps://github.com/alice/local-project\e[0m'
+is "$(grep -Fxc "$blue_url" <<< "$output")" 1 'repo-init prints one blue URL'
+is "$(tail -n 3 <<< "$output")" \
+  "+ git remote add origin git@github.com:alice/local-project.git
+$blue_url
+'git hub repo-init' command successful" 'repo-init prints the URL after origin'
 
 : > "$request_log"
 git hub repo-init --private local-project >/dev/null

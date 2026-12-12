@@ -42,6 +42,7 @@ command:repo-init() {
       cd "$dir"
       local name
       name=$(basename "$PWD")
+      export GIT_HUB_DEFER_REPO_URL=1
       set -x
       git hub repo-new "${repo_new_options[@]}" "$name"
     )
@@ -52,8 +53,11 @@ command:repo-init() {
       cd "$dir"
       local name
       name=$(basename "$PWD")
-      set -x
-      git remote add origin "git@github.com:$login/$name.git"
+      (
+        set -x
+        git remote add origin "git@github.com:$login/$name.git"
+      )
+      say "$(colorize BLUE "https://github.com/$login/$name")"
     )
   fi
 }

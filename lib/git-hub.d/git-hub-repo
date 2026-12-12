@@ -88,6 +88,9 @@ command:repo-new() {
   fi
   api-post "$url" "$payload"
   "$dry_run" && return 0
+  if OK && [[ -z $GIT_HUB_DEFER_REPO_URL ]]; then
+    say "$(colorize BLUE "https://github.com/$org/$repo")"
+  fi
   msg_ok="Repository 'git@github.com:$org/$repo' created."
   msg_422="Repository name 'git@github.com:$org/$repo' already exists."
 }
