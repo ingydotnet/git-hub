@@ -371,14 +371,15 @@ interactions from the command line. They are installed by default.
 
   You can edit the following repo keys: `description`, `homepage`.
 
-- `repo-new [<org>/]<repo>`
-  Create a new GitHub repository.
+- `repo-new [--private] [<org>/]<repo>`
+  Create a new GitHub repository. Use `--private` to create it as private.
 
-- `repo-init [<directory>]`
+- `repo-init [--private] [<directory>]`
   This command is useful for setting up new repos. Just mkdir a new dir, cd
   into it and issue the command. It will 'git init', make the GitHub repo
   and add it as the origin remote. It will only do the things that have not
   yet been done.
+  Use `--private` to make the newly created GitHub repository private.
 
 - `repo-delete <owner>/<repo>`
   Delete a GitHub repository.

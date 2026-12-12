@@ -5,6 +5,10 @@ set -e
 command:repo-init() {
   get-args "dir:'.'"
   local need_init=true need_repo=true need_remote=true
+  local repo_new_options=()
+  if "$repo_private"; then
+    repo_new_options+=(--private)
+  fi
   if [[ -d $dir ]]; then
     if [[ -d $dir/.git ]]; then
       need_init=false
@@ -18,6 +22,15 @@ command:repo-init() {
     say "Nothing to do."
     exit 0
   }
+  if "$dry_run"; then
+    local visibility='with default visibility'
+    "$repo_private" && visibility=private
+    "$need_init" && say "Would initialize Git in '$dir'."
+    "$need_repo" && say "Would create a GitHub repository $visibility for '$dir'."
+    "$need_remote" && say "Would add the origin remote in '$dir'."
+    msg_ok=0
+    return 0
+  fi
   if "$need_init"; then
     (
       set -x
@@ -30,7 +43,7 @@ command:repo-init() {
       local name
       name=$(basename "$PWD")
       set -x
-      git hub repo-new "$name"
+      git hub repo-new "${repo_new_options[@]}" "$name"
     )
   fi
   if "$need_remote"; then

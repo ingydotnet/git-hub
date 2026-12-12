@@ -462,15 +462,16 @@ parameters as key/value pairs.
 
 You can edit the following repo keys: C<description>, C<homepage>.
 
-=item C<< repo-new [<org>/]<repo> >>
+=item C<< repo-new [--private] [<org>/]<repo> >>
 
-Create a new GitHub repository.
+Create a new GitHub repository. Use C<--private> to create it as private.
 
-=item C<< repo-init [<directory>] >>
+=item C<< repo-init [--private] [<directory>] >>
 
 This command is useful for setting up new repos. Just mkdir a new dir, cd into
 it and issue the command. It will 'git init', make the GitHub repo and add it
 as the origin remote. It will only do the things that have not yet been done.
+Use C<--private> to make the newly created GitHub repository private.
 
 =item C<< repo-delete <owner>/<repo> >>
 

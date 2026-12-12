@@ -43,6 +43,7 @@ org=            GitHub organization name
 method=         Which method to merge (merge, squash, rebase)
 title=          Commit title
 msg=            Commit message
+private         Create a private repository with repo-new or repo-init
  
 c,count=        Number of list items to show
 a,all           Show all list items
@@ -92,6 +93,7 @@ main() {
   local stdout_terminal='' stderr_terminal=''
   local show_output=false show_headers=false show_json=false
   local dry_run=false show_token repeat_command=false
+  local repo_private
   local terminal_lines terminal_cols
   local commit_sha commit_title commit_message merge_method
 
@@ -1177,6 +1179,7 @@ assert-env-var() {
 
 get-opts() {
   [[ $# -eq 0 ]] && set -- --help
+  repo_private=false
 
   # TODO This is a hack for per-command args. We need to make this be closer
   # to the commands that need them.
@@ -1266,6 +1269,7 @@ get-opts() {
         shift
         ;;
       -d) dry_run=true ;;
+      --private) repo_private=true ;;
       -T)
         show_token=true
         verbose_output=true
@@ -1289,6 +1293,10 @@ get-opts() {
 
   command=$1; shift
   command_arguments=("$@")
+
+  if "$repo_private" && [[ $command != repo-new && $command != repo-init ]]; then
+    error '--private requires repo-new or repo-init'
+  fi
 
   [[ $command == setup ]] ||
   [[ $command == config ]] ||

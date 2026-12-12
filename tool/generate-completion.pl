@@ -81,7 +81,7 @@ sub generate_zsh {
         if ($opt->{arg}) {
             $arg = ":$keys->[0]";
         }
-        else {
+        elsif ($keys->[0] ne 'private') {
             $arg .= ":";
         }
         if ($function) {

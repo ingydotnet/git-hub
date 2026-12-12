@@ -71,17 +71,23 @@ command:repo-edit() {
   api-patch "/repos/$owner/$repo" "$(json-dump-object-pairs)"
 }
 
-# TODO Support creating repo under an org
 command:repo-new() {
   require-auth
   get-args '?org:get-user/repo:get-repo'
-  local login
+  local login url payload
+  local args=(name "$repo")
+  if "$repo_private"; then
+    args+=(private true)
+  fi
+  payload=$(json-dump-object "${args[@]}")
   login=$(get-login)
   if [[ $org == "$login" ]]; then
-    api-post /user/repos "$(json-dump-object name "$repo")"
+    url=/user/repos
   else
-    api-post "/orgs/$org/repos" "$(json-dump-object name "$repo")"
+    url=/orgs/$org/repos
   fi
+  api-post "$url" "$payload"
+  "$dry_run" && return 0
   msg_ok="Repository 'git@github.com:$org/$repo' created."
   msg_422="Repository name 'git@github.com:$org/$repo' already exists."
 }

@@ -443,14 +443,14 @@ Get a specific data value for a particular repository.
 Set specific meta-data fields of a repository to new values. You list the parameters as key/value pairs.
 .Sp
 You can edit the following repo keys: \f(CW\*(C`description\*(C'\fR, \f(CW\*(C`homepage\*(C'\fR.
-.ie n .IP """repo\-new [<org>/]<repo>""" 4
-.el .IP "\f(CWrepo\-new [<org>/]<repo>\fR" 4
-.IX Item "repo-new [<org>/]<repo>"
-Create a new GitHub repository.
-.ie n .IP """repo\-init [<directory>]""" 4
-.el .IP "\f(CWrepo\-init [<directory>]\fR" 4
-.IX Item "repo-init [<directory>]"
-This command is useful for setting up new repos. Just mkdir a new dir, cd into it and issue the command. It will 'git init', make the GitHub repo and add it as the origin remote. It will only do the things that have not yet been done.
+.ie n .IP """repo\-new [\-\-private] [<org>/]<repo>""" 4
+.el .IP "\f(CWrepo\-new [\-\-private] [<org>/]<repo>\fR" 4
+.IX Item "repo-new [--private] [<org>/]<repo>"
+Create a new GitHub repository. Use \f(CW\*(C`\-\-private\*(C'\fR to create it as private.
+.ie n .IP """repo\-init [\-\-private] [<directory>]""" 4
+.el .IP "\f(CWrepo\-init [\-\-private] [<directory>]\fR" 4
+.IX Item "repo-init [--private] [<directory>]"
+This command is useful for setting up new repos. Just mkdir a new dir, cd into it and issue the command. It will 'git init', make the GitHub repo and add it as the origin remote. It will only do the things that have not yet been done. Use \f(CW\*(C`\-\-private\*(C'\fR to make the newly created GitHub repository private.
 .ie n .IP """repo\-delete <owner>/<repo>""" 4
 .el .IP "\f(CWrepo\-delete <owner>/<repo>\fR" 4
 .IX Item "repo-delete <owner>/<repo>"

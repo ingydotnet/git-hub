@@ -30,6 +30,7 @@ _git-hub() {
         '--method[Which method to merge (merge, squash, rebase)]:method' \
         '--title[Commit title]:title' \
         '--msg[Commit message]:msg' \
+        '--private[Create a private repository with repo-new or repo-init]' \
         '(-c --count)'{-c,--count}'[Number of list items to show]:c' \
         '(-a --all)'{-a,--all}'[Show all list items]:' \
         '(-q --quiet)'{-q,--quiet}'[Show minimal output]:' \

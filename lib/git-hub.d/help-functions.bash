@@ -68,8 +68,8 @@ repo                 repo [<repo>]
 repo-delete          repo-delete <owner>/<repo>
 repo-edit            repo-edit [<owner>/]<repo> <key-value-pair>...
 repo-get             repo-get <owner>/<repo> <data-key>
-repo-init            repo-init [<directory>]
-repo-new             repo-new [<org>/]<repo>
+repo-init            repo-init [--private] [<directory>]
+repo-new             repo-new [--private] [<org>/]<repo>
 repos                repos [<user>]
 scope-add            scope-add <api-token-id> <scope-name>...
 scope-remove         scope-remove <api-token-id> <scope-name>...
@@ -726,21 +726,22 @@ help:repo-get() (
 help:repo-init() (
     cat <<'...'
 
-  Usage: git hub repo-init [<directory>]
+  Usage: git hub repo-init [--private] [<directory>]
 
   This command is useful for setting up new repos. Just mkdir a new dir, cd
   into it and issue the command. It will 'git init', make the GitHub repo
   and add it as the origin remote. It will only do the things that have not
   yet been done.
+  Use `--private` to make the newly created GitHub repository private.
 ...
 )
 
 help:repo-new() (
     cat <<'...'
 
-  Usage: git hub repo-new [<org>/]<repo>
+  Usage: git hub repo-new [--private] [<org>/]<repo>
 
-  Create a new GitHub repository.
+  Create a new GitHub repository. Use `--private` to create it as private.
 ...
 )
 
