@@ -12,10 +12,14 @@ fi
 # JSON support functions:
 #------------------------------------------------------------------------------
 # Format a JSON object from an input list of key/value pairs.
+# Values that are already JSON (null, true, false, integers, or arrays and
+# objects from json-dump-array/json-dump-object) are inserted as is. Other
+# values are strings, even when they start with a bracket like "[WIP] ...".
 json-dump-object() (
   json='{' value=
+  regex='^(null|true|false|[0-9]+|\[]|\{}|\[".*]|\{".*})$'
   while [[ $# -gt 0 ]]; do
-    if [[ $2 =~ (^[\[\{]|^(null|true|false)$|^[0-9]+$) ]]; then
+    if [[ $2 =~ $regex ]]; then
       json="$json\"$1\":$2"
     else
       json-escape "$2" value
